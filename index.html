@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Monitoreo Territorial</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MapLibre GL JS CDN -->
+    <script src="https://unpkg.com/maplibre-gl@4.3.0/dist/maplibre-gl.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@4.3.0/dist/maplibre-gl.css" rel="stylesheet" />
+    <!-- Turf.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+    <!-- shpwrite para exportar a Shapefile -->
+    <script src="https://cdn.jsdelivr.net/npm/shpwrite@1.4.1/dist/shpwrite.min.js"></script>
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617', // bg-slate-950
+                            cyan: '#06b6d4', // cyan-500
+                            magenta: '#d946ef', // fuchsia-500
+                            neonGreen: '#10b981', // emerald-500
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .maplibregl-popup-content {
+            background: transparent !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+        .maplibregl-popup-tip {
+            display: none !important;
+        }
+        .maplibregl-popup-close-button {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="h-screen w-full flex overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 font-sans antialiased selection:bg-white/30 selection:text-white relative">
+
+    <!-- Panel Lateral (Izquierda) - w-1/5 -->
+    <aside class="w-[280px] h-full flex flex-col justify-between p-5 z-10 backdrop-blur-xl bg-black/20 border-r border-white/10 shadow-[8px_0_30px_rgba(0,0,0,0.3)] flex-shrink-0">
+        <!-- Contenido Superior -->
+        <div class="flex flex-col gap-6 flex-1 overflow-y-auto pr-2 scrollbar-hide">
+            <!-- Título Principal (Estilo Glassmorphism) -->
+            <div class="border-b border-white/20 pb-4">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-white/80 animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.5)]"></span>
+                    <span class="text-[10px] font-medium tracking-widest text-white/70 uppercase">Consola de Control</span>
+                </div>
+                <h1 class="text-2xl font-light tracking-wide text-white drop-shadow-sm">
+                    SISTEMA DE MONITOREO TERRITORIAL
+                </h1>
+            </div>
+
+            <!-- Sección Control de Capas -->
+            <div class="flex flex-col gap-4">
+                <h2 class="text-xs font-bold tracking-widest text-white/80 uppercase flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-white/80 rounded-full"></span> Control de Capas
+                </h2>
+                
+                <div class="flex flex-col gap-3 text-sm text-white/80 bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-inner">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" id="layer-humedales" checked class="accent-white cursor-pointer">
+                        <span class="group-hover:text-white transition-colors">Humedales Urbanos</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" id="layer-sinader" class="accent-white cursor-pointer">
+                        <span class="group-hover:text-white transition-colors">SINADER 2024</span>
+                    </label>
+                </div>
+
+                <!-- Selector de categoría SINADER -->
+                <div id="sinader-category-panel" class="hidden flex-col gap-2 bg-white/5 backdrop-blur-md p-3 rounded-xl border border-white/10 shadow-inner">
+                    <label class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Colorear por</label>
+                    <select id="sinader-category-select" class="w-full bg-black/20 border border-white/10 rounded-lg p-2 pr-8 text-xs text-white focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200 appearance-none cursor-pointer">
+                        <option value="rubro" class="text-slate-900">Rubro (Actividad)</option>
+                        <option value="region" class="text-slate-900">Región</option>
+                        <option value="tratamiento_n1_name" class="text-slate-900">Tipo de Tratamiento</option>
+                    </select>
+                    <div id="sinader-legend" class="flex flex-col gap-1 max-h-40 overflow-y-auto mt-1">
+                        <!-- Leyenda dinámica -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Filtros Activos -->
+            <div id="active-filters-panel" class="hidden flex-col gap-3 bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-inner">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                    <h2 class="text-xs font-bold tracking-widest text-white/80 uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-white/80 rounded-full animate-pulse"></span> Filtros Activos
+                    </h2>
+                    <span id="filter-count-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-white/80">0</span>
+                </div>
+                
+                <div id="active-filters-list" class="flex flex-col gap-2 max-h-40 overflow-y-auto">
+                    <!-- Los filtros activos se insertarán aquí dinámicamente -->
+                </div>
+                
+                <div class="border-t border-white/10 pt-2 flex flex-col gap-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] text-white/50 uppercase tracking-wider">Resultados</span>
+                        <span id="results-counter" class="text-xs font-bold text-white">0 de 107</span>
+                    </div>
+                    <button id="clear-all-filters-btn" class="w-full py-1.5 rounded-lg border border-white/10 bg-transparent text-white/50 hover:text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                        Limpiar Todos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel de Buffer -->
+            <div id="buffer-panel" class="hidden flex-col gap-3 bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-inner">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                    <h2 class="text-xs font-bold tracking-widest text-white/80 uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> Análisis de Buffer
+                    </h2>
+                    <button id="buffer-panel-close" class="text-white/40 hover:text-white transition-colors duration-200 font-bold text-sm outline-none">&times;</button>
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <!-- Distancia del buffer -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Distancia (metros)</label>
+                        <input type="number" id="buffer-distance" value="100" min="1" step="10" class="w-full bg-black/20 border border-white/10 rounded-lg p-2 text-xs text-white placeholder-white/30 focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200">
+                    </div>
+                    
+                    <!-- Opciones de buffer -->
+                    <div class="flex flex-col gap-2">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" id="buffer-dissolve" class="accent-emerald-400 cursor-pointer">
+                            <span class="text-xs text-white/80 group-hover:text-white transition-colors">Disolver polígonos</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" id="buffer-use-filter" checked class="accent-emerald-400 cursor-pointer">
+                            <span class="text-xs text-white/80 group-hover:text-white transition-colors">Usar filtro activo</span>
+                        </label>
+                    </div>
+                    
+                    <!-- Botón generar buffer -->
+                    <button id="generate-buffer-btn" class="w-full py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30 text-[10px] font-bold uppercase tracking-wider shadow-[0_4px_15px_rgba(16,185,129,0.15)] transition-all duration-200 outline-none">
+                        Generar Buffer
+                    </button>
+                    
+                    <!-- Resultado y descarga -->
+                    <div id="buffer-result" class="hidden flex-col gap-2 border-t border-white/10 pt-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] text-white/50 uppercase tracking-wider">Resultado</span>
+                            <span id="buffer-feature-count" class="text-[10px] font-bold text-emerald-300">0 polígonos</span>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button id="download-geojson-btn" class="flex-1 py-1.5 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                                GeoJSON
+                            </button>
+                            <button id="download-shapefile-btn" class="flex-1 py-1.5 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                                Shapefile
+                            </button>
+                        </div>
+                        
+                        <button id="clear-buffer-btn" class="w-full py-1.5 rounded-lg border border-red-400/30 bg-red-400/10 text-red-300/70 hover:text-red-300 hover:bg-red-400/20 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                            Limpiar Buffer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Filtros -->
+            <div id="filter-modal" class="hidden flex-col gap-3 bg-white/5 border border-white/10 rounded-xl p-4 shadow-inner mt-2">
+                <!-- Header -->
+                <div class="border-b border-white/10 pb-2 flex justify-between items-center">
+                    <h3 class="text-[10px] font-semibold tracking-widest text-white uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></span>
+                        <span>FILTRO: <span id="modal-filter-title" class="font-light">ATRIBUTO</span></span>
+                    </h3>
+                    <button id="modal-close-btn" class="text-white/50 hover:text-white transition-colors duration-200 font-bold text-sm select-none outline-none">&times;</button>
+                </div>
+                
+                <!-- Body -->
+                <div class="flex flex-col gap-3">
+                    <!-- Operator Selection -->
+                    <div id="operator-container" class="hidden flex flex-col gap-1.5">
+                        <label class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Operador</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="op-greater" class="py-1.5 px-2 rounded-lg border border-white/30 bg-white/20 text-[10px] font-medium tracking-wider transition-all duration-200 text-white shadow-sm outline-none" data-operator=">">
+                                Mayor a (&gt;)
+                            </button>
+                            <button id="op-less" class="py-1.5 px-2 rounded-lg border border-white/10 bg-white/5 text-[10px] font-medium tracking-wider transition-all duration-200 text-white/70 hover:bg-white/10 outline-none" data-operator="<">
+                                Menor a (&lt;)
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Text / Numeric -->
+                    <div class="flex flex-col gap-1.5">
+                        <label id="input-label" class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Escribir Valor</label>
+                        <input type="text" id="filter-input-val" class="w-full bg-black/20 border border-white/10 rounded-lg p-2 text-xs text-white placeholder-white/30 focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200" placeholder="Escribe un valor...">
+                    </div>
+                    
+                    <!-- Dropdown Selection -->
+                    <div id="dropdown-container" class="flex flex-col gap-1.5">
+                        <label class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">O Seleccionar</label>
+                        <div class="relative">
+                            <select id="filter-select-val" class="w-full bg-black/20 border border-white/10 rounded-lg p-2 pr-8 text-xs text-white focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200 appearance-none cursor-pointer">
+                                <option value="" class="text-slate-900">-- Selecciona una opción --</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white/50">
+                                <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer / Actions -->
+                <div class="flex flex-col gap-2 mt-1">
+                    <button id="modal-apply-btn" class="w-full py-1.5 rounded-lg bg-white/20 border border-white/30 text-white hover:bg-white/30 text-[10px] font-bold uppercase tracking-wider shadow-[0_4px_15px_rgba(255,255,255,0.1)] transition-all duration-200 outline-none">
+                        Aplicar
+                    </button>
+                    <div class="flex gap-2">
+                        <button id="modal-cancel-btn" class="flex-1 py-1.5 rounded-lg border border-white/10 bg-transparent text-white/70 hover:text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                            Cancelar
+                        </button>
+                        <button id="modal-clear-btn" class="hidden flex-1 py-1.5 rounded-lg border border-red-400/50 bg-red-400/10 text-red-200 hover:bg-red-400/20 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Estado y Botón de Acción -->
+        <div class="flex flex-col gap-6 mt-4">
+            <div class="bg-white/5 backdrop-blur-md border border-white/10 p-4 text-xs text-white/70 flex flex-col gap-2 rounded-xl shadow-lg">
+                <div class="flex justify-between">
+                    <span class="font-medium">ESTADO:</span>
+                    <span id="estado-conexion" class="text-white font-semibold tracking-wider animate-pulse">DESCONECTADO</span>
+                </div>
+            </div>
+
+            <button id="btn-init-map" class="w-full bg-white/10 backdrop-blur-lg border border-white/20 text-white font-medium tracking-widest py-4 px-6 rounded-xl uppercase transition-all duration-300 hover:bg-white/20 hover:shadow-[0_8px_30px_rgba(255,255,255,0.1)] active:scale-[0.98] outline-none">
+                INICIALIZAR MAPLIBRE
+            </button>
+
+            <button id="btn-buffer" class="hidden w-full bg-emerald-500/10 backdrop-blur-lg border border-emerald-400/30 text-emerald-300 font-medium tracking-widest py-3 px-6 rounded-xl uppercase transition-all duration-300 hover:bg-emerald-500/20 hover:shadow-[0_8px_30px_rgba(16,185,129,0.1)] active:scale-[0.98] outline-none">
+                ANÁLISIS BUFFER
+            </button>
+        </div>
+    </aside>
+
+    <!-- Contenedor Principal (Centro) -->
+    <main class="flex-1 h-full relative bg-transparent flex items-center justify-center overflow-hidden">
+        <!-- Orbes decorativos Glassmorphism -->
+        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-purple-500/20 rounded-full filter blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-500/20 rounded-full filter blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+
+        <!-- Filtros (Glass Chips) -->
+        <div class="absolute top-6 left-6 right-6 z-20 flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
+            <button class="neon-filter-chip relative px-4 py-2 rounded-full backdrop-blur-lg bg-white/10 border border-white/20 text-xs font-medium text-white transition-all duration-300 hover:bg-white/20 outline-none cursor-pointer shadow-[0_4px_15px_rgba(0,0,0,0.1)]" data-filter="ha" data-active="false">
+                <span class="chip-label">Área (ha)</span>
+                <span class="chip-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white text-[9px] font-bold text-slate-900 items-center justify-center shadow-[0_0_8px_rgba(255,255,255,0.5)]">1</span>
+            </button>
+            <button class="neon-filter-chip relative px-4 py-2 rounded-full backdrop-blur-lg bg-white/10 border border-white/20 text-xs font-medium text-white transition-all duration-300 hover:bg-white/20 outline-none cursor-pointer shadow-[0_4px_15px_rgba(0,0,0,0.1)]" data-filter="proceso_humedal_urbano" data-active="false">
+                <span class="chip-label">Proceso Urbano</span>
+                <span class="chip-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white text-[9px] font-bold text-slate-900 items-center justify-center shadow-[0_0_8px_rgba(255,255,255,0.5)]">1</span>
+            </button>
+            <button class="neon-filter-chip relative px-4 py-2 rounded-full backdrop-blur-lg bg-white/10 border border-white/20 text-xs font-medium text-white transition-all duration-300 hover:bg-white/20 outline-none cursor-pointer shadow-[0_4px_15px_rgba(0,0,0,0.1)]" data-filter="region" data-active="false">
+                <span class="chip-label">Región</span>
+                <span class="chip-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white text-[9px] font-bold text-slate-900 items-center justify-center shadow-[0_0_8px_rgba(255,255,255,0.5)]">1</span>
+            </button>
+            <button class="neon-filter-chip relative px-4 py-2 rounded-full backdrop-blur-lg bg-white/10 border border-white/20 text-xs font-medium text-white transition-all duration-300 hover:bg-white/20 outline-none cursor-pointer shadow-[0_4px_15px_rgba(0,0,0,0.1)]" data-filter="comuna" data-active="false">
+                <span class="chip-label">Comuna</span>
+                <span class="chip-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white text-[9px] font-bold text-slate-900 items-center justify-center shadow-[0_0_8px_rgba(255,255,255,0.5)]">1</span>
+            </button>
+            <button class="neon-filter-chip relative px-4 py-2 rounded-full backdrop-blur-lg bg-white/10 border border-white/20 text-xs font-medium text-white transition-all duration-300 hover:bg-white/20 outline-none cursor-pointer shadow-[0_4px_15px_rgba(0,0,0,0.1)]" data-filter="nombre_humedal" data-active="false">
+                <span class="chip-label">Nombre</span>
+                <span class="chip-badge hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white text-[9px] font-bold text-slate-900 items-center justify-center shadow-[0_0_8px_rgba(255,255,255,0.5)]">1</span>
+            </button>
+        </div>
+
+        <!-- Lienzo de MapLibre (Map Div) -->
+        <div id="map" class="h-full w-full relative z-0 flex items-center justify-center">
+            <!-- Mensaje de estado inicial del mapa -->
+            <div id="map-placeholder" class="text-center z-10 flex flex-col items-center gap-4 max-w-md p-8 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
+                <div class="relative w-16 h-16 flex items-center justify-center mb-2">
+                    <span class="absolute inset-0 rounded-full border-2 border-white/30 animate-ping"></span>
+                    <span class="w-4 h-4 rounded-full bg-white/80 animate-pulse shadow-[0_0_15px_rgba(255,255,255,0.6)]"></span>
+                </div>
+                <div class="text-white font-semibold uppercase tracking-widest text-sm mb-1">
+                    [ MOTOR ESPACIAL APAGADO ]
+                </div>
+                <p class="text-sm text-white/70 leading-relaxed font-light">
+                    Establezca la conexión con la base cartográfica inicializando el motor de MapLibre GL en la consola de control.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Panel de Gráficos (Derecha) -->
+    <aside id="charts-panel" class="w-[300px] h-full flex flex-col backdrop-blur-xl bg-black/20 border-l border-white/10 shadow-[-8px_0_30px_rgba(0,0,0,0.3)] flex-shrink-0 overflow-hidden">
+        <!-- Tabs -->
+        <div class="flex border-b border-white/10">
+            <button id="tab-humedales" class="flex-1 py-3 text-[10px] font-bold uppercase tracking-widest text-white/80 bg-white/10 border-b-2 border-cyan-400 transition-all duration-200 outline-none">
+                Humedales
+            </button>
+            <button id="tab-sinader" class="flex-1 py-3 text-[10px] font-bold uppercase tracking-widest text-white/40 bg-transparent border-b-2 border-transparent transition-all duration-200 outline-none hover:text-white/60">
+                SINADER
+            </button>
+        </div>
+
+        <!-- Chart Content -->
+        <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 scrollbar-hide">
+            <!-- Humedales Charts -->
+            <div id="charts-humedales" class="flex flex-col gap-4">
+                <div class="bg-white/5 rounded-xl border border-white/10 p-3" style="height:220px;">
+                    <h3 class="text-[9px] font-bold uppercase tracking-widest text-cyan-400 mb-2">Distribución por Región</h3>
+                    <div style="height:180px;"><canvas id="chart-humedales-region"></canvas></div>
+                </div>
+                <div class="bg-white/5 rounded-xl border border-white/10 p-3" style="height:200px;">
+                    <h3 class="text-[9px] font-bold uppercase tracking-widest text-cyan-400 mb-2">Proceso de Declaración</h3>
+                    <div style="height:160px;"><canvas id="chart-humedales-proceso"></canvas></div>
+                </div>
+                <div class="bg-white/5 rounded-xl border border-white/10 p-3" style="height:220px;">
+                    <h3 class="text-[9px] font-bold uppercase tracking-widest text-cyan-400 mb-2">Top 10 por Área (ha)</h3>
+                    <div style="height:180px;"><canvas id="chart-humedales-area"></canvas></div>
+                </div>
+            </div>
+
+            <!-- SINADER Charts -->
+            <div id="charts-sinader" class="hidden flex-col gap-4">
+                <div class="bg-white/5 rounded-xl border border-white/10 p-3" style="height:220px;">
+                    <h3 class="text-[9px] font-bold uppercase tracking-widest text-emerald-400 mb-2">Top 10 Rubros</h3>
+                    <div style="height:180px;"><canvas id="chart-sinader-rubros"></canvas></div>
+                </div>
+                <div class="bg-white/5 rounded-xl border border-white/10 p-3" style="height:200px;">
+                    <h3 class="text-[9px] font-bold uppercase tracking-widest text-emerald-400 mb-2">Tipo de Tratamiento</h3>
+                    <div style="height:160px;"><canvas id="chart-sinader-tratamiento"></canvas></div>
+                </div>
+                <div class="bg-white/5 rounded-xl border border-white/10 p-3" style="height:220px;">
+                    <h3 class="text-[9px] font-bold uppercase tracking-widest text-emerald-400 mb-2">Top 10 Regiones por Toneladas</h3>
+                    <div style="height:180px;"><canvas id="chart-sinader-region-ton"></canvas></div>
+                </div>
+                <div class="bg-white/5 rounded-xl border border-white/10 p-3" style="height:220px;">
+                    <h3 class="text-[9px] font-bold uppercase tracking-widest text-emerald-400 mb-2">Toneladas por Rubro</h3>
+                    <div style="height:180px;"><canvas id="chart-sinader-rubro-ton"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        let globalGeojsonData = null;
+        let mapInstance = null;
+        let currentFilters = {};
+        let uniqueValues = {};
+        let activeFilterKey = null;
+        let activeOperator = '>';
+
+        const originalChipLabels = {
+            'ha': 'Área (ha)',
+            'proceso_humedal_urbano': 'Proceso Urbano',
+            'region': 'Región',
+            'comuna': 'Comuna',
+            'nombre_humedal': 'Nombre'
+        };
+
+        // DOM Elements for custom modal
+        const filterModal = document.getElementById('filter-modal');
+        const modalFilterTitle = document.getElementById('modal-filter-title');
+        const filterInputVal = document.getElementById('filter-input-val');
+        const filterSelectVal = document.getElementById('filter-select-val');
+        const operatorContainer = document.getElementById('operator-container');
+        const opGreater = document.getElementById('op-greater');
+        const opLess = document.getElementById('op-less');
+        const modalClearBtn = document.getElementById('modal-clear-btn');
+        const modalCancelBtn = document.getElementById('modal-cancel-btn');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalApplyBtn = document.getElementById('modal-apply-btn');
+        const filterChips = document.querySelectorAll('.neon-filter-chip');
+
+        // Helper: update operator button styles
+        function setOperator(op) {
+            activeOperator = op;
+            if (op === '>') {
+                opGreater.className = "py-2 px-3 border border-cyan-500/40 bg-cyan-950/20 text-xs uppercase tracking-wider text-cyan-400 outline-none";
+                opLess.className = "py-2 px-3 border border-slate-700 bg-slate-950/60 text-xs uppercase tracking-wider text-slate-400 hover:border-cyan-500/50 outline-none";
+            } else {
+                opLess.className = "py-2 px-3 border border-cyan-500/40 bg-cyan-950/20 text-xs uppercase tracking-wider text-cyan-400 outline-none";
+                opGreater.className = "py-2 px-3 border border-slate-700 bg-slate-950/60 text-xs uppercase tracking-wider text-slate-400 hover:border-cyan-500/50 outline-none";
+            }
+        }
+
+        // DOM Elements for active filters panel
+        const activeFiltersPanel = document.getElementById('active-filters-panel');
+        const activeFiltersList = document.getElementById('active-filters-list');
+        const filterCountBadge = document.getElementById('filter-count-badge');
+        const resultsCounter = document.getElementById('results-counter');
+        const clearAllFiltersBtn = document.getElementById('clear-all-filters-btn');
+
+        // Helper: Restore original label of chip
+        function restoreChipLabel(chip) {
+            const key = chip.dataset.filter;
+            const label = chip.querySelector('.chip-label');
+            const badge = chip.querySelector('.chip-badge');
+            if (label) label.textContent = originalChipLabels[key];
+            if (badge) badge.classList.add('hidden');
+        }
+
+        // Helper: Update chip UI based on state
+        function updateChipUI(key) {
+            const chip = Array.from(filterChips).find(c => c.dataset.filter === key);
+            if (!chip) return;
+
+            const label = chip.querySelector('.chip-label');
+            const badge = chip.querySelector('.chip-badge');
+
+            chip.dataset.active = 'true';
+            chip.classList.remove('border-white/20', 'bg-white/10');
+            chip.classList.add('border-white', 'bg-white/15', 'shadow-[0_0_15px_rgba(255,255,255,0.3)]');
+
+            const filterData = currentFilters[key];
+            if (key === 'ha') {
+                const symbol = filterData.operator === '>' ? '>' : '<';
+                if (label) label.textContent = `Área: ${symbol} ${parseFloat(filterData.value).toFixed(1)} ha`;
+            } else {
+                const displayVal = filterData.value.length > 12 ? filterData.value.substring(0, 10) + '...' : filterData.value;
+                if (label) label.textContent = `${originalChipLabels[key]}: ${displayVal}`;
+            }
+
+            if (badge) badge.classList.remove('hidden');
+        }
+
+        // Helper: Update active filters panel
+        function updateActiveFiltersPanel() {
+            const filterKeys = Object.keys(currentFilters);
+            const filterCount = filterKeys.length;
+
+            if (filterCount === 0) {
+                activeFiltersPanel.classList.add('hidden');
+                activeFiltersPanel.classList.remove('flex');
+                return;
+            }
+
+            activeFiltersPanel.classList.remove('hidden');
+            activeFiltersPanel.classList.add('flex');
+            filterCountBadge.textContent = filterCount;
+
+            activeFiltersList.innerHTML = '';
+            filterKeys.forEach(key => {
+                const filterData = currentFilters[key];
+                const filterItem = document.createElement('div');
+                filterItem.className = 'flex items-center justify-between px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-xs';
+
+                let displayText = '';
+                if (key === 'ha') {
+                    const symbol = filterData.operator === '>' ? '>' : '<';
+                    displayText = `Área: ${symbol} ${parseFloat(filterData.value).toFixed(1)} ha`;
+                } else {
+                    displayText = filterData.value.length > 18 ? filterData.value.substring(0, 16) + '...' : filterData.value;
+                }
+
+                filterItem.innerHTML = `
+                    <span class="text-white/80 truncate mr-2">${originalChipLabels[key]}: ${displayText}</span>
+                    <button class="remove-filter-btn text-white/40 hover:text-white transition-colors duration-200 font-bold text-sm outline-none flex-shrink-0" data-key="${key}">&times;</button>
+                `;
+                activeFiltersList.appendChild(filterItem);
+            });
+
+            activeFiltersList.querySelectorAll('.remove-filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    clearFilter(btn.dataset.key);
+                });
+            });
+        }
+
+        // Helper: Update results counter
+        function updateResultsCounter(count) {
+            const total = globalGeojsonData ? globalGeojsonData.features.length : 0;
+            if (count === 0 && Object.keys(currentFilters).length === 0) {
+                resultsCounter.textContent = `${total} de ${total}`;
+            } else {
+                resultsCounter.textContent = `${count} de ${total}`;
+            }
+        }
+
+        // Helper: Clear a specific filter
+        function clearFilter(key) {
+            delete currentFilters[key];
+            
+            const chip = Array.from(filterChips).find(c => c.dataset.filter === key);
+            if (chip) {
+                chip.dataset.active = 'false';
+                chip.classList.remove('border-white', 'bg-white/15', 'shadow-[0_0_15px_rgba(255,255,255,0.3)]');
+                chip.classList.add('border-white/20', 'bg-white/10');
+                restoreChipLabel(chip);
+            }
+            
+            applyFiltersAndZoom();
+        }
+
+        // Helper: Clear all filters
+        function clearAllFilters() {
+            Object.keys(currentFilters).forEach(key => {
+                const chip = Array.from(filterChips).find(c => c.dataset.filter === key);
+                if (chip) {
+                    chip.dataset.active = 'false';
+                    chip.classList.remove('border-white', 'bg-white/15', 'shadow-[0_0_15px_rgba(255,255,255,0.3)]');
+                    chip.classList.add('border-white/20', 'bg-white/10');
+                    restoreChipLabel(chip);
+                }
+            });
+            currentFilters = {};
+            applyFiltersAndZoom();
+        }
+
+        // Helper: Open custom filter modal
+        function openFilterModal(filterKey) {
+            activeFilterKey = filterKey;
+            modalFilterTitle.textContent = filterKey.replace(/_/g, ' ').toUpperCase();
+            
+            // Populate select dropdown
+            filterSelectVal.innerHTML = '<option value="">-- Selecciona una opción --</option>';
+            const vals = uniqueValues[filterKey] || [];
+            vals.forEach(val => {
+                const opt = document.createElement('option');
+                opt.value = val;
+                opt.textContent = filterKey === 'ha' ? `${parseFloat(val).toFixed(2)} ha` : val;
+                opt.className = "bg-slate-900 text-slate-300";
+                filterSelectVal.appendChild(opt);
+            });
+            
+            // Setup views & pre-fill existing settings
+            if (currentFilters[filterKey]) {
+                modalClearBtn.classList.remove('hidden');
+                const filterData = currentFilters[filterKey];
+                filterInputVal.value = filterData.value;
+                filterSelectVal.value = filterData.value;
+                
+                if (filterKey === 'ha') {
+                    operatorContainer.classList.remove('hidden');
+                    setOperator(filterData.operator || '>');
+                } else {
+                    operatorContainer.classList.add('hidden');
+                }
+            } else {
+                modalClearBtn.classList.add('hidden');
+                filterInputVal.value = '';
+                filterSelectVal.value = '';
+                
+                if (filterKey === 'ha') {
+                    operatorContainer.classList.remove('hidden');
+                    setOperator('>');
+                } else {
+                    operatorContainer.classList.add('hidden');
+                }
+            }
+            
+            filterModal.classList.remove('hidden');
+        }
+
+        // Modal event handlers setup
+        filterSelectVal.addEventListener('change', () => {
+            if (filterSelectVal.value) {
+                filterInputVal.value = filterSelectVal.value;
+            }
+        });
+
+        const closeModal = () => {
+            filterModal.classList.add('hidden');
+            activeFilterKey = null;
+        };
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalCancelBtn.addEventListener('click', closeModal);
+        
+        filterModal.addEventListener('click', (e) => {
+            if (e.target === filterModal) {
+                closeModal();
+            }
+        });
+
+        opGreater.addEventListener('click', () => setOperator('>'));
+        opLess.addEventListener('click', () => setOperator('<'));
+
+        modalClearBtn.addEventListener('click', () => {
+            if (activeFilterKey) {
+                clearFilter(activeFilterKey);
+                closeModal();
+            }
+        });
+
+        modalApplyBtn.addEventListener('click', () => {
+            if (!activeFilterKey) return;
+            const val = filterInputVal.value.trim();
+            if (val === '') {
+                clearFilter(activeFilterKey);
+                closeModal();
+                return;
+            }
+
+            if (activeFilterKey === 'ha') {
+                const parsedVal = parseFloat(val);
+                if (isNaN(parsedVal)) {
+                    alert("Por favor, ingrese un número válido para el área.");
+                    return;
+                }
+                currentFilters[activeFilterKey] = {
+                    operator: activeOperator,
+                    value: parsedVal.toString()
+                };
+            } else {
+                currentFilters[activeFilterKey] = {
+                    value: val
+                };
+            }
+
+            updateChipUI(activeFilterKey);
+            applyFiltersAndZoom();
+            closeModal();
+        });
+
+        // Event listeners for filter chips to trigger custom modal
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                if (!globalGeojsonData) {
+                    alert("Por favor, inicializa el mapa y carga los datos primero.");
+                    return;
+                }
+                const filterKey = chip.dataset.filter;
+                openFilterModal(filterKey);
+            });
+        });
+
+        // Event listener for clear all filters button
+        clearAllFiltersBtn.addEventListener('click', clearAllFilters);
+
+        // Función para aplicar filtros y hacer zoom
+        function applyFiltersAndZoom() {
+            if (!mapInstance || !globalGeojsonData) return;
+
+            const hasFilters = Object.keys(currentFilters).length > 0;
+
+            // Calcular features filtradas
+            let filteredFeatures = [];
+            if (hasFilters) {
+                filteredFeatures = globalGeojsonData.features.filter(f => {
+                    let match = true;
+                    for (const [key, filterData] of Object.entries(currentFilters)) {
+                        if (key === 'ha') {
+                            const val = parseFloat(filterData.value);
+                            if (filterData.operator === '>') {
+                                if (!(f.properties[key] > val)) match = false;
+                            } else {
+                                if (!(f.properties[key] < val)) match = false;
+                            }
+                        } else {
+                            if (f.properties[key] !== filterData.value) match = false;
+                        }
+                    }
+                    return match;
+                });
+            }
+
+            // Actualizar feature-states para resaltado visual
+            globalGeojsonData.features.forEach(f => {
+                const isFiltered = hasFilters ? filteredFeatures.includes(f) : false;
+                mapInstance.setFeatureState(
+                    { source: 'humedales', id: f.id },
+                    { filtered: isFiltered }
+                );
+            });
+
+            // Actualizar panel de filtros activos
+            updateActiveFiltersPanel();
+
+            // Actualizar contador de resultados
+            if (hasFilters) {
+                updateResultsCounter(filteredFeatures.length);
+            } else {
+                updateResultsCounter(globalGeojsonData.features.length);
+            }
+
+            // Si no hay filtros, mostrar todo y hacer zoom general
+            if (!hasFilters) {
+                const bbox = turf.bbox(globalGeojsonData);
+                mapInstance.fitBounds(bbox, { padding: 50, duration: 1000 });
+                return;
+            }
+
+            // Hacer zoom a features filtradas
+            if (filteredFeatures.length > 0) {
+                const fc = turf.featureCollection(filteredFeatures);
+                const bbox = turf.bbox(fc);
+                mapInstance.fitBounds(bbox, { padding: 50, maxZoom: 14, duration: 1000 });
+            } else {
+                console.log("No features match the filter");
+            }
+        }
+
+        const btn = document.getElementById('btn-init-map');
+        const stateStatus = document.getElementById('estado-conexion');
+
+        btn.addEventListener('click', () => {
+            document.getElementById('map-placeholder').classList.add('hidden');
+            if(stateStatus) {
+                stateStatus.textContent = "INICIALIZANDO...";
+                stateStatus.classList.remove('text-fuchsia-500');
+                stateStatus.classList.add('text-cyan-400');
+            }
+
+            mapInstance = new maplibregl.Map({
+                container: 'map',
+                style: {
+                    version: 8,
+                    sources: {
+                        'carto-dark': {
+                            type: 'raster',
+                            tiles: [
+                                'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                                'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                                'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+                            ],
+                            tileSize: 256,
+                            attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
+                        }
+                    },
+                    layers: [{
+                        id: 'carto-dark-layer',
+                        type: 'raster',
+                        source: 'carto-dark',
+                        minzoom: 0,
+                        maxzoom: 22
+                    }]
+                },
+                center: [-70.6693, -33.4489], // Santiago, Chile aprox
+                zoom: 4
+            });
+
+            mapInstance.on('load', async () => {
+                if(stateStatus) stateStatus.textContent = "CARGANDO DATOS...";
+                
+                try {
+                    // Fetch GeoJSON local - asegúrate de correr en un servidor HTTP
+                    const response = await fetch('./Humedales Urbanos.geojson');
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    globalGeojsonData = await response.json();
+
+                    // Extraer y ordenar valores únicos para los filtros
+                    const filterKeys = ['ha', 'proceso_humedal_urbano', 'region', 'comuna', 'nombre_humedal'];
+                    filterKeys.forEach(key => {
+                        const vals = new Set();
+                        globalGeojsonData.features.forEach(f => {
+                            const v = f.properties[key];
+                            if (v !== undefined && v !== null && String(v).trim() !== '') {
+                                vals.add(v);
+                            }
+                        });
+                        if (key === 'ha') {
+                            uniqueValues[key] = Array.from(vals).map(Number).sort((a, b) => a - b);
+                        } else {
+                            uniqueValues[key] = Array.from(vals).map(String).sort((a, b) => a.localeCompare(b));
+                        }
+                    });
+
+                    // Generate numeric IDs for feature state if missing
+                    globalGeojsonData.features.forEach((f, idx) => {
+                        f.id = f.properties.objectid || idx;
+                    });
+
+                    // Añadir source
+                    mapInstance.addSource('humedales', {
+                        type: 'geojson',
+                        data: globalGeojsonData,
+                        generateId: true
+                    });
+
+                    // Añadir capa de polígonos (Relleno Blanco Minimalista)
+                    mapInstance.addLayer({
+                        'id': 'humedales-fill',
+                        'type': 'fill',
+                        'source': 'humedales',
+                        'paint': {
+                            'fill-color': [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                '#ffffff',
+                                '#94a3b8'
+                            ],
+                            'fill-opacity': [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                [
+                                    'case',
+                                    ['boolean', ['feature-state', 'hover'], false],
+                                    0.6,
+                                    0.35
+                                ],
+                                [
+                                    'case',
+                                    ['boolean', ['feature-state', 'hover'], false],
+                                    0.2,
+                                    0.08
+                                ]
+                            ]
+                        }
+                    });
+
+                    // Añadir capa de líneas (Bordes Blancos Minimalistas)
+                    mapInstance.addLayer({
+                        'id': 'humedales-border',
+                        'type': 'line',
+                        'source': 'humedales',
+                        'paint': {
+                            'line-color': [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                '#ffffff',
+                                'rgba(255,255,255,0.2)'
+                            ],
+                            'line-width': [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                2.5,
+                                1
+                            ],
+                            'line-blur': 0.5
+                        }
+                    });
+
+                    // Calcular bounds generales
+                    const bbox = turf.bbox(globalGeojsonData);
+                    mapInstance.fitBounds(bbox, { padding: 50, duration: 1500 });
+                    
+                    if(stateStatus) {
+                        stateStatus.textContent = "CONECTADO";
+                        stateStatus.classList.remove('animate-pulse');
+                    }
+
+                    // Interacciones (Hover & Popups)
+                    let hoveredStateId = null;
+                    const popup = new maplibregl.Popup({
+                        closeButton: false,
+                        closeOnClick: false,
+                        maxWidth: '300px'
+                    });
+
+                    // Modificar clases del popup para evitar el fondo blanco nativo y usar Tailwind
+                    popup.on('open', () => {
+                        const content = popup.getElement().querySelector('.maplibregl-popup-content');
+                        const tip = popup.getElement().querySelector('.maplibregl-popup-tip');
+                        if(content) content.className = 'maplibregl-popup-content bg-transparent p-0 shadow-none m-0';
+                        if(tip) tip.style.display = 'none';
+                    });
+
+                    mapInstance.on('mousemove', 'humedales-fill', (e) => {
+                        if (e.features.length > 0) {
+                            if (hoveredStateId !== null) {
+                                mapInstance.setFeatureState(
+                                    { source: 'humedales', id: hoveredStateId },
+                                    { hover: false }
+                                );
+                            }
+                            
+                            hoveredStateId = e.features[0].id;
+                            
+                            if(hoveredStateId !== null) {
+                                mapInstance.setFeatureState(
+                                    { source: 'humedales', id: hoveredStateId },
+                                    { hover: true }
+                                );
+                            }
+
+                            mapInstance.getCanvas().style.cursor = 'pointer';
+                            const props = e.features[0].properties;
+                            
+                            const htmlContent = `
+                                <div style="background:rgba(2,6,23,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(6,182,212,0.3);border-radius:12px;padding:16px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#e2e8f0;box-shadow:0 8px 32px rgba(0,0,0,0.5),0 0 15px rgba(6,182,212,0.1);min-width:220px;">
+                                    <div style="font-size:14px;font-weight:600;color:#06b6d4;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(6,182,212,0.2);text-shadow:0 0 10px rgba(6,182,212,0.5);word-break:break-word;">${props.nombre_humedal || 'Sin Nombre'}</div>
+                                    <div style="display:flex;flex-direction:column;gap:5px;">
+                                        <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Región</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:140px;">${props.region}</span></div>
+                                        <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Comuna</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:140px;">${props.comuna}</span></div>
+                                        <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Área</span><span style="color:#22d3ee;font-weight:600;">${parseFloat(props.ha).toFixed(2)} ha</span></div>
+                                        <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Proceso</span><span style="color:#f1f5f9;font-weight:500;">${props.proceso_humedal_urbano || '-'}</span></div>
+                                    </div>
+                                    <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);font-size:10px;color:#64748b;text-align:right;">${props.cod_humedal || ''}</div>
+                                </div>
+                            `;
+                            
+                            popup.setLngLat(e.lngLat)
+                                .setHTML(htmlContent)
+                                .addTo(mapInstance);
+                        }
+                    });
+
+                    mapInstance.on('mouseleave', 'humedales-fill', () => {
+                        if (hoveredStateId !== null) {
+                            mapInstance.setFeatureState(
+                                { source: 'humedales', id: hoveredStateId },
+                                { hover: false }
+                            );
+                        }
+                        hoveredStateId = null;
+                        mapInstance.getCanvas().style.cursor = '';
+                        popup.remove();
+                    });
+
+                } catch (err) {
+                    console.error("Error cargando GeoJSON:", err);
+                    if(stateStatus) {
+                        stateStatus.textContent = "ERROR DATOS";
+                        stateStatus.classList.replace('text-cyan-400', 'text-red-500');
+                    }
+                }
+            });
+
+        }, { once: true });
+
+        // ============================================
+        // BUFFER ANALYSIS FUNCTIONALITY
+        // ============================================
+        
+        let bufferResultData = null;
+        let bufferLayerVisible = false;
+
+        // DOM Elements for buffer
+        const btnBuffer = document.getElementById('btn-buffer');
+        const bufferPanel = document.getElementById('buffer-panel');
+        const bufferPanelClose = document.getElementById('buffer-panel-close');
+        const bufferDistance = document.getElementById('buffer-distance');
+        const bufferDissolve = document.getElementById('buffer-dissolve');
+        const bufferUseFilter = document.getElementById('buffer-use-filter');
+        const generateBufferBtn = document.getElementById('generate-buffer-btn');
+        const bufferResult = document.getElementById('buffer-result');
+        const bufferFeatureCount = document.getElementById('buffer-feature-count');
+        const downloadGeojsonBtn = document.getElementById('download-geojson-btn');
+        const downloadShapefileBtn = document.getElementById('download-shapefile-btn');
+        const clearBufferBtn = document.getElementById('clear-buffer-btn');
+        const btnInitMap = document.getElementById('btn-init-map');
+
+        // Show buffer button when map is initialized
+        btnInitMap.addEventListener('click', () => {
+            setTimeout(() => {
+                btnBuffer.classList.remove('hidden');
+            }, 100);
+        });
+
+        // Toggle buffer panel
+        btnBuffer.addEventListener('click', () => {
+            bufferPanel.classList.toggle('hidden');
+            bufferPanel.classList.toggle('flex');
+        });
+
+        bufferPanelClose.addEventListener('click', () => {
+            bufferPanel.classList.add('hidden');
+            bufferPanel.classList.remove('flex');
+        });
+
+        // Generate buffer
+        generateBufferBtn.addEventListener('click', () => {
+            if (!globalGeojsonData || !mapInstance) {
+                alert('Primero inicializa el mapa y carga los datos.');
+                return;
+            }
+
+            const distance = parseFloat(bufferDistance.value);
+            if (isNaN(distance) || distance <= 0) {
+                alert('Ingresa una distancia válida en metros.');
+                return;
+            }
+
+            const dissolve = bufferDissolve.checked;
+            const useFilter = bufferUseFilter.checked;
+
+            // Get features to process
+            let featuresToProcess = [];
+            if (useFilter && Object.keys(currentFilters).length > 0) {
+                // Use filtered features
+                featuresToProcess = globalGeojsonData.features.filter(f => {
+                    let match = true;
+                    for (const [key, filterData] of Object.entries(currentFilters)) {
+                        if (key === 'ha') {
+                            const val = parseFloat(filterData.value);
+                            if (filterData.operator === '>') {
+                                if (!(f.properties[key] > val)) match = false;
+                            } else {
+                                if (!(f.properties[key] < val)) match = false;
+                            }
+                        } else {
+                            if (f.properties[key] !== filterData.value) match = false;
+                        }
+                    }
+                    return match;
+                });
+            } else {
+                featuresToProcess = globalGeojsonData.features;
+            }
+
+            if (featuresToProcess.length === 0) {
+                alert('No hay features para procesar.');
+                return;
+            }
+
+            // Generate buffers
+            generateBufferBtn.textContent = 'GENERANDO...';
+            generateBufferBtn.disabled = true;
+
+            setTimeout(() => {
+                try {
+                    const buffers = [];
+                    featuresToProcess.forEach((feature, idx) => {
+                        // Convert MultiPolygon to individual Polygons for processing
+                        let geometries = [];
+                        if (feature.geometry.type === 'MultiPolygon') {
+                            feature.geometry.coordinates.forEach(polygonCoords => {
+                                geometries.push({
+                                    type: 'Feature',
+                                    properties: feature.properties,
+                                    geometry: {
+                                        type: 'Polygon',
+                                        coordinates: polygonCoords
+                                    }
+                                });
+                            });
+                        } else {
+                            geometries.push(feature);
+                        }
+
+                        geometries.forEach(geom => {
+                            try {
+                                const buffered = turf.buffer(geom, distance, { units: 'meters' });
+                                if (buffered) {
+                                    // Flatten MultiPolygon results to Polygon
+                                    if (buffered.geometry.type === 'MultiPolygon') {
+                                        buffered.geometry.coordinates.forEach(polyCoords => {
+                                            buffers.push({
+                                                type: 'Feature',
+                                                properties: {
+                                                    ...feature.properties,
+                                                    buffer_distance_m: distance,
+                                                    buffer_source_id: feature.properties.objectid || idx
+                                                },
+                                                geometry: {
+                                                    type: 'Polygon',
+                                                    coordinates: polyCoords
+                                                }
+                                            });
+                                        });
+                                    } else {
+                                        buffered.properties = {
+                                            ...feature.properties,
+                                            buffer_distance_m: distance,
+                                            buffer_source_id: feature.properties.objectid || idx
+                                        };
+                                        buffers.push(buffered);
+                                    }
+                                }
+                            } catch (e) {
+                                console.warn('Error procesando feature:', idx, e);
+                            }
+                        });
+                    });
+
+                    let finalFeatures = buffers;
+                    if (dissolve && buffers.length > 1) {
+                        try {
+                            // Try to dissolve using union instead of dissolve
+                            let merged = buffers[0];
+                            for (let i = 1; i < buffers.length; i++) {
+                                try {
+                                    merged = turf.union(merged, buffers[i]);
+                                } catch (e) {
+                                    // If union fails, keep the larger one
+                                    console.warn('Union failed for feature', i, e);
+                                }
+                            }
+                            merged.properties = {
+                                dissolved: true,
+                                buffer_distance_m: distance,
+                                feature_count: buffers.length,
+                                id: 0
+                            };
+                            finalFeatures = [merged];
+                        } catch (e) {
+                            console.warn('Dissolve failed, using individual buffers:', e);
+                            finalFeatures = buffers;
+                        }
+                    }
+
+                    bufferResultData = turf.featureCollection(finalFeatures);
+
+                    // Add or update buffer layer on map
+                    if (mapInstance.getSource('buffer-source')) {
+                        mapInstance.getSource('buffer-source').setData(bufferResultData);
+                    } else {
+                        mapInstance.addSource('buffer-source', {
+                            type: 'geojson',
+                            data: bufferResultData
+                        });
+
+                        mapInstance.addLayer({
+                            id: 'buffer-fill',
+                            type: 'fill',
+                            source: 'buffer-source',
+                            paint: {
+                                'fill-color': '#10b981',
+                                'fill-opacity': 0.15
+                            }
+                        });
+
+                        mapInstance.addLayer({
+                            id: 'buffer-outline',
+                            type: 'line',
+                            source: 'buffer-source',
+                            paint: {
+                                'line-color': '#34d399',
+                                'line-width': 2,
+                                'line-dasharray': [5, 3]
+                            }
+                        });
+                    }
+
+                    bufferLayerVisible = true;
+
+                    // Zoom to buffer extent
+                    const bbox = turf.bbox(bufferResultData);
+                    mapInstance.fitBounds(bbox, { padding: 50, maxZoom: 14, duration: 1000 });
+
+                    // Update UI
+                    bufferFeatureCount.textContent = `${finalFeatures.length} polígonos`;
+                    bufferResult.classList.remove('hidden');
+                    bufferResult.classList.add('flex');
+
+                    // Cache the result
+                    window._cachedBuffer = bufferResultData;
+
+                } catch (err) {
+                    console.error('Error generando buffer:', err);
+                    alert('Error al generar el buffer: ' + err.message);
+                }
+
+                generateBufferBtn.textContent = 'GENERAR BUFFER';
+                generateBufferBtn.disabled = false;
+            }, 50);
+        });
+
+        // Download GeoJSON
+        downloadGeojsonBtn.addEventListener('click', () => {
+            if (!bufferResultData) {
+                alert('Primero genera un buffer.');
+                return;
+            }
+
+            const dataStr = JSON.stringify(bufferResultData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `buffer_${bufferDistance.value}m_${new Date().toISOString().slice(0,10)}.geojson`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // Download Shapefile
+        downloadShapefileBtn.addEventListener('click', async () => {
+            if (!bufferResultData) {
+                alert('Primero genera un buffer.');
+                return;
+            }
+
+            try {
+                downloadShapefileBtn.textContent = 'EXPORTANDO...';
+                downloadShapefileBtn.disabled = true;
+
+                // Convert GeoJSON to Shapefile using shpwrite
+                const options = {
+                    folder: 'buffer_shapefile',
+                    types: {
+                        polygon: 'buffer_polygons'
+                    }
+                };
+
+                shpwrite.download(bufferResultData, options);
+
+            } catch (err) {
+                console.error('Error exportando Shapefile:', err);
+                // Fallback: download as GeoJSON if Shapefile fails
+                alert('Error al exportar Shapefile. Se descargará como GeoJSON.');
+                const dataStr = JSON.stringify(bufferResultData, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `buffer_${bufferDistance.value}m_${new Date().toISOString().slice(0,10)}.geojson`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            downloadShapefileBtn.textContent = 'SHAPEFILE';
+            downloadShapefileBtn.disabled = false;
+        });
+
+        // Clear buffer
+        clearBufferBtn.addEventListener('click', () => {
+            if (mapInstance.getLayer('buffer-fill')) {
+                mapInstance.removeLayer('buffer-fill');
+            }
+            if (mapInstance.getLayer('buffer-outline')) {
+                mapInstance.removeLayer('buffer-outline');
+            }
+            if (mapInstance.getSource('buffer-source')) {
+                mapInstance.removeSource('buffer-source');
+            }
+
+            bufferResultData = null;
+            bufferLayerVisible = false;
+            bufferResult.classList.add('hidden');
+            bufferResult.classList.remove('flex');
+            window._cachedBuffer = null;
+        });
+
+        // ============================================
+        // SINADER LAYER FUNCTIONALITY
+        // ============================================
+
+        const layerHumedales = document.getElementById('layer-humedales');
+        const layerSinader = document.getElementById('layer-sinader');
+        const sinaderCategoryPanel = document.getElementById('sinader-category-panel');
+        const sinaderCategorySelect = document.getElementById('sinader-category-select');
+        const sinaderLegend = document.getElementById('sinader-legend');
+
+        let sinaderData = null;
+        let sinaderLoaded = false;
+
+        // Color palettes for categories
+        const colorPalettes = {
+            rubro: [
+                '#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4',
+                '#3b82f6', '#8b5cf6', '#ec4899', '#f43f5e', '#14b8a6',
+                '#84cc16', '#a855f7', '#6366f1', '#0ea5e9', '#d946ef'
+            ],
+            region: [
+                '#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4',
+                '#3b82f6', '#8b5cf6', '#ec4899', '#f43f5e', '#14b8a6',
+                '#84cc16', '#a855f7', '#6366f1', '#0ea5e9', '#d946ef', '#78716c'
+            ],
+            tratamiento_n1_name: [
+                '#ef4444', '#22c55e', '#3b82f6'
+            ]
+        };
+
+        // Category labels
+        const categoryLabels = {
+            rubro: 'Rubro (Actividad)',
+            region: 'Región',
+            tratamiento_n1_name: 'Tipo de Tratamiento'
+        };
+
+        // Toggle humedales layer
+        layerHumedales.addEventListener('change', () => {
+            if (!mapInstance) return;
+            const visible = layerHumedales.checked;
+            mapInstance.setLayoutProperty('humedales-fill', 'visibility', visible ? 'visible' : 'none');
+            mapInstance.setLayoutProperty('humedales-border', 'visibility', visible ? 'visible' : 'none');
+        });
+
+        // Toggle SINADER layer
+        layerSinader.addEventListener('change', async () => {
+            if (!mapInstance) return;
+
+            if (layerSinader.checked) {
+                sinaderCategoryPanel.classList.remove('hidden');
+                sinaderCategoryPanel.classList.add('flex');
+
+                if (!sinaderLoaded) {
+                    await loadSinaderLayer();
+                } else {
+                    mapInstance.setLayoutProperty('sinader-circle', 'visibility', 'visible');
+                }
+            } else {
+                sinaderCategoryPanel.classList.add('hidden');
+                sinaderCategoryPanel.classList.remove('flex');
+                mapInstance.setLayoutProperty('sinader-circle', 'visibility', 'none');
+            }
+        });
+
+        async function loadSinaderLayer() {
+            try {
+                const response = await fetch('./sinader-2024-lite.geojson');
+                if (!response.ok) throw new Error('Error loading SINADER data');
+                sinaderData = await response.json();
+
+                mapInstance.addSource('sinader', {
+                    type: 'geojson',
+                    data: sinaderData
+                });
+
+                const category = sinaderCategorySelect.value;
+                const colors = colorPalettes[category];
+                const uniqueValues = [...new Set(sinaderData.features.map(f => f.properties[category]))].filter(v => v).sort();
+
+                // Build match expression for MapLibre
+                const matchExpr = ['match', ['get', category]];
+                uniqueValues.forEach((val, i) => {
+                    matchExpr.push(val, colors[i % colors.length]);
+                });
+                matchExpr.push('#ffffff'); // default color
+
+                mapInstance.addLayer({
+                    id: 'sinader-circle',
+                    type: 'circle',
+                    source: 'sinader',
+                    paint: {
+                        'circle-radius': 4,
+                        'circle-color': matchExpr,
+                        'circle-opacity': 0.7,
+                        'circle-stroke-width': 1,
+                        'circle-stroke-color': '#ffffff',
+                        'circle-stroke-opacity': 0.3
+                    }
+                });
+
+                // Add hover popup
+                const sinaderPopup = new maplibregl.Popup({
+                    closeButton: false,
+                    closeOnClick: false,
+                    maxWidth: '300px'
+                });
+
+                sinaderPopup.on('open', () => {
+                    const content = sinaderPopup.getElement().querySelector('.maplibregl-popup-content');
+                    const tip = sinaderPopup.getElement().querySelector('.maplibregl-popup-tip');
+                    if (content) content.className = 'maplibregl-popup-content bg-transparent p-0 shadow-none m-0';
+                    if (tip) tip.style.display = 'none';
+                });
+
+                mapInstance.on('mousemove', 'sinader-circle', (e) => {
+                    if (e.features.length > 0) {
+                        mapInstance.getCanvas().style.cursor = 'pointer';
+                        const props = e.features[0].properties;
+                        const coords = e.features[0].geometry.coordinates.slice();
+
+                        // Truncate long text
+                        const truncate = (str, max) => str && str.length > max ? str.substring(0, max) + '...' : str;
+                        const lerShort = truncate(props.LER_capitulo, 45);
+
+                        const html = `
+                            <div style="background:rgba(2,6,23,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:16px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#e2e8f0;box-shadow:0 8px 32px rgba(0,0,0,0.5),0 0 15px rgba(16,185,129,0.1);min-width:240px;max-width:300px;">
+                                <div style="font-size:14px;font-weight:600;color:#10b981;margin-bottom:4px;text-shadow:0 0 10px rgba(16,185,129,0.5);word-break:break-word;">${props.nombre_establecimiento || 'Sin nombre'}</div>
+                                <div style="font-size:10px;color:#64748b;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(16,185,129,0.15);">${props.razon_social || ''} · ${props.rut_razon_social || ''}</div>
+                                <div style="display:flex;flex-direction:column;gap:5px;">
+                                    <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Rubro</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:160px;">${truncate(props.rubro, 28)}</span></div>
+                                    <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Región</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:160px;">${props.region || '-'}</span></div>
+                                    <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Comuna</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:160px;">${props.comuna || '-'}</span></div>
+                                    <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Toneladas</span><span style="color:#22d3ee;font-weight:600;">${props.cantidad_toneladas ? Number(props.cantidad_toneladas).toLocaleString('es-CL') : '-'}</span></div>
+                                    <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Tratamiento</span><span style="color:#f1f5f9;font-weight:500;">${props.tratamiento_n1_name || '-'}</span></div>
+                                </div>
+                                ${lerShort ? `<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748b;">LER: ${lerShort}</div>` : ''}
+                            </div>
+                        `;
+
+                        sinaderPopup.setLngLat(coords).setHTML(html).addTo(mapInstance);
+                    }
+                });
+
+                mapInstance.on('mouseleave', 'sinader-circle', () => {
+                    mapInstance.getCanvas().style.cursor = '';
+                    sinaderPopup.remove();
+                });
+
+                updateSinaderLegend(category, uniqueValues, colors);
+                sinaderLoaded = true;
+
+            } catch (err) {
+                console.error('Error loading SINADER:', err);
+                alert('Error cargando capa SINADER: ' + err.message);
+                layerSinader.checked = false;
+            }
+        }
+
+        function updateSinaderLegend(category, values, colors) {
+            sinaderLegend.innerHTML = '';
+            values.forEach((val, i) => {
+                if (!val) return;
+                const item = document.createElement('div');
+                item.className = 'flex items-center gap-2 text-[10px] text-white/70';
+                item.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${colors[i % colors.length]}"></span>
+                    <span class="truncate">${val}</span>
+                `;
+                sinaderLegend.appendChild(item);
+            });
+        }
+
+        // Change category coloring
+        sinaderCategorySelect.addEventListener('change', () => {
+            if (!sinaderData || !mapInstance.getLayer('sinader-circle')) return;
+
+            const category = sinaderCategorySelect.value;
+            const colors = colorPalettes[category];
+            const uniqueValues = [...new Set(sinaderData.features.map(f => f.properties[category]))].filter(v => v).sort();
+
+            const matchExpr = ['match', ['get', category]];
+            uniqueValues.forEach((val, i) => {
+                matchExpr.push(val, colors[i % colors.length]);
+            });
+            matchExpr.push('#ffffff');
+
+            mapInstance.setPaintProperty('sinader-circle', 'circle-color', matchExpr);
+            updateSinaderLegend(category, uniqueValues, colors);
+        });
+
+        // ============================================
+        // CHARTS FUNCTIONALITY
+        // ============================================
+
+        const tabHumedales = document.getElementById('tab-humedales');
+        const tabSinader = document.getElementById('tab-sinader');
+        const chartsHumedales = document.getElementById('charts-humedales');
+        const chartsSinader = document.getElementById('charts-sinader');
+
+        let humedalesChartsCreated = false;
+        let sinaderChartsCreated = false;
+
+        // Chart.js global config
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+        Chart.defaults.font.family = 'system-ui, -apple-system, sans-serif';
+        Chart.defaults.font.size = 10;
+
+        // Neon color palettes
+        const neonColors = [
+            '#06b6d4', '#10b981', '#d946ef', '#f59e0b', '#ef4444',
+            '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316',
+            '#84cc16', '#a855f7', '#6366f1', '#0ea5e9', '#78716c', '#22d3ee'
+        ];
+
+        // Tab switching
+        tabHumedales.addEventListener('click', () => {
+            tabHumedales.className = 'flex-1 py-3 text-[10px] font-bold uppercase tracking-widest text-white/80 bg-white/10 border-b-2 border-cyan-400 transition-all duration-200 outline-none';
+            tabSinader.className = 'flex-1 py-3 text-[10px] font-bold uppercase tracking-widest text-white/40 bg-transparent border-b-2 border-transparent transition-all duration-200 outline-none hover:text-white/60';
+            chartsHumedales.classList.remove('hidden');
+            chartsHumedales.classList.add('flex');
+            chartsSinader.classList.add('hidden');
+            chartsSinader.classList.remove('flex');
+            if (!humedalesChartsCreated && globalGeojsonData) createHumedalesCharts();
+        });
+
+        tabSinader.addEventListener('click', async () => {
+            tabSinader.className = 'flex-1 py-3 text-[10px] font-bold uppercase tracking-widest text-white/80 bg-emerald-500/20 border-b-2 border-emerald-400 transition-all duration-200 outline-none';
+            tabHumedales.className = 'flex-1 py-3 text-[10px] font-bold uppercase tracking-widest text-white/40 bg-transparent border-b-2 border-transparent transition-all duration-200 outline-none hover:text-white/60';
+            chartsSinader.classList.remove('hidden');
+            chartsSinader.classList.add('flex');
+            chartsHumedales.classList.add('hidden');
+            chartsHumedales.classList.remove('flex');
+            if (!sinaderChartsCreated) {
+                if (!sinaderData) {
+                    // Load SINADER data if not loaded yet
+                    try {
+                        const response = await fetch('./sinader-2024-lite.geojson');
+                        if (response.ok) {
+                            sinaderData = await response.json();
+                            createSinaderCharts();
+                        } else {
+                            console.error('Error loading SINADER data for charts');
+                        }
+                    } catch (err) {
+                        console.error('Error loading SINADER data:', err);
+                    }
+                } else {
+                    createSinaderCharts();
+                }
+            }
+        });
+
+        function createHumedalesCharts() {
+            const features = globalGeojsonData.features;
+
+            // 1. Distribution by Region
+            const regionCount = {};
+            features.forEach(f => {
+                const r = f.properties.region;
+                if (r) regionCount[r] = (regionCount[r] || 0) + 1;
+            });
+            const regionSorted = Object.entries(regionCount).sort((a, b) => b[1] - a[1]);
+
+            new Chart(document.getElementById('chart-humedales-region'), {
+                type: 'bar',
+                data: {
+                    labels: regionSorted.map(r => r[0].length > 15 ? r[0].substring(0, 13) + '...' : r[0]),
+                    datasets: [{
+                        data: regionSorted.map(r => r[1]),
+                        backgroundColor: neonColors.map(c => c + '66'),
+                        borderColor: neonColors,
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.04)' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                    }
+                }
+            });
+
+            // 2. Process Type Donut
+            const procesoCount = {};
+            features.forEach(f => {
+                const p = f.properties.proceso_humedal_urbano;
+                if (p) procesoCount[p] = (procesoCount[p] || 0) + 1;
+            });
+
+            new Chart(document.getElementById('chart-humedales-proceso'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(procesoCount),
+                    datasets: [{
+                        data: Object.values(procesoCount),
+                        backgroundColor: ['#06b6d466', '#d946ef66'],
+                        borderColor: ['#06b6d4', '#d946ef'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { padding: 12, usePointStyle: true, pointStyleWidth: 8, font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            // 3. Top 10 by Area
+            const areaSorted = features
+                .filter(f => f.properties.ha)
+                .sort((a, b) => b.properties.ha - a.properties.ha)
+                .slice(0, 10);
+
+            new Chart(document.getElementById('chart-humedales-area'), {
+                type: 'bar',
+                data: {
+                    labels: areaSorted.map(f => {
+                        const name = f.properties.nombre_humedal || '';
+                        return name.length > 18 ? name.substring(0, 16) + '...' : name;
+                    }),
+                    datasets: [{
+                        data: areaSorted.map(f => f.properties.ha),
+                        backgroundColor: '#10b98166',
+                        borderColor: '#10b981',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.04)' },
+                            ticks: { callback: v => v.toLocaleString('es-CL') + ' ha' }
+                        },
+                        y: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                    }
+                }
+            });
+
+            humedalesChartsCreated = true;
+        }
+
+        function createSinaderCharts() {
+            const features = sinaderData.features;
+
+            // 1. Top 10 Rubros
+            const rubroCount = {};
+            features.forEach(f => {
+                const r = f.properties.rubro;
+                if (r) rubroCount[r] = (rubroCount[r] || 0) + 1;
+            });
+            const rubroSorted = Object.entries(rubroCount).sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+            new Chart(document.getElementById('chart-sinader-rubros'), {
+                type: 'bar',
+                data: {
+                    labels: rubroSorted.map(r => r[0].length > 20 ? r[0].substring(0, 18) + '...' : r[0]),
+                    datasets: [{
+                        data: rubroSorted.map(r => r[1]),
+                        backgroundColor: neonColors.slice(0, 10).map(c => c + '66'),
+                        borderColor: neonColors.slice(0, 10),
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.04)' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                    }
+                }
+            });
+
+            // 2. Treatment Type Donut
+            const tratCount = {};
+            features.forEach(f => {
+                const t = f.properties.tratamiento_n1_name;
+                if (t) tratCount[t] = (tratCount[t] || 0) + 1;
+            });
+
+            new Chart(document.getElementById('chart-sinader-tratamiento'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(tratCount),
+                    datasets: [{
+                        data: Object.values(tratCount),
+                        backgroundColor: ['#ef444466', '#22c55e66', '#3b82f666'],
+                        borderColor: ['#ef4444', '#22c55e', '#3b82f6'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { padding: 12, usePointStyle: true, pointStyleWidth: 8, font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            // 3. Top 10 Regions by Tons
+            const regionTons = {};
+            features.forEach(f => {
+                const r = f.properties.region;
+                const t = parseFloat(f.properties.cantidad_toneladas) || 0;
+                if (r) regionTons[r] = (regionTons[r] || 0) + t;
+            });
+            const regionTonsSorted = Object.entries(regionTons).sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+            new Chart(document.getElementById('chart-sinader-region-ton'), {
+                type: 'bar',
+                data: {
+                    labels: regionTonsSorted.map(r => r[0].length > 15 ? r[0].substring(0, 13) + '...' : r[0]),
+                    datasets: [{
+                        data: regionTonsSorted.map(r => r[1]),
+                        backgroundColor: '#d946ef66',
+                        borderColor: '#d946ef',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.04)' },
+                            ticks: { callback: v => (v / 1000).toFixed(0) + 'k t' }
+                        },
+                        y: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                    }
+                }
+            });
+
+            // 4. Tons by Rubro
+            const rubroTons = {};
+            features.forEach(f => {
+                const r = f.properties.rubro;
+                const t = parseFloat(f.properties.cantidad_toneladas) || 0;
+                if (r) rubroTons[r] = (rubroTons[r] || 0) + t;
+            });
+            const rubroTonsSorted = Object.entries(rubroTons).sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+            new Chart(document.getElementById('chart-sinader-rubro-ton'), {
+                type: 'bar',
+                data: {
+                    labels: rubroTonsSorted.map(r => r[0].length > 20 ? r[0].substring(0, 18) + '...' : r[0]),
+                    datasets: [{
+                        data: rubroTonsSorted.map(r => r[1]),
+                        backgroundColor: '#f59e0b66',
+                        borderColor: '#f59e0b',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.04)' },
+                            ticks: { callback: v => (v / 1000).toFixed(0) + 'k t' }
+                        },
+                        y: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                    }
+                }
+            });
+
+            sinaderChartsCreated = true;
+        }
+
+        // Auto-create humedales charts when map loads
+        const originalOnLoad = mapInstance ? null : null;
+        btnInitMap.addEventListener('click', () => {
+            setTimeout(() => {
+                if (globalGeojsonData) createHumedalesCharts();
+            }, 3000);
+        });
+    });
+</script>
+    <!-- Filter modal has been moved to the sidebar structure -->
+</body>
+</html>

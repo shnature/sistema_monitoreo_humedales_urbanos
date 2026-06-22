@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+*.zip
+*.pyc
+__pycache__/
+.DS_Store
+*.tmp
+*.log
