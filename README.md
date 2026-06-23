@@ -1,41 +1,57 @@
-# Visor Territorial GEOAI
+# Sistema de Monitoreo de Humedales Urbanos
 
 [![Estado](https://img.shields.io/badge/estado-activo-10b981)]()
 [![Stack](https://img.shields.io/badge/stack-vanilla_JS_%2B_MapLibre_GL-06b6d4)]()
-[![Datos](https://img.shields.io/badge/datos-SINADER_%2B_Humedales-f59e0b)]()
+[![Datos](https://img.shields.io/badge/datos-Emisiones_%2B_Humedales-f59e0b)]()
 
-Sistema de monitoreo territorial para visualización y análisis geoespacial de datos ambientales de Chile. Construido con principios **KISS** (Keep It Simple, Stupid): una sola página HTML, sin frameworks ni dependencias de build.
+Sistema de monitoreo territorial para la visualización, filtrado y análisis geoespacial de humedales urbanos y fuentes de emisiones de residuos en Chile. Construido con principios **KISS** (Keep It Simple, Stupid): una sola página HTML, sin frameworks ni dependencias complejas de build.
 
 ---
 
 ##  Capas disponibles
 
-| Capa | Origen | Features | Vista previa |
-|------|--------|----------|--------------|
-| **Humedales Urbanos** | Ministerio del Medio Ambiente | 107 polígonos | ▓▓▓▓ |
-| **SINADER 2024** | CKAN / RETC | 9,097 puntos | ●●●● |
+| Capa | Origen | Features | Campo Coloreado por Defecto |
+|------|--------|----------|-----------------------------|
+| **Humedales Urbanos** | Ministerio del Medio Ambiente | 107 polígonos | Relleno y borde blanco/gris |
+| **Emisiones de residuos 2024** | CKAN / RETC (SINADER) | 9,097 puntos | `cantidad_toneladas` (Escala continua) |
 
 ---
 
-##  Funcionalidades
+##  Funcionalidades Principales
 
-###  Filtros acumulativos
-- Filtra por **región**, **comuna**, **área**, **nombre** o **proceso**
-- Múltiples filtros simultáneos con zoom automático
-- Resaltado visual blanco minimalista
+###  Panel de Control Superior (`#top-control-bar`)
+- **Inicializar mapa:** Botón para arrancar el visor cartográfico MapLibre.
+- **Análisis de Riesgo:** Botón de acceso directo para calcular zonas de riesgo e intersecciones.
+- **Filtros Integrados:** Los chips de filtros (**región**, **comuna**, **área**, **nombre**, **proceso**) están integrados horizontalmente en la barra superior para optimizar el espacio de visualización del mapa.
+- **Estado de Red:** Monitor dinámico de conexión con el motor cartográfico.
 
-###  Análisis de Buffer
-- Buffer configurable en metros con **Turf.js**
-- Opción de **disolver** polígonos
-- Exportación a **GeoJSON** y **Shapefile**
+###  Panel de Leyendas (Lateral Izquierdo)
+- **Humedales Urbanos:** Leyenda estática que muestra los estados de polígonos declarados (gris claro) y filtrados/resaltados (blanco brillante).
+- **Emisiones de residuos:** Leyenda dinámica que colorea por defecto los puntos industriales según la **Cantidad de Toneladas** con una escala de 5 pasos en MapLibre:
+  * `≤ 10 t` -> Celeste claro (`#cffafe`)
+  * `10 - 100 t` -> Cyan (`#06b6d4`)
+  * `100 - 1,000 t` -> Verde Esmeralda (`#10b981`)
+  * `1,000 - 10,000 t` -> Ámbar (`#f59e0b`)
+  * `> 10,000 t` -> Magenta (`#d946ef`)
+  * Permite cambiar la leyenda de forma dinámica a **Rubro** o **Tipo de Tratamiento** mediante el selector.
+- **Riesgo de Contaminación:** Leyenda de 5 niveles graduados en tonos rojos que aparece automáticamente al realizar el análisis.
 
-###  Gráficos analíticos
-- Distribución por región, rubro y tipo de tratamiento
-- **Chart.js** con estética glassmorphism oscura
-- Donut charts y barras horizontales
+###  Análisis de Riesgo de Contaminación (Pestaña "Riesgo" - Panel Derecho)
+- Generación automática de buffer fijo de **2 kilómetros** alrededor de cada humedal.
+- Detección automática de intersecciones con establecimientos de la capa de Emisiones.
+- Escala de color de relleno y bordes en tonos rojos basada en el puntaje de riesgo de 0 a 100 (Muy Bajo a Muy Alto).
+- **Estadísticas de Riesgo:**
+  - Métricas acumuladas: Riesgo promedio, riesgo máximo registrado, total de intersecciones y el humedal más crítico.
+  - **Botón Centrar en Humedal Crítico:** Panea y enfoca el mapa automáticamente con un zoom regional idóneo (`maxZoom: 12`) sobre el elemento con mayor riesgo calculado.
+  - Histograma de distribución cuantitativa de las categorías de riesgo desarrollado en Chart.js.
 
-###  Exportación
-- Descarga de buffers en **GeoJSON** y **Shapefile** (shpwrite)
+###  Navegación e Interacción
+- **Centrado automático inicial:** Al inicializar el mapa, la cámara realiza una suave transición lenta (4.5s) que enfoca directamente el humedal **"Rio Maipo, de Isla de Maipo"**.
+- **Permanencia de Vista:** El cálculo del análisis de riesgo no altera la vista del mapa del usuario, permitiendo mantener intacto el zoom y el encuadre actuales.
+
+###  Exportación de Resultados (Cumplimiento DBF)
+- Descarga de resultados en formatos **GeoJSON** y **Shapefile (ZIP)**.
+- **Corrección de límites DBF:** Incluye un formateador en JavaScript que trunca, sanitiza y mapea las claves de las propiedades a un máximo de 10 caracteres (ej. `cod_humedal` -> `cod_humed`), previene duplicados por colisión e impide errores o fallos en programas GIS tradicionales.
 
 ---
 
@@ -44,48 +60,39 @@ Sistema de monitoreo territorial para visualización y análisis geoespacial de 
 | Librería | Uso |
 |----------|-----|
 | [MapLibre GL JS 4.3](https://maplibre.org/) | Motor de renderizado cartográfico |
-| [Turf.js 6](https://turfjs.org/) | Cálculos geoespaciales (buffer, bbox) |
-| [Chart.js 4.4](https://www.chartjs.org/) | Gráficos estadísticos |
-| [Tailwind CSS](https://tailwindcss.com/) | Estilos utility-first vía CDN |
-| [shpwrite](https://github.com/wavded/shpwrite) | Exportación Shapefile |
+| [Turf.js 6](https://turfjs.org/) | Cálculos geoespaciales (buffer, bbox, intersección) |
+| [Chart.js 4.4](https://www.chartjs.org/) | Gráficos y histogramas descriptivos |
+| [Tailwind CSS](https://tailwindcss.com/) | Estilo visual con Tailwind CDN |
+| [shp-write](https://github.com/mapbox/shp-write) | Generador de Shapefile (ZIP) en cliente |
 
 ---
 
 ##  Cómo usar
 
-```bash
-# Clonar el repositorio
-git clone https://github.com/opencode/visor-territorial-geoai.git
-
-# Servir localmente
-npx http-server -p 8000 -c-1
-
-# O con Python
-python -m http.server 8000
-```
-
-Abrir `http://localhost:8000` y hacer clic en **INICIALIZAR MAPLIBRE**.
+1. Servir los archivos localmente mediante un servidor web:
+   ```bash
+   # Servir con Python
+   python -m http.server 8000
+   
+   # O con Node.js
+   npx http-server -p 8000 -c-1
+   ```
+2. Abrir `http://localhost:8000` en tu navegador.
+3. Hacer clic en **Inicializar mapa**.
 
 ---
 
-##  Estructura
+##  Estructura de Archivos
 
 ```
 visor-territorial-geoai/
-  index.html                             ← Aplicación completa
-  Humedales Urbanos.geojson              ← Capa de humedales (3.5 MB)
-  convert-excel-to-geojson.js             ← Script conversión Excel → GeoJSON
-  optimize-geojson.js                     ← Script deduplicación
-  sinader-2024-lite.geojson              ← Capa SINADER optimizada (7 MB)
+  index.html                             ← Aplicación completa (HTML, CSS y JS)
+  Humedales Urbanos.geojson              ← Capa base de humedales
+  sinader-2024-lite.geojson              ← Capa base de emisiones optimizada
+  convert-excel-to-geojson.js             ← Conversor de datos
+  optimize-geojson.js                     ← Script de optimización de datos
   .gitignore
 ```
-
----
-
-##  Datos
-
-- **Humedales Urbanos**: 107 humedales reconocidos por el MMA con datos de región, comuna, área y proceso de declaración
-- **SINADER 2024**: 241,294 declaraciones del Sistema Nacional de Declaración de Residuos, deduplicadas a 9,097 establecimientos únicos
 
 ---
 

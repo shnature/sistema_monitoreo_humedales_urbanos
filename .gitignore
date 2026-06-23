@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 *.tmp
 *.log
+gi-sinader-2024-ckan.xlsx
+sinader-2024.geojson
