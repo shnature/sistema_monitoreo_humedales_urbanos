@@ -2,8 +2,8 @@ const ExcelJS = require('exceljs');
 const fs = require('fs');
 const path = require('path');
 
-const filePath = path.join(__dirname, 'gi-sinader-2024-ckan.xlsx');
-const outputPath = path.join(__dirname, 'sinader-2024.geojson');
+const filePath = path.join(__dirname, '..', 'data', 'gi-sinader-2024-ckan.xlsx');
+const outputPath = path.join(__dirname, '..', 'data', 'sinader-2024.geojson');
 console.log('File size:', (fs.statSync(filePath).size / 1024 / 1024).toFixed(2), 'MB');
 
 function isValidCoord(lat, lon) {
@@ -102,7 +102,7 @@ workbook.xlsx.readFile(filePath).then(() => {
         Object.entries(categoryStats.comunas).sort((a, b) => b[1] - a[1]).slice(0, 15).forEach(([k, v]) => console.log(`  ${k}: ${v}`));
 
         // Save category stats for use in the map
-        fs.writeFileSync(path.join(__dirname, 'sinader-stats.json'), JSON.stringify(categoryStats, null, 2));
+        fs.writeFileSync(path.join(__dirname, '..', 'data', 'sinader-stats.json'), JSON.stringify(categoryStats, null, 2));
         console.log('\nStats saved to sinader-stats.json');
     });
 }).catch(err => console.error('Error:', err.message));

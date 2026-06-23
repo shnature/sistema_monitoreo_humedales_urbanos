@@ -6,5 +6,16 @@ __pycache__/
 .DS_Store
 *.tmp
 *.log
-gi-sinader-2024-ckan.xlsx
-sinader-2024.geojson
+~$*
+
+# Datos fuente y artefactos regenerables (en data/)
+data/gi-sinader-2024-ckan.xlsx
+data/sinader-2024.geojson
+data/sinader-2024-lite.geojson
+data/sinader-2024-annual.geojson
+data/risk_stats.json
+data/sinader-stats.json
+
+# Salidas del pipeline de riesgo (regenerables)
+risk_pipeline/output/
+risk_pipeline/cache/

@@ -2,100 +2,206 @@
 
 [![Estado](https://img.shields.io/badge/estado-activo-10b981)]()
 [![Stack](https://img.shields.io/badge/stack-vanilla_JS_%2B_MapLibre_GL-06b6d4)]()
-[![Datos](https://img.shields.io/badge/datos-Emisiones_%2B_Humedales-f59e0b)]()
+[![Datos](https://img.shields.io/badge/datos-Emisiones_%2B_Humedales_%2B_Subsubcuencas-f59e0b)]()
+[![Pipeline](https://img.shields.io/badge/pipeline-Python_%2B_Node-ef4444)]()
 
-Sistema de monitoreo territorial para la visualización, filtrado y análisis geoespacial de humedales urbanos y fuentes de emisiones de residuos en Chile. Construido con principios **KISS** (Keep It Simple, Stupid): una sola página HTML, sin frameworks ni dependencias complejas de build.
+Sistema de monitoreo territorial para la visualización, filtrado y análisis geoespacial de humedales urbanos y fuentes de emisiones de residuos en Chile. Construido con principios **KISS**: una sola página HTML, sin frameworks ni dependencias complejas de build.
 
----
-
-##  Capas disponibles
-
-| Capa | Origen | Features | Campo Coloreado por Defecto |
-|------|--------|----------|-----------------------------|
-| **Humedales Urbanos** | Ministerio del Medio Ambiente | 107 polígonos | Relleno y borde blanco/gris |
-| **Emisiones de residuos 2024** | CKAN / RETC (SINADER) | 9,097 puntos | `cantidad_toneladas` (Escala continua) |
+El **modelo de riesgo de contaminación** se precomputa con un pipeline Python (raster multicriterio a 200 m/px) que el visor consume como capa raster + JSON de estadísticas zonales.
 
 ---
 
-##  Funcionalidades Principales
+## Capas disponibles
 
-###  Panel de Control Superior (`#top-control-bar`)
-- **Inicializar mapa:** Botón para arrancar el visor cartográfico MapLibre.
-- **Análisis de Riesgo:** Botón de acceso directo para calcular zonas de riesgo e intersecciones.
-- **Filtros Integrados:** Los chips de filtros (**región**, **comuna**, **área**, **nombre**, **proceso**) están integrados horizontalmente en la barra superior para optimizar el espacio de visualización del mapa.
-- **Estado de Red:** Monitor dinámico de conexión con el motor cartográfico.
-
-###  Panel de Leyendas (Lateral Izquierdo)
-- **Humedales Urbanos:** Leyenda estática que muestra los estados de polígonos declarados (gris claro) y filtrados/resaltados (blanco brillante).
-- **Emisiones de residuos:** Leyenda dinámica que colorea por defecto los puntos industriales según la **Cantidad de Toneladas** con una escala de 5 pasos en MapLibre:
-  * `≤ 10 t` -> Celeste claro (`#cffafe`)
-  * `10 - 100 t` -> Cyan (`#06b6d4`)
-  * `100 - 1,000 t` -> Verde Esmeralda (`#10b981`)
-  * `1,000 - 10,000 t` -> Ámbar (`#f59e0b`)
-  * `> 10,000 t` -> Magenta (`#d946ef`)
-  * Permite cambiar la leyenda de forma dinámica a **Rubro** o **Tipo de Tratamiento** mediante el selector.
-- **Riesgo de Contaminación:** Leyenda de 5 niveles graduados en tonos rojos que aparece automáticamente al realizar el análisis.
-
-###  Análisis de Riesgo de Contaminación (Pestaña "Riesgo" - Panel Derecho)
-- Generación automática de buffer fijo de **2 kilómetros** alrededor de cada humedal.
-- Detección automática de intersecciones con establecimientos de la capa de Emisiones.
-- Escala de color de relleno y bordes en tonos rojos basada en el puntaje de riesgo de 0 a 100 (Muy Bajo a Muy Alto).
-- **Estadísticas de Riesgo:**
-  - Métricas acumuladas: Riesgo promedio, riesgo máximo registrado, total de intersecciones y el humedal más crítico.
-  - **Botón Centrar en Humedal Crítico:** Panea y enfoca el mapa automáticamente con un zoom regional idóneo (`maxZoom: 12`) sobre el elemento con mayor riesgo calculado.
-  - Histograma de distribución cuantitativa de las categorías de riesgo desarrollado en Chart.js.
-
-###  Navegación e Interacción
-- **Centrado automático inicial:** Al inicializar el mapa, la cámara realiza una suave transición lenta (4.5s) que enfoca directamente el humedal **"Rio Maipo, de Isla de Maipo"**.
-- **Permanencia de Vista:** El cálculo del análisis de riesgo no altera la vista del mapa del usuario, permitiendo mantener intacto el zoom y el encuadre actuales.
-
-###  Exportación de Resultados (Cumplimiento DBF)
-- Descarga de resultados en formatos **GeoJSON** y **Shapefile (ZIP)**.
-- **Corrección de límites DBF:** Incluye un formateador en JavaScript que trunca, sanitiza y mapea las claves de las propiedades a un máximo de 10 caracteres (ej. `cod_humedal` -> `cod_humed`), previene duplicados por colisión e impide errores o fallos en programas GIS tradicionales.
+| Capa | Origen | Features | Renderizado |
+|------|--------|----------|-------------|
+| **Humedales Urbanos** | Ministerio del Medio Ambiente | 107 polígonos | Relleno blanco/gris + borde |
+| **Emisiones de residuos 2024** | CKAN / RETC (SINADER) | 9.096 instalaciones | Puntos coloreados por toneladas/rubro/tratamiento |
+| **Subsubcuencas hidrográficas** | DGA / IDE Chile | 1.672 polígonos | Bordes suaves cyan (sin relleno) |
+| **Superficie de Riesgo (raster)** | Precomputado por pipeline Python | Raster 200 m/px RGBA | Mapa de calor rojo graduado (image source) |
 
 ---
 
-##  Tecnologías
+## Modelo de Riesgo de Contaminación
+
+### Metodología (multicriterio espacial continuo)
+
+El modelo abandona el enfoque anterior de buffers fijos y conteo simple. Ahora sigue un análisis multicriterio basado en procesamiento raster:
+
+1. **Unidad de análisis**: para cada humedal, se identifican las subsubcuencas hidrográficas que lo intersectan. La unidad de análisis es la unión espacial de esas subsubcuencas (no un buffer de 2 km).
+2. **Instalaciones consideradas**: únicamente las instalaciones SINADER ubicadas dentro de la unidad de análisis del humedal.
+3. **Superficie de riesgo continua**: para cada píxel del área de análisis, se calcula un índice 0-100 combinando:
+   - **Decaimiento exponencial por distancia**: `w(d) = exp(-d/τ)` con `τ = 1000 m`. Una instalación a 100 m aporta ~90%, a 1 km ~37%, a 5 km ~0.7%.
+   - **Emisiones normalizadas (log)**: `log1p(toneladas) / log1p(max_toneladas)` — robusta a outliers.
+   - **Factor de actividad económica**: 19 rubros clasificados en 5 niveles (1.0 a 0.1).
+4. **Ponderación**: emisiones 50 %, actividad 30 %, distancia 20 %.
+5. **Saturación suave**: `riesgo = 100 * (1 - exp(-Σ aportes / SCALE))` donde `SCALE` se calibra automáticamente para que el percentil 95 caiga en ~85.
+6. **Estadísticas zonales**: para cada humedal, se extrae el percentil 95 del raster dentro de su polígono como score final.
+
+### Clasificación visual
+
+| Categoría | Rango | Color |
+|-----------|-------|-------|
+| Muy Bajo | 0–20 | `#fee2e2` |
+| Bajo | 20–40 | `#fca5a5` |
+| Moderado | 40–60 | `#f87171` |
+| Alto | 60–80 | `#ef4444` |
+| Muy Alto | 80–100 | `#b91c1c` |
+
+### Factores por rubro
+
+| Factor | Rubros |
+|--------|--------|
+| 1.0 (Alto) | Industria química/plástico/caucho, Refinería, Gestores de residuos, Termoeléctricas, Papel/celulosa, Minería |
+| 0.8 (Medio-Alto) | Agropecuaria, Pesca/acuicultura, Plantas tratamiento aguas servidas, Cemento/cal/yeso, Madera/silvicultura |
+| 0.6 (Medio) | Otras manufactureras, Construcción, Captación/agua, Otras centrales eléctricas |
+| 0.3 (Bajo) | Comercio mayorista, Comercio minorista, Vehículos automotores |
+| 0.1 (Muy Bajo) | Otras actividades |
+
+---
+
+## Funcionalidades Principales
+
+### Panel de Control Superior
+- **Inicializar mapa**: arranca el visor cartográfico MapLibre.
+- **Análisis de Riesgo**: acceso directo al tab de resultados de riesgo (datos precomputados).
+- **Filtros integrados**: chips de filtros (región, comuna, área, nombre, proceso) en la barra superior.
+- **Estado de red**: monitor dinámico de conexión.
+
+### Panel de Leyendas (Lateral Izquierdo)
+- **Humedales Urbanos**: leyenda estática (declarado vs filtrado).
+- **Emisiones**: leyenda dinámica con selector (toneladas / rubro / tratamiento).
+- **Riesgo**: leyenda de 5 niveles en rojos graduados.
+- **Control de capas**: toggles para humedales, emisiones, subsubcuencas y raster de riesgo.
+
+### Panel Derecho (3 pestañas)
+
+#### Tab Humedales
+- 3 gráficos Chart.js: distribución por región, proceso urbano y área.
+
+#### Tab Emisiones
+- 4 gráficos Chart.js: rubros, tratamientos, toneladas por región y por rubro.
+
+#### Tab Riesgo
+- **Panel de detalle** (al hacer clic en un humedal del mapa):
+  - Scorecard con riesgo 0-100 y categoría.
+  - Métricas: instalaciones, emisiones totales, distancias mín/prom/máx, subsubcuencas.
+  - Chips de subsubcuencas usadas en el análisis.
+  - Gráfico de distribución de instalaciones por rubro.
+- **Estadísticas globales**: humedales analizados, riesgo promedio, máximo, humedal más crítico, instalaciones totales.
+- **Botón Centrar en Humedal Crítico**: enfoca el mapa sobre el humedal con mayor riesgo.
+- **Exportación**: GeoJSON y Shapefile (ZIP) con todas las propiedades enriquecidas.
+- **Histograma global** de distribución por categoría.
+
+### Interacciones de mapa
+- **Hover en humedal**: popup con nombre, región, comuna, área, proceso.
+- **Click en humedal**: selecciona el humedal, resalta sus subsubcuencas, abre el panel de detalle.
+- **Hover en punto SINADER**: popup con establecimiento, rubro, toneladas, tratamiento.
+- **Click en cluster SINADER**: expande el zoom.
+
+### Exportación
+- **GeoJSON**: descarga los 107 humedales con todas las propiedades originales + stats de riesgo.
+- **Shapefile (ZIP)**: mismo contenido con sanitización DBF (claves ≤10 chars, valores ≤254 chars).
+
+---
+
+## Tecnologías
 
 | Librería | Uso |
 |----------|-----|
 | [MapLibre GL JS 4.3](https://maplibre.org/) | Motor de renderizado cartográfico |
-| [Turf.js 6](https://turfjs.org/) | Cálculos geoespaciales (buffer, bbox, intersección) |
-| [Chart.js 4.4](https://www.chartjs.org/) | Gráficos y histogramas descriptivos |
-| [Tailwind CSS](https://tailwindcss.com/) | Estilo visual con Tailwind CDN |
+| [Turf.js 6](https://turfjs.org/) | Cálculos geoespaciales (bbox, featureCollection) |
+| [Chart.js 4.4](https://www.chartjs.org/) | Gráficos y histogramas |
+| [Tailwind CSS](https://tailwindcss.com/) | Estilo visual vía CDN |
 | [shp-write](https://github.com/mapbox/shp-write) | Generador de Shapefile (ZIP) en cliente |
 
----
+### Pipeline (precomputación)
 
-##  Cómo usar
-
-1. Servir los archivos localmente mediante un servidor web:
-   ```bash
-   # Servir con Python
-   python -m http.server 8000
-   
-   # O con Node.js
-   npx http-server -p 8000 -c-1
-   ```
-2. Abrir `http://localhost:8000` en tu navegador.
-3. Hacer clic en **Inicializar mapa**.
+| Herramienta | Uso |
+|-------------|-----|
+| [Node.js](https://nodejs.org/) + `exceljs` | Conversión Excel → GeoJSON |
+| [Node.js](https://nodejs.org/) | Agregación anual de SINADER por instalación |
+| [Python 3.10+](https://python.org/) + `rasterio`, `geopandas`, `numpy`, `Pillow` | Raster multicriterio + zonal stats |
 
 ---
 
-##  Estructura de Archivos
+## Cómo usar
 
-```
-visor-territorial-geoai/
-  index.html                             ← Aplicación completa (HTML, CSS y JS)
-  Humedales Urbanos.geojson              ← Capa base de humedales
-  sinader-2024-lite.geojson              ← Capa base de emisiones optimizada
-  convert-excel-to-geojson.js             ← Conversor de datos
-  optimize-geojson.js                     ← Script de optimización de datos
-  .gitignore
+### 1. Precomputar los datos del modelo de riesgo
+
+```bash
+# (a) Agregar SINADER mensual → anual (requiere data/sinader-2024.geojson, 395 MB)
+npm run aggregate-annual
+# Produce: data/sinader-2024-annual.geojson (~6 MB)
+
+# (b) Generar raster de riesgo + zonal stats (requiere Python + dependencias)
+pip install -r risk_pipeline/requirements.txt
+py risk_pipeline/generate_risk.py
+# Produce: risk_pipeline/output/risk_raster.png, data/risk_stats.json
 ```
 
+### 2. Servir el visor localmente
+
+```bash
+# Con Python
+py -m http.server 8000
+
+# O con Node.js
+npx http-server -p 8000 -c-1
+```
+
+### 3. Abrir `http://localhost:8000` en el navegador y hacer clic en **Inicializar mapa**.
+
 ---
 
-##  Licencia
+## Estructura de Archivos
+
+```
+GEOAI/
+  index.html                              ← Aplicación (HTML+CSS+JS en un archivo)
+  package.json                            ← Config Node + scripts npm
+
+  data/                                   ← Datos geoespaciales
+    humedales-urbanos.geojson             ← Capa de humedales (107 polígonos)
+    subsubcuencas-chile.geojson           ← Capa de subsubcuencas (1.672 polígonos)
+    sinader-2024.geojson                  ← SINADER crudo (395 MB, mensual, gitignored)
+    sinader-2024-annual.geojson           ← SINADER agregado anual (9.096, gitignored)
+    risk_stats.json                       ← Zonal stats por humedal (gitignored)
+
+  scripts/                                ← Scripts de procesamiento de datos
+    aggregate-sinader-annual.js           ← Agregación anual SINADER
+    convert-excel-to-geojson.js           ← Excel → GeoJSON crudo
+    optimize-geojson.js                   ← Optimización GeoJSON (legacy)
+
+  risk_pipeline/                          ← Pipeline Python de riesgo
+    config.py                             ← Parámetros del modelo (pesos, τ, factores)
+    generate_risk.py                      ← Pipeline principal (raster + zonal stats)
+    requirements.txt                      ← Dependencias Python
+    cache/                                ← Caches generables (gitignored)
+    output/                               ← Salidas raster (gitignored)
+      risk_raster.tif                     ← GeoTIFF float32 (debuggable en QGIS)
+      risk_raster.png                     ← PNG RGBA para MapLibre image source
+
+  docs/                                   ← Documentación
+    actualizacion-modelo-riesgo.md        ← Spec del modelo de riesgo
+    contrato.md                           ← Spec original de la UI
+```
+
+---
+
+## Configuración del modelo
+
+Todos los parámetros del modelo de riesgo están en `risk_pipeline/config.py`:
+
+- `RESOLUCION_M`: resolución del raster en metros por píxel (default: 200).
+- `TAU_DECIMIENTO_M`: tau del decaimiento exponencial en metros (default: 1000).
+- `PESOS`: ponderación de emisiones/actividad/distancia (default: 50/30/20).
+- `RUBRO_FACTOR`: factor 0-1 por rubro de actividad económica.
+
+Modificar estos valores y re-ejecutar `py risk_pipeline/generate_risk.py` regenera el raster y las stats.
+
+---
+
+## Licencia
 
 MIT — [Ministerio del Medio Ambiente](https://mma.gob.cl) datos abiertos

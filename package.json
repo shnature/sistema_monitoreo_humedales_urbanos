@@ -1,0 +1,15 @@
+{
+  "name": "geoai-visorterritorial",
+  "version": "1.0.0",
+  "description": "Sistema de Monitoreo de Humedales Urbanos - visor geoespacial",
+  "scripts": {
+    "aggregate-annual": "node scripts/aggregate-sinader-annual.js",
+    "optimize-geojson": "node scripts/optimize-geojson.js",
+    "convert-excel": "node scripts/convert-excel-to-geojson.js"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.1",
+    "exceljs": "^4.4.0",
+    "xlsx": "^0.18.5"
+  }
+}

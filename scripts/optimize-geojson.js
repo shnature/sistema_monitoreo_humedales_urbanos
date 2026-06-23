@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const inputPath = path.join(__dirname, 'sinader-2024.geojson');
-const outputPath = path.join(__dirname, 'sinader-2024-lite.geojson');
+const inputPath = path.join(__dirname, '..', 'data', 'sinader-2024.geojson');
+const outputPath = path.join(__dirname, '..', 'data', 'sinader-2024-lite.geojson');
 
 console.log('Reading GeoJSON...');
 const raw = fs.readFileSync(inputPath, 'utf8');
