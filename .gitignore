@@ -8,14 +8,14 @@ __pycache__/
 *.log
 ~$*
 
-# Datos fuente y artefactos regenerables (en data/)
+# Datos fuente pesados (no se suben a GitHub)
 data/gi-sinader-2024-ckan.xlsx
 data/sinader-2024.geojson
 data/sinader-2024-lite.geojson
-data/sinader-2024-annual.geojson
-data/risk_stats.json
 data/sinader-stats.json
 
-# Salidas del pipeline de riesgo (regenerables)
-risk_pipeline/output/
+# Caches del pipeline (regenerables)
 risk_pipeline/cache/
+
+# GeoTIFF pesado (debuggable en QGIS localmente)
+risk_pipeline/output/risk_raster.tif
