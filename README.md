@@ -65,14 +65,15 @@ El modelo abandona el enfoque anterior de buffers fijos y conteo simple. Ahora s
 ### Panel de Control Superior
 - **Inicializar mapa**: arranca el visor cartográfico MapLibre.
 - **Análisis de Riesgo**: acceso directo al tab de resultados de riesgo (datos precomputados).
-- **Filtros integrados**: chips de filtros (región, comuna, área, nombre, proceso) en la barra superior.
+- **Filtros integrados**: chips de filtros (región, comuna, área, nombre, proceso) en la barra superior. Al activarse, el panel de filtros activos y el modal de configuración se despliegan bajo la barra superior.
+- **Selector de mapa base**: tres opciones (Oscuro / Satélite / Claro) con cambio inmediato.
 - **Estado de red**: monitor dinámico de conexión.
 
 ### Panel de Leyendas (Lateral Izquierdo)
-- **Humedales Urbanos**: leyenda estática (declarado vs filtrado).
+- **Humedales Urbanos**: leyenda con coloración por nivel de riesgo (5 categorías).
 - **Emisiones**: leyenda dinámica con selector (toneladas / rubro / tratamiento).
 - **Riesgo**: leyenda de 5 niveles en rojos graduados.
-- **Control de capas**: toggles para humedales, emisiones, subsubcuencas y raster de riesgo.
+- **Control de capas**: toggles para humedales, emisiones, subsubcuencas y superficie de riesgo (raster).
 
 ### Panel Derecho (3 pestañas)
 
@@ -81,13 +82,16 @@ El modelo abandona el enfoque anterior de buffers fijos y conteo simple. Ahora s
 
 #### Tab Emisiones
 - 4 gráficos Chart.js: rubros, tratamientos, toneladas por región y por rubro.
+- **Clusters con suma de toneladas**: las burbujas de agrupamiento muestran el total acumulado de emisiones (formateado: `1.2M t`, `45k t`, `120 t`) en vez del conteo de puntos.
 
 #### Tab Riesgo
 - **Panel de detalle** (al hacer clic en un humedal del mapa):
-  - Scorecard con riesgo 0-100 y categoría.
+  - Scorecard con riesgo 0-100 y categoría (clic para desplegar desglose explicativo).
+  - **Desglose del cálculo multicriterio**: al hacer clic en la scorecard, se muestran los factores (emisiones, actividad, distancia), sus valores, pesos, contribuciones relativas y el aporte total pre-SCALE.
   - Métricas: instalaciones, emisiones totales, distancias mín/prom/máx, subsubcuencas.
-  - Chips de subsubcuencas usadas en el análisis.
+  - Chips de subsubcuencas usadas en el análisis (con nombres reales).
   - Gráfico de distribución de instalaciones por rubro.
+  - **Pulsos de flujo animados**: desde cada instalación hacia el punto más cercano del contorno del humedal.
 - **Estadísticas globales**: humedales analizados, riesgo promedio, máximo, humedal más crítico, instalaciones totales.
 - **Botón Centrar en Humedal Crítico**: enfoca el mapa sobre el humedal con mayor riesgo.
 - **Exportación**: GeoJSON y Shapefile (ZIP) con todas las propiedades enriquecidas.
@@ -95,8 +99,8 @@ El modelo abandona el enfoque anterior de buffers fijos y conteo simple. Ahora s
 
 ### Interacciones de mapa
 - **Hover en humedal**: popup con nombre, región, comuna, área, proceso.
-- **Click en humedal**: selecciona el humedal, resalta sus subsubcuencas, abre el panel de detalle.
-- **Hover en punto SINADER**: popup con establecimiento, rubro, toneladas, tratamiento.
+- **Click en humedal**: selecciona el humedal, resalta sus subsubcuencas, abre el panel de detalle, muestra pulsos de flujo.
+- **Hover en punto SINADER**: popup con establecimiento, rubro, **toneladas emitidas (t/año)**, tratamiento.
 - **Click en cluster SINADER**: expande el zoom.
 
 ### Exportación

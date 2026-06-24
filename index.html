@@ -202,120 +202,10 @@
                     </div>
                 </div>
 
-                <!-- Panel de Filtros Activos -->
-                <div id="active-filters-panel"
-                    class="hidden flex-col gap-3 bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-inner">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                        <h2 class="text-xs font-bold tracking-widest text-white/80 uppercase flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 bg-white/80 rounded-full animate-pulse"></span> Filtros Activos
-                        </h2>
-                        <span id="filter-count-badge"
-                            class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-white/80">0</span>
-                    </div>
-
-                    <div id="active-filters-list" class="flex flex-col gap-2 max-h-40 overflow-y-auto">
-                        <!-- Los filtros activos se insertarán aquí dinámicamente -->
-                    </div>
-
-                    <div class="border-t border-white/10 pt-2 flex flex-col gap-2">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[10px] text-white/50 uppercase tracking-wider">Resultados</span>
-                            <span id="results-counter" class="text-xs font-bold text-white">0 de 107</span>
-                        </div>
-                        <button id="clear-all-filters-btn"
-                            class="w-full py-1.5 rounded-lg border border-white/10 bg-transparent text-white/50 hover:text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
-                            Limpiar Todos
-                        </button>
-                    </div>
-                </div>
-
-                <!-- El panel de análisis de riesgo de contaminación se ha movido al panel derecho -->
-
-                <!-- Panel de Filtros -->
-                <div id="filter-modal"
-                    class="hidden flex-col gap-3 bg-white/5 border border-white/10 rounded-xl p-4 shadow-inner mt-2">
-                    <!-- Header -->
-                    <div class="border-b border-white/10 pb-2 flex justify-between items-center">
-                        <h3
-                            class="text-[10px] font-semibold tracking-widest text-white uppercase flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></span>
-                            <span>FILTRO: <span id="modal-filter-title" class="font-light">ATRIBUTO</span></span>
-                        </h3>
-                        <button id="modal-close-btn"
-                            class="text-white/50 hover:text-white transition-colors duration-200 font-bold text-sm select-none outline-none">&times;</button>
-                    </div>
-
-                    <!-- Body -->
-                    <div class="flex flex-col gap-3">
-                        <!-- Operator Selection -->
-                        <div id="operator-container" class="hidden flex flex-col gap-1.5">
-                            <label
-                                class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Operador</label>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button id="op-greater"
-                                    class="py-1.5 px-2 rounded-lg border border-white/30 bg-white/20 text-[10px] font-medium tracking-wider transition-all duration-200 text-white shadow-sm outline-none"
-                                    data-operator=">">
-                                    Mayor a (&gt;)
-                                </button>
-                                <button id="op-less"
-                                    class="py-1.5 px-2 rounded-lg border border-white/10 bg-white/5 text-[10px] font-medium tracking-wider transition-all duration-200 text-white/70 hover:bg-white/10 outline-none"
-                                    data-operator="<">
-                                    Menor a (&lt;)
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Input Text / Numeric -->
-                        <div class="flex flex-col gap-1.5">
-                            <label id="input-label"
-                                class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Escribir
-                                Valor</label>
-                            <input type="text" id="filter-input-val"
-                                class="w-full bg-black/20 border border-white/10 rounded-lg p-2 text-xs text-white placeholder-white/30 focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200"
-                                placeholder="Escribe un valor...">
-                        </div>
-
-                        <!-- Dropdown Selection -->
-                        <div id="dropdown-container" class="flex flex-col gap-1.5">
-                            <label class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">O
-                                Seleccionar</label>
-                            <div class="relative">
-                                <select id="filter-select-val"
-                                    class="w-full bg-black/20 border border-white/10 rounded-lg p-2 pr-8 text-xs text-white focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200 appearance-none cursor-pointer">
-                                    <option value="" class="text-slate-900">-- Selecciona una opción --</option>
-                                </select>
-                                <div
-                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white/50">
-                                    <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Footer / Actions -->
-                    <div class="flex flex-col gap-2 mt-1">
-                        <button id="modal-apply-btn"
-                            class="w-full py-1.5 rounded-lg bg-white/20 border border-white/30 text-white hover:bg-white/30 text-[10px] font-bold uppercase tracking-wider shadow-[0_4px_15px_rgba(255,255,255,0.1)] transition-all duration-200 outline-none">
-                            Aplicar
-                        </button>
-                        <div class="flex gap-2">
-                            <button id="modal-cancel-btn"
-                                class="flex-1 py-1.5 rounded-lg border border-white/10 bg-transparent text-white/70 hover:text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
-                                Cancelar
-                            </button>
-                            <button id="modal-clear-btn"
-                                class="hidden flex-1 py-1.5 rounded-lg border border-red-400/50 bg-red-400/10 text-red-200 hover:bg-red-400/20 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
-                                Limpiar
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <!-- Los paneles de filtros se han movido al panel superior (main) -->
             </div>
 
+        </div>
     </aside>
 
     <!-- Contenedor Principal (Centro) -->
@@ -374,12 +264,112 @@
                 </button>
             </div>
 
-            <!-- Derecha: Estado de Conexión -->
-            <div class="flex items-center gap-2">
+            <!-- Derecha: Selector de mapa base + Estado de Conexión -->
+            <div class="flex items-center gap-3">
+                <!-- Selector de mapa base -->
+                <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-lg p-0.5">
+                    <button id="basemap-dark" class="basemap-btn px-2 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider bg-white/15 text-white transition-all" data-basemap="dark" title="Mapa oscuro">Oscuro</button>
+                    <button id="basemap-satellite" class="basemap-btn px-2 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider text-white/50 hover:text-white/80 transition-all" data-basemap="satellite" title="Satelital">Satélite</button>
+                    <button id="basemap-light" class="basemap-btn px-2 py-1 rounded-md text-[9px] font-bold uppercase tracking-wider text-white/50 hover:text-white/80 transition-all" data-basemap="light" title="Claro">Claro</button>
+                </div>
                 <span class="text-[9px] tracking-widest text-white/40 uppercase font-semibold">Estado:</span>
                 <div id="estado-conexion-badge"
                     class="px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-[9px] font-bold text-white uppercase tracking-wider">
                     <span id="estado-conexion" class="animate-pulse">DESCONECTADO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Filtros Activos (debajo de la barra superior) -->
+        <div id="active-filters-panel"
+            class="hidden flex-col gap-2 bg-black/40 backdrop-blur-xl border-b border-white/10 px-6 py-2 z-20 flex-shrink-0">
+            <div class="flex items-center justify-between">
+                <h2 class="text-[10px] font-bold tracking-widest text-white/80 uppercase flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-white/80 rounded-full animate-pulse"></span> Filtros Activos
+                </h2>
+                <div class="flex items-center gap-2">
+                    <span id="filter-count-badge"
+                        class="px-1.5 py-0.5 rounded-full bg-white/10 text-[9px] font-bold text-white/80">0</span>
+                    <span class="text-white/30">|</span>
+                    <span class="text-[9px] text-white/50 uppercase tracking-wider">Resultados:</span>
+                    <span id="results-counter" class="text-[10px] font-bold text-white">0 de 107</span>
+                    <span class="text-white/30">|</span>
+                    <button id="clear-all-filters-btn"
+                        class="px-2 py-0.5 rounded-md border border-white/10 bg-transparent text-white/50 hover:text-white hover:bg-white/10 text-[9px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                        Limpiar Todos
+                    </button>
+                </div>
+            </div>
+            <div id="active-filters-list" class="flex flex-wrap gap-1.5 max-h-12 overflow-y-auto">
+                <!-- Los filtros activos se insertarán aquí dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Modal de Filtro (desplegable bajo la barra superior) -->
+        <div id="filter-modal"
+            class="hidden flex-col gap-3 absolute top-16 left-1/2 -translate-x-1/2 w-80 bg-slate-900/95 backdrop-blur-xl border border-white/20 rounded-xl p-4 shadow-[0_8px_32px_rgba(0,0,0,0.6)] z-30">
+            <!-- Header -->
+            <div class="border-b border-white/10 pb-2 flex justify-between items-center">
+                <h3 class="text-[10px] font-semibold tracking-widest text-white uppercase flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></span>
+                    <span>FILTRO: <span id="modal-filter-title" class="font-light">ATRIBUTO</span></span>
+                </h3>
+                <button id="modal-close-btn"
+                    class="text-white/50 hover:text-white transition-colors duration-200 font-bold text-sm select-none outline-none">&times;</button>
+            </div>
+            <!-- Body -->
+            <div class="flex flex-col gap-3">
+                <div id="operator-container" class="hidden flex flex-col gap-1.5">
+                    <label class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Operador</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="op-greater"
+                            class="py-1.5 px-2 rounded-lg border border-white/30 bg-white/20 text-[10px] font-medium tracking-wider transition-all duration-200 text-white shadow-sm outline-none"
+                            data-operator=">">
+                            Mayor a (&gt;)
+                        </button>
+                        <button id="op-less"
+                            class="py-1.5 px-2 rounded-lg border border-white/10 bg-white/5 text-[10px] font-medium tracking-wider transition-all duration-200 text-white/70 hover:bg-white/10 outline-none"
+                            data-operator="<">
+                            Menor a (&lt;)
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label id="input-label" class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">Escribir Valor</label>
+                    <input type="text" id="filter-input-val"
+                        class="w-full bg-black/20 border border-white/10 rounded-lg p-2 text-xs text-white placeholder-white/30 focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200"
+                        placeholder="Escribe un valor...">
+                </div>
+                <div id="dropdown-container" class="flex flex-col gap-1.5">
+                    <label class="text-[9px] text-white/60 uppercase tracking-wider font-semibold">O Seleccionar</label>
+                    <div class="relative">
+                        <select id="filter-select-val"
+                            class="w-full bg-black/20 border border-white/10 rounded-lg p-2 pr-8 text-xs text-white focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200 appearance-none cursor-pointer">
+                            <option value="" class="text-slate-900">-- Selecciona una opción --</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white/50">
+                            <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer / Actions -->
+            <div class="flex flex-col gap-2 mt-1">
+                <button id="modal-apply-btn"
+                    class="w-full py-1.5 rounded-lg bg-white/20 border border-white/30 text-white hover:bg-white/30 text-[10px] font-bold uppercase tracking-wider shadow-[0_4px_15px_rgba(255,255,255,0.1)] transition-all duration-200 outline-none">
+                    Aplicar
+                </button>
+                <div class="flex gap-2">
+                    <button id="modal-cancel-btn"
+                        class="flex-1 py-1.5 rounded-lg border border-white/10 bg-transparent text-white/70 hover:text-white hover:bg-white/10 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                        Cancelar
+                    </button>
+                    <button id="modal-clear-btn"
+                        class="hidden flex-1 py-1.5 rounded-lg border border-red-400/50 bg-red-400/10 text-red-200 hover:bg-red-400/20 text-[10px] font-bold uppercase tracking-wider transition-all duration-200 outline-none">
+                        Limpiar
+                    </button>
                 </div>
             </div>
         </div>
@@ -500,8 +490,8 @@
                             <p id="risk-detail-meta" class="text-[10px] text-white/50 mt-1">-</p>
                         </div>
 
-                        <!-- Scorecard -->
-                        <div class="bg-gradient-to-br from-red-500/10 to-transparent p-3 rounded-lg border border-white/10">
+                        <!-- Scorecard (clic para desglose) -->
+                        <div id="risk-scorecard" class="bg-gradient-to-br from-red-500/10 to-transparent p-3 rounded-lg border border-white/10 cursor-pointer hover:border-red-400/40 transition-colors">
                             <div class="flex items-end justify-between">
                                 <div>
                                     <p class="text-[9px] text-white/50 uppercase tracking-wider font-semibold">Riesgo de
@@ -520,6 +510,15 @@
                                 <div id="risk-detail-bar" class="h-full rounded-full transition-all duration-500"
                                     style="width:0%; background:#fee2e2;"></div>
                             </div>
+                            <p class="text-[9px] text-white/30 text-center mt-1.5 select-none">▼ clic para desglose del cálculo</p>
+                        </div>
+
+                        <!-- Desglose explicativo del riesgo (oculto por defecto) -->
+                        <div id="risk-breakdown-panel" class="hidden bg-white/5 p-3 rounded-lg border border-white/10 flex-col gap-2">
+                            <h4 class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 border-b border-white/10 pb-1.5">
+                                Desglose del Cálculo Multicriterio</h4>
+                            <p class="text-[9px] text-white/40">Modelo: <span class="font-mono">riesgo = 100 × (1 - e^(-Σ aportes / SCALE))</span></p>
+                            <div id="risk-breakdown-content" class="flex flex-col gap-2"></div>
                         </div>
 
                         <!-- Grid de métricas -->
@@ -1081,6 +1080,57 @@
                     zoom: 4
                 });
 
+                // ============================================
+                // SELECTOR DE MAPA BASE
+                // ============================================
+                const BASEMAP_SOURCES = {
+                    dark: {
+                        tiles: [
+                            'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                            'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                            'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+                        ],
+                        attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
+                    },
+                    satellite: {
+                        tiles: [
+                            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+                        ],
+                        attribution: '&copy; Esri, Maxar, Earthstar Geographics'
+                    },
+                    light: {
+                        tiles: [
+                            'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+                            'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+                            'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+                        ],
+                        attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
+                    }
+                };
+
+                function setBasemap(key) {
+                    if (!mapInstance || !BASEMAP_SOURCES[key]) return;
+                    const src = BASEMAP_SOURCES[key];
+                    // Actualizar la source existente
+                    if (mapInstance.getSource('carto-dark')) {
+                        mapInstance.getSource('carto-dark').setTiles(src.tiles);
+                    }
+                    // Actualizar UI de botones
+                    document.querySelectorAll('.basemap-btn').forEach(btn => {
+                        if (btn.dataset.basemap === key) {
+                            btn.classList.add('bg-white/15', 'text-white');
+                            btn.classList.remove('text-white/50');
+                        } else {
+                            btn.classList.remove('bg-white/15', 'text-white');
+                            btn.classList.add('text-white/50');
+                        }
+                    });
+                }
+
+                document.querySelectorAll('.basemap-btn').forEach(btn => {
+                    btn.addEventListener('click', () => setBasemap(btn.dataset.basemap));
+                });
+
                 mapInstance.on('load', async () => {
                     if (stateStatus) stateStatus.textContent = "CARGANDO DATOS...";
 
@@ -1345,6 +1395,11 @@
                                     },
                                     layout: { visibility: 'visible' }
                                 }, 'humedales-fill'); // raster debajo de los humedales
+                                // Sincronizar visibilidad con el estado del checkbox
+                                const rasterCheckbox = document.getElementById('layer-risk-raster');
+                                if (rasterCheckbox) {
+                                    mapInstance.setLayoutProperty('risk-raster-layer', 'visibility', rasterCheckbox.checked ? 'visible' : 'none');
+                                }
                                 console.log('[risk] Capa raster cargada');
                             } catch (e) {
                                 console.warn('[risk] Error cargando raster:', e.message);
@@ -1760,6 +1815,62 @@
 
                 // Resaltar subsubcuencas asociadas en el mapa
                 highlightSubsubcuencas(h.subsubcuencas_ids || []);
+
+                // Renderizar desglose explicativo (si hay factores)
+                renderRiskBreakdown(h);
+            }
+
+            // Renderiza el desglose explicativo del cálculo multicriterio
+            function renderRiskBreakdown(h) {
+                const panel = document.getElementById('risk-breakdown-panel');
+                const content = document.getElementById('risk-breakdown-content');
+                if (!panel || !content) return;
+                const f = h.factores;
+                if (!f) {
+                    content.innerHTML = '<p class="text-[9px] text-white/30">Factores no disponibles</p>';
+                    return;
+                }
+                const fmtPct = v => (v * 100).toFixed(1) + '%';
+                const fmtNum = v => v.toFixed(4);
+                const total = f.aporte_total || 0;
+                // Contribución relativa de cada factor al aporte total
+                const relEmi = total > 0 ? (f.contrib_emisiones / total * 100).toFixed(1) : '0.0';
+                const relAct = total > 0 ? (f.contrib_actividad / total * 100).toFixed(1) : '0.0';
+                const relDis = total > 0 ? (f.contrib_distancia / total * 100).toFixed(1) : '0.0';
+
+                const factorRow = (label, factorVal, peso, contrib, relPct, color) => `
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between items-center text-[10px]">
+                            <span class="text-white/70 font-semibold">${label}</span>
+                            <span class="text-white/40">peso ${fmtPct(peso)}</span>
+                        </div>
+                        <div class="flex justify-between text-[9px] text-white/50 font-mono">
+                            <span>factor: ${fmtNum(factorVal)}</span>
+                            <span>aporte: ${fmtNum(contrib)} (${relPct}%)</span>
+                        </div>
+                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full" style="width:${relPct}%; background:${color};"></div>
+                        </div>
+                    </div>`;
+
+                content.innerHTML = `
+                    ${factorRow('Emisiones (log1p)', f.factor_emisiones, f.pesos.emisiones, f.contrib_emisiones, relEmi, '#06b6d4')}
+                    ${factorRow('Actividad económica', f.factor_actividad, f.pesos.actividad, f.contrib_actividad, relAct, '#10b981')}
+                    ${factorRow('Distancia (exp decay)', f.factor_distancia, f.pesos.distancia, f.contrib_distancia, relDis, '#f59e0b')}
+                    <div class="border-t border-white/10 pt-2 mt-1 flex justify-between text-[10px]">
+                        <span class="text-white/60 font-semibold">Aporte total (pre-SCALE)</span>
+                        <span class="text-white font-mono font-bold">${fmtNum(total)}</span>
+                    </div>
+                    <div class="flex justify-between text-[10px]">
+                        <span class="text-white/60 font-semibold">τ decaimiento</span>
+                        <span class="text-white/50 font-mono">${f.tau_decaimiento_m} m</span>
+                    </div>
+                    <div class="flex justify-between text-[10px]">
+                        <span class="text-white/60 font-semibold">Score final (p95 zonal)</span>
+                        <span class="text-red-400 font-mono font-bold">${h.risk_score} / 100</span>
+                    </div>
+                    <p class="text-[8px] text-white/30 leading-relaxed mt-1">El score se calcula sobre el raster continuo dentro del polígono del humedal. Los factores mostrados son promedios de las instalaciones de su unidad de análisis (subsubcuencas intersectadas).</p>
+                `;
             }
 
             // Resalta las subsubcuencas de un humedal cambiando su estilo
@@ -2027,7 +2138,28 @@
                 $('risk-detail-content').classList.add('hidden');
                 $('risk-detail-content').classList.remove('flex');
                 if (rubrosChartInstance) { rubrosChartInstance.destroy(); rubrosChartInstance = null; }
+                // Ocultar desglose explicativo
+                const breakdown = document.getElementById('risk-breakdown-panel');
+                if (breakdown) { breakdown.classList.add('hidden'); breakdown.classList.remove('flex'); }
             }
+
+            // Toggle del desglose explicativo al click en scorecard
+            (function registerScorecardToggle() {
+                const scorecard = document.getElementById('risk-scorecard');
+                if (scorecard) {
+                    scorecard.addEventListener('click', () => {
+                        const panel = document.getElementById('risk-breakdown-panel');
+                        if (!panel) return;
+                        if (panel.classList.contains('hidden')) {
+                            panel.classList.remove('hidden');
+                            panel.classList.add('flex');
+                        } else {
+                            panel.classList.add('hidden');
+                            panel.classList.remove('flex');
+                        }
+                    });
+                }
+            })();
 
             // Handler de click en humedales (se registra tras el init del mapa)
             function registerHumedalClickHandler() {
@@ -2196,7 +2328,10 @@
                         data: sinaderData,
                         cluster: true,
                         clusterMaxZoom: 14,
-                        clusterRadius: 50
+                        clusterRadius: 50,
+                        clusterProperties: {
+                            tons: ['+', ['to-number', ['get', 'cantidad_toneladas'], 0]]
+                        }
                     });
 
                     const category = sinaderCategorySelect.value;
@@ -2243,7 +2378,7 @@
                         }
                     });
 
-                    // 2. Clusters (bubbles)
+                    // 2. Clusters (bubbles) - tamaño y color por toneladas acumuladas
                     mapInstance.addLayer({
                         id: 'sinader-clusters',
                         type: 'circle',
@@ -2252,20 +2387,20 @@
                         paint: {
                             'circle-color': [
                                 'step',
-                                ['get', 'point_count'],
-                                'rgba(16, 185, 129, 0.75)', // emerald
-                                50,
-                                'rgba(6, 182, 212, 0.8)',   // cyan
-                                250,
-                                'rgba(217, 70, 239, 0.85)'  // magenta
+                                ['to-number', ['get', 'tons'], 0],
+                                'rgba(16, 185, 129, 0.75)', // emerald - hasta 1k t
+                                1000,
+                                'rgba(6, 182, 212, 0.8)',   // cyan - 1k a 100k t
+                                100000,
+                                'rgba(217, 70, 239, 0.85)'  // magenta - >100k t
                             ],
                             'circle-radius': [
                                 'step',
-                                ['get', 'point_count'],
+                                ['to-number', ['get', 'tons'], 0],
                                 16,
-                                50,
+                                1000,
                                 22,
-                                250,
+                                100000,
                                 28
                             ],
                             'circle-stroke-width': 2,
@@ -2274,14 +2409,24 @@
                         }
                     });
 
-                    // 3. Cluster counts (text)
+                    // 3. Cluster totals (suma de toneladas formateada)
                     mapInstance.addLayer({
                         id: 'sinader-cluster-count',
                         type: 'symbol',
                         source: 'sinader',
                         filter: ['has', 'point_count'],
                         layout: {
-                            'text-field': '{point_count_abbreviated}',
+                            'text-field': [
+                                'format',
+                                ['case',
+                                    ['>=', ['to-number', ['get', 'tons'], 0], 1000000],
+                                    ['concat', ['to-string', ['round', ['/', ['to-number', ['get', 'tons'], 0], 1000000]]], 'M t'],
+                                    ['>=', ['to-number', ['get', 'tons'], 0], 1000],
+                                    ['concat', ['to-string', ['round', ['/', ['to-number', ['get', 'tons'], 0], 1000]]], 'k t'],
+                                    ['concat', ['to-string', ['round', ['to-number', ['get', 'tons'], 0]]], ' t']
+                                ],
+                                { 'font-scale': 0.9 }
+                            ],
                             'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
                             'text-size': 10,
                             'text-justify': 'auto'
@@ -2348,7 +2493,7 @@
                                     <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Rubro</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:160px;">${truncate(props.rubro, 28)}</span></div>
                                     <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Región</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:160px;">${props.region || '-'}</span></div>
                                     <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Comuna</span><span style="color:#f1f5f9;font-weight:500;text-align:right;max-width:160px;">${props.comuna || '-'}</span></div>
-                                    <div style="display:flex;justify-content:space-between;"><span style="color:#22d3ee;font-weight:600;">${props.cantidad_toneladas ? Number(props.cantidad_toneladas).toLocaleString('es-CL') : '-'}</span></div>
+                                    <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Toneladas emitidas</span><span style="color:#22d3ee;font-weight:600;">${props.cantidad_toneladas != null ? Number(props.cantidad_toneladas).toLocaleString('es-CL', { maximumFractionDigits: 2 }) + ' t/año' : '-'}</span></div>
                                     <div style="display:flex;justify-content:space-between;"><span style="color:#94a3b8;">Tratamiento</span><span style="color:#f1f5f9;font-weight:500;">${props.tratamiento_n1_name || '-'}</span></div>
                                 </div>
                                 ${lerShort ? `<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748b;">LER: ${lerShort}</div>` : ''}

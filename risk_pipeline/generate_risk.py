@@ -144,13 +144,11 @@ def build_analysis_units(humedales, subsubcuencas, use_cache=True):
     # joined tiene una fila por par (humedal, subsubcuenca)
     joined = joined.dropna(subset=[id_field_sub])
 
-    humedal_subsubcuencas = {}
-    humedal_subsubcuencas_names = {}
+    humedal_subsubcuencas = {}  # {hid: {"ids": [...], "nombres": [...]}}
     for hum_id, grp in joined.groupby("hum_id"):
-        ids = grp[id_field_sub].tolist()
-        humedal_subsubcuencas[str(int(hum_id))] = [str(i) for i in ids]
-        if name_field_sub:
-            humedal_subsubcuencas_names[str(int(hum_id))] = grp[name_field_sub].tolist()
+        ids = [str(i) for i in grp[id_field_sub].tolist()]
+        names = grp[name_field_sub].tolist() if name_field_sub else []
+        humedal_subsubcuencas[str(int(hum_id))] = {"ids": ids, "nombres": names}
 
     log(f"  {len(humedal_subsubcuencas)} humedales con subsubcuencas asignadas")
 
@@ -158,8 +156,9 @@ def build_analysis_units(humedales, subsubcuencas, use_cache=True):
     log("Construyendo unidades de análisis (unión de subsubcuencas)...")
     analysis_rows = []
     subsub_by_id = subsubcuencas.set_index(id_field_sub)
-    for hum_id_str, sub_ids in humedal_subsubcuencas.items():
+    for hum_id_str, sub_info in humedal_subsubcuencas.items():
         hum_id = int(hum_id_str)
+        sub_ids = sub_info["ids"]
         # Geometrías de las subsubcuencas de este humedal
         sub_geoms = []
         for sid in sub_ids:
@@ -185,11 +184,9 @@ def build_analysis_units(humedales, subsubcuencas, use_cache=True):
     # Guardar cache
     cache_gpkg.parent.mkdir(parents=True, exist_ok=True)
     analysis_units.to_file(cache_gpkg, driver="GPKG")
-    # JSON con IDs y nombres de subsubcuencas
-    cache_data = {hid: {"ids": ids, "nombres": humedal_subsubcuencas_names.get(hid, [])}
-                  for hid, ids in humedal_subsubcuencas.items()}
+    # JSON con IDs y nombres de subsubcuencas (misma estructura que el dict en memoria)
     with open(cache_json, "w", encoding="utf-8") as f:
-        json.dump(cache_data, f, ensure_ascii=False, indent=2)
+        json.dump(humedal_subsubcuencas, f, ensure_ascii=False, indent=2)
     log(f"  Cache guardado: {cache_gpkg.name}, {cache_json.name}")
 
     return humedal_subsubcuencas, analysis_units
@@ -580,6 +577,11 @@ def zonal_stats(humedales, risk, transform, proj_crs, humedal_subsubcuencas,
     sin_y = sin_proj.geometry.y.values
     sin_tons = sin_proj["cantidad_toneladas"].values
     sin_rubro = sin_proj["rubro"].values
+    # Normalización log de toneladas y factor de rubro (para desglose explicativo)
+    max_tons = float(np.max(sin_tons)) if len(sin_tons) > 0 else 1.0
+    log1p_max = np.log1p(max_tons)
+    sin_emi_norm = np.log1p(sin_tons) / log1p_max if log1p_max > 0 else np.zeros_like(sin_tons)
+    sin_factor = np.array([RUBRO_FACTOR.get(r, 0.1) for r in sin_rubro], dtype=np.float64)
 
     for idx, hum_row in hum_proj.iterrows():
         hum_id = int(hum_row[id_field])
@@ -654,6 +656,37 @@ def zonal_stats(humedales, risk, transform, proj_crs, humedal_subsubcuencas,
             sub_ids = sub_info
             sub_names = []
 
+        # Factores explicativos del modelo multicriterio (para desglose en visor)
+        # Componentes normalizados 0-1 por humedal, y sus contribuciones al score
+        if n_inst > 0 and sin_indices:
+            # Factor de emisiones: emi_norm promedio de las instalaciones
+            emi_norms = [float(sin_emi_norm[i]) for i in sin_indices]
+            factor_emisiones = float(np.mean(emi_norms))
+            # Factor de actividad: promedio de factores de rubro
+            factores_rubro = [float(sin_factor[i]) for i in sin_indices]
+            factor_actividad = float(np.mean(factores_rubro))
+            # Factor de distancia: decaimiento exponencial promedio
+            if not geom.is_empty:
+                centroid = geom.centroid
+                cx, cy = centroid.x, centroid.y
+                w_dists = [float(np.exp(-np.hypot(sin_x[i] - cx, sin_y[i] - cy) / TAU_DECIMIENTO_M)) for i in sin_indices]
+                factor_distancia = float(np.mean(w_dists))
+            else:
+                factor_distancia = 0.0
+        else:
+            factor_emisiones = 0.0
+            factor_actividad = 0.0
+            factor_distancia = 0.0
+
+        # Contribuciones ponderadas (0-1 cada una, suman el aporte bruto)
+        w_emisiones = PESOS["emisiones"]
+        w_actividad = PESOS["actividad"]
+        w_distancia = PESOS["distancia"]
+        contrib_emisiones = factor_emisiones * w_emisiones
+        contrib_actividad = factor_actividad * w_actividad
+        contrib_distancia = factor_distancia * w_distancia
+        aporte_total = contrib_emisiones + contrib_actividad + contrib_distancia
+
         stats[str(hum_id)] = {
             "objectid": hum_id,
             "nombre_humedal": hum_row.get("nombre_humedal", ""),
@@ -672,6 +705,17 @@ def zonal_stats(humedales, risk, transform, proj_crs, humedal_subsubcuencas,
             "subsubcuencas_nombres": sub_names,
             "rubros_distribucion": rubros_dist,
             "instalaciones_ids": [int(sin_proj.iloc[i]["id_vu"]) for i in sin_indices],
+            "factores": {
+                "pesos": {"emisiones": w_emisiones, "actividad": w_actividad, "distancia": w_distancia},
+                "factor_emisiones": round(factor_emisiones, 4),
+                "factor_actividad": round(factor_actividad, 4),
+                "factor_distancia": round(factor_distancia, 4),
+                "contrib_emisiones": round(contrib_emisiones, 4),
+                "contrib_actividad": round(contrib_actividad, 4),
+                "contrib_distancia": round(contrib_distancia, 4),
+                "aporte_total": round(aporte_total, 4),
+                "tau_decaimiento_m": TAU_DECIMIENTO_M,
+            },
         }
 
     log(f"  {len(stats)} humedales con estadísticas")

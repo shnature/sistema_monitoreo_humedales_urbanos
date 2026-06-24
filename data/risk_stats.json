@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generado_en": "2026-06-23 17:47:44",
+    "generado_en": "2026-06-23 21:39:35",
     "resolucion_m": 200,
     "tau_decaimiento_m": 1000,
     "pesos": {
@@ -100,7 +100,9 @@
       "subsubcuencas_ids": [
         "SSCBNA388"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Mapocho entre Estero Arrayan y bajo unta Estero de Las Rosas"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 13,
         "Comercio minorista": 16,
@@ -148,7 +150,22 @@
         5494367,
         5496738,
         5497966
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3368,
+        "factor_actividad": 0.2692,
+        "factor_distancia": 0.2035,
+        "contrib_emisiones": 0.1684,
+        "contrib_actividad": 0.0808,
+        "contrib_distancia": 0.0407,
+        "aporte_total": 0.2898,
+        "tau_decaimiento_m": 1000
+      }
     },
     "2": {
       "objectid": 2,
@@ -167,7 +184,9 @@
       "subsubcuencas_ids": [
         "SSCBNA388"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Mapocho entre Estero Arrayan y bajo unta Estero de Las Rosas"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 13,
         "Comercio minorista": 16,
@@ -215,7 +234,22 @@
         5494367,
         5496738,
         5497966
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3368,
+        "factor_actividad": 0.2692,
+        "factor_distancia": 0.041,
+        "contrib_emisiones": 0.1684,
+        "contrib_actividad": 0.0808,
+        "contrib_distancia": 0.0082,
+        "aporte_total": 0.2573,
+        "tau_decaimiento_m": 1000
+      }
     },
     "8": {
       "objectid": 8,
@@ -234,7 +268,9 @@
       "subsubcuencas_ids": [
         "SSCBNA373"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Limache"
+      ],
       "rubros_distribucion": {
         "Producción agropecuaria": 3,
         "Comercio minorista": 9,
@@ -262,7 +298,22 @@
         5494597,
         5495231,
         5497080
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3464,
+        "factor_actividad": 0.4053,
+        "factor_distancia": 0.0204,
+        "contrib_emisiones": 0.1732,
+        "contrib_actividad": 0.1216,
+        "contrib_distancia": 0.0041,
+        "aporte_total": 0.2989,
+        "tau_decaimiento_m": 1000
+      }
     },
     "3": {
       "objectid": 3,
@@ -281,7 +332,9 @@
       "subsubcuencas_ids": [
         "SSCBNA37"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Pampas El Carmen y De La Union"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 10,
         "Otras actividades": 22,
@@ -387,7 +440,22 @@
         5496533,
         5499327,
         5499554
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.314,
+        "factor_actividad": 0.3878,
+        "factor_distancia": 0.0007,
+        "contrib_emisiones": 0.157,
+        "contrib_actividad": 0.1163,
+        "contrib_distancia": 0.0001,
+        "aporte_total": 0.2735,
+        "tau_decaimiento_m": 1000
+      }
     },
     "4": {
       "objectid": 4,
@@ -406,7 +474,9 @@
       "subsubcuencas_ids": [
         "SSCBNA1597"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Rio de los Ciervos (Incluido) y Rio Chabunco"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 9,
         "Ventas y mantención de vehículos automotores": 7,
@@ -502,7 +572,22 @@
         5497074,
         5498828,
         5498840
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3266,
+        "factor_actividad": 0.4938,
+        "factor_distancia": 0.0155,
+        "contrib_emisiones": 0.1633,
+        "contrib_actividad": 0.1481,
+        "contrib_distancia": 0.0031,
+        "aporte_total": 0.3145,
+        "tau_decaimiento_m": 1000
+      }
     },
     "11": {
       "objectid": 11,
@@ -521,7 +606,9 @@
       "subsubcuencas_ids": [
         "SSCBNA70"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Quebrada Chacaya y Quebrada Caracoles"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 41,
         "Otras industrias manufactureras": 21,
@@ -679,7 +766,22 @@
         5496914,
         5499340,
         5500660
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3382,
+        "factor_actividad": 0.4186,
+        "factor_distancia": 0.0445,
+        "contrib_emisiones": 0.1691,
+        "contrib_actividad": 0.1256,
+        "contrib_distancia": 0.0089,
+        "aporte_total": 0.3036,
+        "tau_decaimiento_m": 1000
+      }
     },
     "5": {
       "objectid": 5,
@@ -698,7 +800,9 @@
       "subsubcuencas_ids": [
         "SSCBNA388"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Mapocho entre Estero Arrayan y bajo unta Estero de Las Rosas"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 13,
         "Comercio minorista": 16,
@@ -746,7 +850,22 @@
         5494367,
         5496738,
         5497966
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3368,
+        "factor_actividad": 0.2692,
+        "factor_distancia": 0.0272,
+        "contrib_emisiones": 0.1684,
+        "contrib_actividad": 0.0808,
+        "contrib_distancia": 0.0054,
+        "aporte_total": 0.2546,
+        "tau_decaimiento_m": 1000
+      }
     },
     "6": {
       "objectid": 6,
@@ -765,7 +884,9 @@
       "subsubcuencas_ids": [
         "SSCBNA357"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Estero Catapilco y Rio Aconcagua"
+      ],
       "rubros_distribucion": {
         "Minería": 1,
         "Termoeléctricas": 3,
@@ -811,7 +932,22 @@
         5494435,
         5495162,
         5497490
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3676,
+        "factor_actividad": 0.569,
+        "factor_distancia": 0.018,
+        "contrib_emisiones": 0.1838,
+        "contrib_actividad": 0.1707,
+        "contrib_distancia": 0.0036,
+        "aporte_total": 0.3581,
+        "tau_decaimiento_m": 1000
+      }
     },
     "7": {
       "objectid": 7,
@@ -830,7 +966,9 @@
       "subsubcuencas_ids": [
         "SSCBNA357"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Estero Catapilco y Rio Aconcagua"
+      ],
       "rubros_distribucion": {
         "Minería": 1,
         "Termoeléctricas": 3,
@@ -876,7 +1014,22 @@
         5494435,
         5495162,
         5497490
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3676,
+        "factor_actividad": 0.569,
+        "factor_distancia": 0.014,
+        "contrib_emisiones": 0.1838,
+        "contrib_actividad": 0.1707,
+        "contrib_distancia": 0.0028,
+        "aporte_total": 0.3573,
+        "tau_decaimiento_m": 1000
+      }
     },
     "14": {
       "objectid": 14,
@@ -895,7 +1048,9 @@
       "subsubcuencas_ids": [
         "SSCBNA745"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cautin Entre Estero Pumalal y Rio Quepe"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 33,
         "Ventas y mantención de vehículos automotores": 7,
@@ -1051,7 +1206,22 @@
         5496615,
         5497232,
         5501512
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3523,
+        "factor_actividad": 0.3504,
+        "factor_distancia": 0.0136,
+        "contrib_emisiones": 0.1762,
+        "contrib_actividad": 0.1051,
+        "contrib_distancia": 0.0027,
+        "aporte_total": 0.284,
+        "tau_decaimiento_m": 1000
+      }
     },
     "9": {
       "objectid": 9,
@@ -1070,7 +1240,9 @@
       "subsubcuencas_ids": [
         "SSCBNA959"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Vertientes Norte Entre Punta Quetrelquen y Rio Chepu"
+      ],
       "rubros_distribucion": {
         "Pesca y acuicultura": 2,
         "Comercio minorista": 1,
@@ -1094,7 +1266,22 @@
         5481893,
         5489063,
         5489816
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3857,
+        "factor_actividad": 0.5583,
+        "factor_distancia": 0.1039,
+        "contrib_emisiones": 0.1929,
+        "contrib_actividad": 0.1675,
+        "contrib_distancia": 0.0208,
+        "aporte_total": 0.3811,
+        "tau_decaimiento_m": 1000
+      }
     },
     "10": {
       "objectid": 10,
@@ -1113,7 +1300,9 @@
       "subsubcuencas_ids": [
         "SSCBNA745"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cautin Entre Estero Pumalal y Rio Quepe"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 33,
         "Ventas y mantención de vehículos automotores": 7,
@@ -1269,7 +1458,22 @@
         5496615,
         5497232,
         5501512
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3523,
+        "factor_actividad": 0.3504,
+        "factor_distancia": 0.0047,
+        "contrib_emisiones": 0.1762,
+        "contrib_actividad": 0.1051,
+        "contrib_distancia": 0.0009,
+        "aporte_total": 0.2822,
+        "tau_decaimiento_m": 1000
+      }
     },
     "17": {
       "objectid": 17,
@@ -1288,7 +1492,9 @@
       "subsubcuencas_ids": [
         "SSCBNA884"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Lago Llanquihue y afluentes"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 10,
         "Otras industrias manufactureras": 2,
@@ -1332,7 +1538,22 @@
         5491714,
         5493544,
         5495713
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3082,
+        "factor_actividad": 0.4212,
+        "factor_distancia": 0.0274,
+        "contrib_emisiones": 0.1541,
+        "contrib_actividad": 0.1264,
+        "contrib_distancia": 0.0055,
+        "aporte_total": 0.2859,
+        "tau_decaimiento_m": 1000
+      }
     },
     "18": {
       "objectid": 18,
@@ -1351,7 +1572,9 @@
       "subsubcuencas_ids": [
         "SSCBNA375"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Marga-Marga"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 14,
         "Industria química, de plástico y caucho": 3,
@@ -1532,7 +1755,22 @@
         5499334,
         5500289,
         5501179
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3317,
+        "factor_actividad": 0.3319,
+        "factor_distancia": 0.0199,
+        "contrib_emisiones": 0.1659,
+        "contrib_actividad": 0.0996,
+        "contrib_distancia": 0.004,
+        "aporte_total": 0.2694,
+        "tau_decaimiento_m": 1000
+      }
     },
     "12": {
       "objectid": 12,
@@ -1551,7 +1789,9 @@
       "subsubcuencas_ids": [
         "SSCBNA437"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Estero Topocalma y Estero Nilahue"
+      ],
       "rubros_distribucion": {
         "Captación, tratamiento y distribución de agua": 1,
         "Comercio minorista": 3
@@ -1561,7 +1801,22 @@
         5462062,
         5487141,
         5487143
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2484,
+        "factor_actividad": 0.375,
+        "factor_distancia": 0.1768,
+        "contrib_emisiones": 0.1242,
+        "contrib_actividad": 0.1125,
+        "contrib_distancia": 0.0354,
+        "aporte_total": 0.2721,
+        "tau_decaimiento_m": 1000
+      }
     },
     "13": {
       "objectid": 13,
@@ -1580,7 +1835,9 @@
       "subsubcuencas_ids": [
         "SSCBNA396"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero del Rosario (Incl.) a Rio Maipo"
+      ],
       "rubros_distribucion": {
         "Comercio minorista": 5,
         "Plantas de tratamiento de aguas servidas": 2,
@@ -1610,7 +1867,22 @@
         5495646,
         5495851,
         5497269
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.249,
+        "factor_actividad": 0.53,
+        "factor_distancia": 0.0665,
+        "contrib_emisiones": 0.1245,
+        "contrib_actividad": 0.159,
+        "contrib_distancia": 0.0133,
+        "aporte_total": 0.2968,
+        "tau_decaimiento_m": 1000
+      }
     },
     "15": {
       "objectid": 15,
@@ -1629,7 +1901,9 @@
       "subsubcuencas_ids": [
         "SSCBNA741"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cautin Entre Rio Muco y Bajo Junta Estero Pumalal"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 3,
         "Producción agropecuaria": 1,
@@ -1641,7 +1915,22 @@
         5452434,
         5459072,
         5485629
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.356,
+        "factor_actividad": 0.64,
+        "factor_distancia": 0.0992,
+        "contrib_emisiones": 0.178,
+        "contrib_actividad": 0.192,
+        "contrib_distancia": 0.0198,
+        "aporte_total": 0.3898,
+        "tau_decaimiento_m": 1000
+      }
     },
     "16": {
       "objectid": 16,
@@ -1660,7 +1949,9 @@
       "subsubcuencas_ids": [
         "SSCBNA745"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cautin Entre Estero Pumalal y Rio Quepe"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 33,
         "Ventas y mantención de vehículos automotores": 7,
@@ -1816,7 +2107,22 @@
         5496615,
         5497232,
         5501512
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3523,
+        "factor_actividad": 0.3504,
+        "factor_distancia": 0.0026,
+        "contrib_emisiones": 0.1762,
+        "contrib_actividad": 0.1051,
+        "contrib_distancia": 0.0005,
+        "aporte_total": 0.2818,
+        "tau_decaimiento_m": 1000
+      }
     },
     "46": {
       "objectid": 46,
@@ -1835,7 +2141,9 @@
       "subsubcuencas_ids": [
         "SSCBNA388"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Mapocho entre Estero Arrayan y bajo unta Estero de Las Rosas"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 13,
         "Comercio minorista": 16,
@@ -1883,7 +2191,22 @@
         5494367,
         5496738,
         5497966
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3368,
+        "factor_actividad": 0.2692,
+        "factor_distancia": 0.0237,
+        "contrib_emisiones": 0.1684,
+        "contrib_actividad": 0.0808,
+        "contrib_distancia": 0.0047,
+        "aporte_total": 0.2539,
+        "tau_decaimiento_m": 1000
+      }
     },
     "47": {
       "objectid": 47,
@@ -1902,7 +2225,9 @@
       "subsubcuencas_ids": [
         "SSCBNA814"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Angachillas"
+      ],
       "rubros_distribucion": {
         "Comercio mayorista": 2,
         "Comercio minorista": 7,
@@ -1929,7 +2254,22 @@
         5487552,
         5495510,
         5499382
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3244,
+        "factor_actividad": 0.3438,
+        "factor_distancia": 0.0273,
+        "contrib_emisiones": 0.1622,
+        "contrib_actividad": 0.1031,
+        "contrib_distancia": 0.0055,
+        "aporte_total": 0.2708,
+        "tau_decaimiento_m": 1000
+      }
     },
     "19": {
       "objectid": 19,
@@ -1948,9 +2288,26 @@
       "subsubcuencas_ids": [
         "SSCBNA670"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Lebu y Estero Pangue"
+      ],
       "rubros_distribucion": {},
-      "instalaciones_ids": []
+      "instalaciones_ids": [],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.0,
+        "factor_actividad": 0.0,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.0,
+        "contrib_actividad": 0.0,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.0,
+        "tau_decaimiento_m": 1000
+      }
     },
     "20": {
       "objectid": 20,
@@ -1969,9 +2326,26 @@
       "subsubcuencas_ids": [
         "SSCBNA670"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Lebu y Estero Pangue"
+      ],
       "rubros_distribucion": {},
-      "instalaciones_ids": []
+      "instalaciones_ids": [],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.0,
+        "factor_actividad": 0.0,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.0,
+        "contrib_actividad": 0.0,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.0,
+        "tau_decaimiento_m": 1000
+      }
     },
     "21": {
       "objectid": 21,
@@ -1991,13 +2365,31 @@
         "SSCBNA389",
         "SSCBNA382"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Molina",
+        "Rio San Francisco"
+      ],
       "rubros_distribucion": {
         "Minería": 1
       },
       "instalaciones_ids": [
         8088
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.652,
+        "factor_actividad": 1.0,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.326,
+        "contrib_actividad": 0.3,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.626,
+        "tau_decaimiento_m": 1000
+      }
     },
     "22": {
       "objectid": 22,
@@ -2016,7 +2408,9 @@
       "subsubcuencas_ids": [
         "SSCBNA884"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Lago Llanquihue y afluentes"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 10,
         "Otras industrias manufactureras": 2,
@@ -2060,7 +2454,22 @@
         5491714,
         5493544,
         5495713
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3082,
+        "factor_actividad": 0.4212,
+        "factor_distancia": 0.0069,
+        "contrib_emisiones": 0.1541,
+        "contrib_actividad": 0.1264,
+        "contrib_distancia": 0.0014,
+        "aporte_total": 0.2818,
+        "tau_decaimiento_m": 1000
+      }
     },
     "23": {
       "objectid": 23,
@@ -2079,7 +2488,9 @@
       "subsubcuencas_ids": [
         "SSCBNA610"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Bio-Bio y Rio Manco"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 25,
         "Industria química, de plástico y caucho": 8,
@@ -2178,7 +2589,22 @@
         5495114,
         5496501,
         5497992
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.353,
+        "factor_actividad": 0.5759,
+        "factor_distancia": 0.0331,
+        "contrib_emisiones": 0.1765,
+        "contrib_actividad": 0.1728,
+        "contrib_distancia": 0.0066,
+        "aporte_total": 0.3559,
+        "tau_decaimiento_m": 1000
+      }
     },
     "24": {
       "objectid": 24,
@@ -2197,7 +2623,9 @@
       "subsubcuencas_ids": [
         "SSCBNA817"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Callileufu Entre Arriba Estero Lipingue y Rio Calle Calle"
+      ],
       "rubros_distribucion": {
         "Industria de la madera y silvicultura": 1,
         "Comercio minorista": 2
@@ -2206,7 +2634,22 @@
         4587254,
         5402586,
         5457697
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2149,
+        "factor_actividad": 0.4667,
+        "factor_distancia": 0.3346,
+        "contrib_emisiones": 0.1075,
+        "contrib_actividad": 0.14,
+        "contrib_distancia": 0.0669,
+        "aporte_total": 0.3144,
+        "tau_decaimiento_m": 1000
+      }
     },
     "25": {
       "objectid": 25,
@@ -2225,7 +2668,9 @@
       "subsubcuencas_ids": [
         "SSCBNA639"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Guaqui entre Rio Raninco y Rio Bio-Bio"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 4,
         "Otras actividades": 11,
@@ -2298,7 +2743,22 @@
         5495565,
         5495566,
         5498234
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3234,
+        "factor_actividad": 0.3746,
+        "factor_distancia": 0.0644,
+        "contrib_emisiones": 0.1617,
+        "contrib_actividad": 0.1124,
+        "contrib_distancia": 0.0129,
+        "aporte_total": 0.2869,
+        "tau_decaimiento_m": 1000
+      }
     },
     "26": {
       "objectid": 26,
@@ -2317,7 +2777,9 @@
       "subsubcuencas_ids": [
         "SSCBNA715"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Traiguen Entre Estero Quilapan y Rio Quino"
+      ],
       "rubros_distribucion": {
         "Captación, tratamiento y distribución de agua": 1,
         "Comercio minorista": 2
@@ -2326,7 +2788,22 @@
         5401779,
         5402687,
         5490773
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3077,
+        "factor_actividad": 0.4,
+        "factor_distancia": 0.0908,
+        "contrib_emisiones": 0.1538,
+        "contrib_actividad": 0.12,
+        "contrib_distancia": 0.0182,
+        "aporte_total": 0.292,
+        "tau_decaimiento_m": 1000
+      }
     },
     "27": {
       "objectid": 27,
@@ -2345,9 +2822,26 @@
       "subsubcuencas_ids": [
         "SSCBNA457"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Estero Nilahue y Limite Region (Lago Llico)"
+      ],
       "rubros_distribucion": {},
-      "instalaciones_ids": []
+      "instalaciones_ids": [],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.0,
+        "factor_actividad": 0.0,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.0,
+        "contrib_actividad": 0.0,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.0,
+        "tau_decaimiento_m": 1000
+      }
     },
     "28": {
       "objectid": 28,
@@ -2366,7 +2860,9 @@
       "subsubcuencas_ids": [
         "SSCBNA355"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero El Cobre"
+      ],
       "rubros_distribucion": {
         "Gestores de residuos": 1,
         "Otras actividades": 1,
@@ -2400,7 +2896,22 @@
         5487117,
         5492736,
         5493114
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3247,
+        "factor_actividad": 0.7591,
+        "factor_distancia": 0.0357,
+        "contrib_emisiones": 0.1623,
+        "contrib_actividad": 0.2277,
+        "contrib_distancia": 0.0071,
+        "aporte_total": 0.3972,
+        "tau_decaimiento_m": 1000
+      }
     },
     "29": {
       "objectid": 29,
@@ -2419,13 +2930,30 @@
       "subsubcuencas_ids": [
         "SSCBNA409"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Volcan"
+      ],
       "rubros_distribucion": {
         "Minería": 1
       },
       "instalaciones_ids": [
         2137166
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2218,
+        "factor_actividad": 1.0,
+        "factor_distancia": 0.2557,
+        "contrib_emisiones": 0.1109,
+        "contrib_actividad": 0.3,
+        "contrib_distancia": 0.0511,
+        "aporte_total": 0.462,
+        "tau_decaimiento_m": 1000
+      }
     },
     "30": {
       "objectid": 30,
@@ -2444,7 +2972,9 @@
       "subsubcuencas_ids": [
         "SSCBNA397"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Mapocho entre Zanjon de la Aguada y Rio Maipo"
+      ],
       "rubros_distribucion": {
         "Industria química, de plástico y caucho": 12,
         "Otras industrias manufactureras": 26,
@@ -2564,7 +3094,22 @@
         5496110,
         5496119,
         5496725
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.363,
+        "factor_actividad": 0.5267,
+        "factor_distancia": 0.0105,
+        "contrib_emisiones": 0.1815,
+        "contrib_actividad": 0.158,
+        "contrib_distancia": 0.0021,
+        "aporte_total": 0.3416,
+        "tau_decaimiento_m": 1000
+      }
     },
     "31": {
       "objectid": 31,
@@ -2583,7 +3128,9 @@
       "subsubcuencas_ids": [
         "SSCBNA923"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio El Dao y Punta Ilque"
+      ],
       "rubros_distribucion": {
         "Captación, tratamiento y distribución de agua": 1,
         "Pesca y acuicultura": 5,
@@ -2597,7 +3144,22 @@
         5484259,
         5485789,
         5492709
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3038,
+        "factor_actividad": 0.7429,
+        "factor_distancia": 0.0788,
+        "contrib_emisiones": 0.1519,
+        "contrib_actividad": 0.2229,
+        "contrib_distancia": 0.0158,
+        "aporte_total": 0.3905,
+        "tau_decaimiento_m": 1000
+      }
     },
     "32": {
       "objectid": 32,
@@ -2616,7 +3178,9 @@
       "subsubcuencas_ids": [
         "SSCBNA955"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Islas Puluqui y adyacentes"
+      ],
       "rubros_distribucion": {
         "Pesca y acuicultura": 7,
         "Otras actividades": 1,
@@ -2636,7 +3200,22 @@
         5461415,
         5477078,
         5493366
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3876,
+        "factor_actividad": 0.625,
+        "factor_distancia": 0.0723,
+        "contrib_emisiones": 0.1938,
+        "contrib_actividad": 0.1875,
+        "contrib_distancia": 0.0145,
+        "aporte_total": 0.3958,
+        "tau_decaimiento_m": 1000
+      }
     },
     "33": {
       "objectid": 33,
@@ -2655,7 +3234,9 @@
       "subsubcuencas_ids": [
         "SSCBNA676"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Leiva (Caicupil , Butamalal)"
+      ],
       "rubros_distribucion": {
         "Comercio minorista": 3,
         "Captación, tratamiento y distribución de agua": 1
@@ -2665,7 +3246,22 @@
         5334852,
         5454107,
         5458335
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2998,
+        "factor_actividad": 0.375,
+        "factor_distancia": 0.7151,
+        "contrib_emisiones": 0.1499,
+        "contrib_actividad": 0.1125,
+        "contrib_distancia": 0.143,
+        "aporte_total": 0.4054,
+        "tau_decaimiento_m": 1000
+      }
     },
     "34": {
       "objectid": 34,
@@ -2684,7 +3280,9 @@
       "subsubcuencas_ids": [
         "SSCBNA947"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Rio Astillero y Rio El Dao (Incluido)"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 7,
         "Pesca y acuicultura": 9
@@ -2706,7 +3304,22 @@
         5482365,
         5483601,
         5485655
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.4055,
+        "factor_actividad": 0.7125,
+        "factor_distancia": 0.0962,
+        "contrib_emisiones": 0.2027,
+        "contrib_actividad": 0.2137,
+        "contrib_distancia": 0.0192,
+        "aporte_total": 0.4357,
+        "tau_decaimiento_m": 1000
+      }
     },
     "35": {
       "objectid": 35,
@@ -2725,7 +3338,9 @@
       "subsubcuencas_ids": [
         "SSCBNA622"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Bio-Bio Entre Rio Gomero y Estero Quilacoya"
+      ],
       "rubros_distribucion": {
         "Captación, tratamiento y distribución de agua": 1,
         "Construcción": 1
@@ -2733,7 +3348,22 @@
       "instalaciones_ids": [
         5454120,
         5482780
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.0725,
+        "factor_actividad": 0.6,
+        "factor_distancia": 0.0142,
+        "contrib_emisiones": 0.0363,
+        "contrib_actividad": 0.18,
+        "contrib_distancia": 0.0028,
+        "aporte_total": 0.2191,
+        "tau_decaimiento_m": 1000
+      }
     },
     "36": {
       "objectid": 36,
@@ -2752,7 +3382,9 @@
       "subsubcuencas_ids": [
         "SSCBNA610"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Bio-Bio y Rio Manco"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 25,
         "Industria química, de plástico y caucho": 8,
@@ -2851,7 +3483,22 @@
         5495114,
         5496501,
         5497992
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.353,
+        "factor_actividad": 0.5759,
+        "factor_distancia": 0.0355,
+        "contrib_emisiones": 0.1765,
+        "contrib_actividad": 0.1728,
+        "contrib_distancia": 0.0071,
+        "aporte_total": 0.3564,
+        "tau_decaimiento_m": 1000
+      }
     },
     "37": {
       "objectid": 37,
@@ -2870,13 +3517,30 @@
       "subsubcuencas_ids": [
         "SSCBNA658"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Quiapo y Rio Lebu"
+      ],
       "rubros_distribucion": {
         "Captación, tratamiento y distribución de agua": 1
       },
       "instalaciones_ids": [
         5454115
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2933,
+        "factor_actividad": 0.6,
+        "factor_distancia": 0.3295,
+        "contrib_emisiones": 0.1466,
+        "contrib_actividad": 0.18,
+        "contrib_distancia": 0.0659,
+        "aporte_total": 0.3925,
+        "tau_decaimiento_m": 1000
+      }
     },
     "38": {
       "objectid": 38,
@@ -2897,7 +3561,11 @@
         "SSCBNA814",
         "SSCBNA809"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Futa Entre Estero Catamatun y Rio Tornagaleones",
+        "Rio Angachillas",
+        "Rio Valdivia"
+      ],
       "rubros_distribucion": {
         "Construcción": 2,
         "Otras industrias manufactureras": 4,
@@ -2965,7 +3633,22 @@
         5490203,
         5495510,
         5499382
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2933,
+        "factor_actividad": 0.2964,
+        "factor_distancia": 0.0165,
+        "contrib_emisiones": 0.1466,
+        "contrib_actividad": 0.0889,
+        "contrib_distancia": 0.0033,
+        "aporte_total": 0.2389,
+        "tau_decaimiento_m": 1000
+      }
     },
     "39": {
       "objectid": 39,
@@ -2985,7 +3668,10 @@
         "SSCBNA805",
         "SSCBNA809"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cruces entre Rio Inaque y Rio Valdivia",
+        "Rio Valdivia"
+      ],
       "rubros_distribucion": {
         "Construcción": 1,
         "Otras industrias manufactureras": 3,
@@ -3036,7 +3722,22 @@
         5483304,
         5488243,
         5490203
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2803,
+        "factor_actividad": 0.2725,
+        "factor_distancia": 0.0372,
+        "contrib_emisiones": 0.1401,
+        "contrib_actividad": 0.0818,
+        "contrib_distancia": 0.0074,
+        "aporte_total": 0.2293,
+        "tau_decaimiento_m": 1000
+      }
     },
     "48": {
       "objectid": 48,
@@ -3055,7 +3756,9 @@
       "subsubcuencas_ids": [
         "SSCBNA1597"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Rio de los Ciervos (Incluido) y Rio Chabunco"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 9,
         "Ventas y mantención de vehículos automotores": 7,
@@ -3151,7 +3854,22 @@
         5497074,
         5498828,
         5498840
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3266,
+        "factor_actividad": 0.4938,
+        "factor_distancia": 0.0496,
+        "contrib_emisiones": 0.1633,
+        "contrib_actividad": 0.1481,
+        "contrib_distancia": 0.0099,
+        "aporte_total": 0.3214,
+        "tau_decaimiento_m": 1000
+      }
     },
     "40": {
       "objectid": 40,
@@ -3170,13 +3888,30 @@
       "subsubcuencas_ids": [
         "SSCBNA340"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rios Quilimari y Petorca"
+      ],
       "rubros_distribucion": {
         "Producción agropecuaria": 1
       },
       "instalaciones_ids": [
         4589290
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.4766,
+        "factor_actividad": 0.8,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.2383,
+        "contrib_actividad": 0.24,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.4783,
+        "tau_decaimiento_m": 1000
+      }
     },
     "49": {
       "objectid": 49,
@@ -3195,7 +3930,9 @@
       "subsubcuencas_ids": [
         "SSCBNA386"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Estero Casablanca y Estero San Jeronimo (Incl.)"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 11,
         "Industria química, de plástico y caucho": 2,
@@ -3239,7 +3976,22 @@
         5491371,
         5493039,
         5495090
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3781,
+        "factor_actividad": 0.5656,
+        "factor_distancia": 0.0075,
+        "contrib_emisiones": 0.1891,
+        "contrib_actividad": 0.1697,
+        "contrib_distancia": 0.0015,
+        "aporte_total": 0.3602,
+        "tau_decaimiento_m": 1000
+      }
     },
     "50": {
       "objectid": 50,
@@ -3258,7 +4010,9 @@
       "subsubcuencas_ids": [
         "SSCBNA375"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Marga-Marga"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 14,
         "Industria química, de plástico y caucho": 3,
@@ -3439,7 +4193,22 @@
         5499334,
         5500289,
         5501179
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3317,
+        "factor_actividad": 0.3319,
+        "factor_distancia": 0.0208,
+        "contrib_emisiones": 0.1659,
+        "contrib_actividad": 0.0996,
+        "contrib_distancia": 0.0042,
+        "aporte_total": 0.2696,
+        "tau_decaimiento_m": 1000
+      }
     },
     "90": {
       "objectid": 90,
@@ -3458,7 +4227,9 @@
       "subsubcuencas_ids": [
         "SSCBNA887"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Lopez"
+      ],
       "rubros_distribucion": {
         "Producción agropecuaria": 1,
         "Captación, tratamiento y distribución de agua": 1,
@@ -3472,7 +4243,22 @@
         5402716,
         5458193,
         5469488
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2447,
+        "factor_actividad": 0.48,
+        "factor_distancia": 0.3047,
+        "contrib_emisiones": 0.1223,
+        "contrib_actividad": 0.144,
+        "contrib_distancia": 0.0609,
+        "aporte_total": 0.3273,
+        "tau_decaimiento_m": 1000
+      }
     },
     "91": {
       "objectid": 91,
@@ -3491,7 +4277,9 @@
       "subsubcuencas_ids": [
         "SSCBNA434"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cachapoal Entre Estero Las Cadenas y Rio Claro (de Rengo)"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 6,
         "Comercio minorista": 2,
@@ -3521,7 +4309,22 @@
         5474901,
         5486206,
         5490976
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.4019,
+        "factor_actividad": 0.615,
+        "factor_distancia": 0.0521,
+        "contrib_emisiones": 0.201,
+        "contrib_actividad": 0.1845,
+        "contrib_distancia": 0.0104,
+        "aporte_total": 0.3959,
+        "tau_decaimiento_m": 1000
+      }
     },
     "92": {
       "objectid": 92,
@@ -3543,7 +4346,12 @@
         "SSCBNA404",
         "SSCBNA407"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Angostura Entre Estero Paine (II) y Rio Maipo",
+        "Rio Maipo Entre Rio Mapocho y Estero Puangue",
+        "Rio Maipo Entre Rio Clarillo y Estero Angostura",
+        "Rio Maipo Entre Estero Angostura y Rio Mapocho"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 44,
         "Industria del papel y celulosa": 3,
@@ -3755,7 +4563,22 @@
         5496793,
         5497082,
         5497954
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3354,
+        "factor_actividad": 0.5005,
+        "factor_distancia": 0.0009,
+        "contrib_emisiones": 0.1677,
+        "contrib_actividad": 0.1502,
+        "contrib_distancia": 0.0002,
+        "aporte_total": 0.318,
+        "tau_decaimiento_m": 1000
+      }
     },
     "41": {
       "objectid": 41,
@@ -3774,7 +4597,9 @@
       "subsubcuencas_ids": [
         "SSCBNA814"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Angachillas"
+      ],
       "rubros_distribucion": {
         "Comercio mayorista": 2,
         "Comercio minorista": 7,
@@ -3801,7 +4626,22 @@
         5487552,
         5495510,
         5499382
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3244,
+        "factor_actividad": 0.3438,
+        "factor_distancia": 0.1106,
+        "contrib_emisiones": 0.1622,
+        "contrib_actividad": 0.1031,
+        "contrib_distancia": 0.0221,
+        "aporte_total": 0.2874,
+        "tau_decaimiento_m": 1000
+      }
     },
     "42": {
       "objectid": 42,
@@ -3820,7 +4660,9 @@
       "subsubcuencas_ids": [
         "SSCBNA884"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Lago Llanquihue y afluentes"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 10,
         "Otras industrias manufactureras": 2,
@@ -3864,7 +4706,22 @@
         5491714,
         5493544,
         5495713
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3082,
+        "factor_actividad": 0.4212,
+        "factor_distancia": 0.2365,
+        "contrib_emisiones": 0.1541,
+        "contrib_actividad": 0.1264,
+        "contrib_distancia": 0.0473,
+        "aporte_total": 0.3277,
+        "tau_decaimiento_m": 1000
+      }
     },
     "53": {
       "objectid": 53,
@@ -3883,7 +4740,9 @@
       "subsubcuencas_ids": [
         "SSCBNA1039"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Vertientes este Entre Punta Ahoni y Punta Yatac"
+      ],
       "rubros_distribucion": {
         "Pesca y acuicultura": 15,
         "Otras actividades": 1,
@@ -3917,7 +4776,22 @@
         5489875,
         5491142,
         5493974
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3481,
+        "factor_actividad": 0.7,
+        "factor_distancia": 0.0249,
+        "contrib_emisiones": 0.174,
+        "contrib_actividad": 0.21,
+        "contrib_distancia": 0.005,
+        "aporte_total": 0.389,
+        "tau_decaimiento_m": 1000
+      }
     },
     "54": {
       "objectid": 54,
@@ -3937,7 +4811,10 @@
         "SSCBNA780",
         "SSCBNA778"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Tolten Entre Desague Lago Villarrica y Rio Pedregoso",
+        "Lago Villarrica"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 2,
         "Pesca y acuicultura": 8,
@@ -3983,7 +4860,22 @@
         5495511,
         5495974,
         5500710
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.367,
+        "factor_actividad": 0.5029,
+        "factor_distancia": 0.0114,
+        "contrib_emisiones": 0.1835,
+        "contrib_actividad": 0.1509,
+        "contrib_distancia": 0.0023,
+        "aporte_total": 0.3366,
+        "tau_decaimiento_m": 1000
+      }
     },
     "55": {
       "objectid": 55,
@@ -4002,7 +4894,9 @@
       "subsubcuencas_ids": [
         "SSCBNA899"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Maullin Entre Desague Lago Llanquihue y Rio Calabozo"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 29,
         "Industria química, de plástico y caucho": 5,
@@ -4132,7 +5026,22 @@
         5497024,
         5497262,
         5500572
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3384,
+        "factor_actividad": 0.45,
+        "factor_distancia": 0.0029,
+        "contrib_emisiones": 0.1692,
+        "contrib_actividad": 0.135,
+        "contrib_distancia": 0.0006,
+        "aporte_total": 0.3048,
+        "tau_decaimiento_m": 1000
+      }
     },
     "56": {
       "objectid": 56,
@@ -4151,7 +5060,9 @@
       "subsubcuencas_ids": [
         "SSCBNA899"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Maullin Entre Desague Lago Llanquihue y Rio Calabozo"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 29,
         "Industria química, de plástico y caucho": 5,
@@ -4281,7 +5192,22 @@
         5497024,
         5497262,
         5500572
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3384,
+        "factor_actividad": 0.45,
+        "factor_distancia": 0.0471,
+        "contrib_emisiones": 0.1692,
+        "contrib_actividad": 0.135,
+        "contrib_distancia": 0.0094,
+        "aporte_total": 0.3136,
+        "tau_decaimiento_m": 1000
+      }
     },
     "43": {
       "objectid": 43,
@@ -4300,9 +5226,26 @@
       "subsubcuencas_ids": [
         "SSCBNA421"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Rapel y Estero Topocalma"
+      ],
       "rubros_distribucion": {},
-      "instalaciones_ids": []
+      "instalaciones_ids": [],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.0,
+        "factor_actividad": 0.0,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.0,
+        "contrib_actividad": 0.0,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.0,
+        "tau_decaimiento_m": 1000
+      }
     },
     "57": {
       "objectid": 57,
@@ -4323,7 +5266,11 @@
         "SSCBNA904",
         "SSCBNA899"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Punta Ilque y Rio Chamiza",
+        "Rio Chamiza Entre Estero Pangal y Desembocadura",
+        "Rio Maullin Entre Desague Lago Llanquihue y Rio Calabozo"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 31,
         "Industria química, de plástico y caucho": 6,
@@ -4508,7 +5455,22 @@
         5497262,
         5499378,
         5500572
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3295,
+        "factor_actividad": 0.4234,
+        "factor_distancia": 0.0021,
+        "contrib_emisiones": 0.1648,
+        "contrib_actividad": 0.127,
+        "contrib_distancia": 0.0004,
+        "aporte_total": 0.2922,
+        "tau_decaimiento_m": 1000
+      }
     },
     "58": {
       "objectid": 58,
@@ -4527,13 +5489,30 @@
       "subsubcuencas_ids": [
         "SSCBNA600"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Itata entre Rio Diguillin y Estero Coyanco"
+      ],
       "rubros_distribucion": {
         "Captación, tratamiento y distribución de agua": 1
       },
       "instalaciones_ids": [
         244907
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.1937,
+        "factor_actividad": 0.6,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.0969,
+        "contrib_actividad": 0.18,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.2769,
+        "tau_decaimiento_m": 1000
+      }
     },
     "59": {
       "objectid": 59,
@@ -4552,7 +5531,9 @@
       "subsubcuencas_ids": [
         "SSCBNA899"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Maullin Entre Desague Lago Llanquihue y Rio Calabozo"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 29,
         "Industria química, de plástico y caucho": 5,
@@ -4682,7 +5663,22 @@
         5497024,
         5497262,
         5500572
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3384,
+        "factor_actividad": 0.45,
+        "factor_distancia": 0.0004,
+        "contrib_emisiones": 0.1692,
+        "contrib_actividad": 0.135,
+        "contrib_distancia": 0.0001,
+        "aporte_total": 0.3043,
+        "tau_decaimiento_m": 1000
+      }
     },
     "93": {
       "objectid": 93,
@@ -4701,7 +5697,9 @@
       "subsubcuencas_ids": [
         "SSCBNA884"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Lago Llanquihue y afluentes"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 10,
         "Otras industrias manufactureras": 2,
@@ -4745,7 +5743,22 @@
         5491714,
         5493544,
         5495713
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3082,
+        "factor_actividad": 0.4212,
+        "factor_distancia": 0.005,
+        "contrib_emisiones": 0.1541,
+        "contrib_actividad": 0.1264,
+        "contrib_distancia": 0.001,
+        "aporte_total": 0.2814,
+        "tau_decaimiento_m": 1000
+      }
     },
     "44": {
       "objectid": 44,
@@ -4764,7 +5777,9 @@
       "subsubcuencas_ids": [
         "SSCBNA814"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Angachillas"
+      ],
       "rubros_distribucion": {
         "Comercio mayorista": 2,
         "Comercio minorista": 7,
@@ -4791,7 +5806,22 @@
         5487552,
         5495510,
         5499382
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3244,
+        "factor_actividad": 0.3438,
+        "factor_distancia": 0.2376,
+        "contrib_emisiones": 0.1622,
+        "contrib_actividad": 0.1031,
+        "contrib_distancia": 0.0475,
+        "aporte_total": 0.3128,
+        "tau_decaimiento_m": 1000
+      }
     },
     "45": {
       "objectid": 45,
@@ -4810,7 +5840,9 @@
       "subsubcuencas_ids": [
         "SSCBNA200"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Huasco Entre Quebrada El Jilguero y Quebrada Maitencillo"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 1,
         "Comercio minorista": 6,
@@ -4829,7 +5861,22 @@
         5478707,
         5479988,
         5486612
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3365,
+        "factor_actividad": 0.3,
+        "factor_distancia": 0.1645,
+        "contrib_emisiones": 0.1683,
+        "contrib_actividad": 0.09,
+        "contrib_distancia": 0.0329,
+        "aporte_total": 0.2912,
+        "tau_decaimiento_m": 1000
+      }
     },
     "51": {
       "objectid": 51,
@@ -4848,14 +5895,31 @@
       "subsubcuencas_ids": [
         "SSCBNA351"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Catapilco"
+      ],
       "rubros_distribucion": {
         "Comercio minorista": 2
       },
       "instalaciones_ids": [
         5466566,
         5494159
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2519,
+        "factor_actividad": 0.3,
+        "factor_distancia": 0.5159,
+        "contrib_emisiones": 0.1259,
+        "contrib_actividad": 0.09,
+        "contrib_distancia": 0.1032,
+        "aporte_total": 0.3191,
+        "tau_decaimiento_m": 1000
+      }
     },
     "52": {
       "objectid": 52,
@@ -4876,7 +5940,11 @@
         "SSCBNA407",
         "SSCBNA397"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Maipo Entre Rio Mapocho y Estero Puangue",
+        "Rio Maipo Entre Estero Angostura y Rio Mapocho",
+        "Rio Mapocho entre Zanjon de la Aguada y Rio Maipo"
+      ],
       "rubros_distribucion": {
         "Industria química, de plástico y caucho": 12,
         "Otras industrias manufactureras": 40,
@@ -5056,7 +6124,22 @@
         5496725,
         5496793,
         5497082
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3518,
+        "factor_actividad": 0.5201,
+        "factor_distancia": 0.0027,
+        "contrib_emisiones": 0.1759,
+        "contrib_actividad": 0.156,
+        "contrib_distancia": 0.0005,
+        "aporte_total": 0.3325,
+        "tau_decaimiento_m": 1000
+      }
     },
     "67": {
       "objectid": 67,
@@ -5075,7 +6158,9 @@
       "subsubcuencas_ids": [
         "SSCBNA591"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Chillan Entre Estero Peladillas y Rio ¥uble"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 18,
         "Otras actividades": 19,
@@ -5186,7 +6271,22 @@
         5497102,
         5497988,
         5499375
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3144,
+        "factor_actividad": 0.4105,
+        "factor_distancia": 0.016,
+        "contrib_emisiones": 0.1572,
+        "contrib_actividad": 0.1232,
+        "contrib_distancia": 0.0032,
+        "aporte_total": 0.2835,
+        "tau_decaimiento_m": 1000
+      }
     },
     "68": {
       "objectid": 68,
@@ -5206,7 +6306,10 @@
         "SSCBNA367",
         "SSCBNA364"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Aconcagua Entre Quebrada El Ajo y Estero Limache",
+        "Rio Aconcagua Entre Estero El Cobre y Bajo Quebrada El Ajo"
+      ],
       "rubros_distribucion": {
         "Industria del papel y celulosa": 1,
         "Termoeléctricas": 3,
@@ -5258,7 +6361,22 @@
         5495568,
         5496433,
         5496576
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.305,
+        "factor_actividad": 0.4568,
+        "factor_distancia": 0.0482,
+        "contrib_emisiones": 0.1525,
+        "contrib_actividad": 0.137,
+        "contrib_distancia": 0.0096,
+        "aporte_total": 0.2992,
+        "tau_decaimiento_m": 1000
+      }
     },
     "69": {
       "objectid": 69,
@@ -5277,7 +6395,9 @@
       "subsubcuencas_ids": [
         "SSCBNA373"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Limache"
+      ],
       "rubros_distribucion": {
         "Producción agropecuaria": 3,
         "Comercio minorista": 9,
@@ -5305,7 +6425,22 @@
         5494597,
         5495231,
         5497080
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3464,
+        "factor_actividad": 0.4053,
+        "factor_distancia": 0.0661,
+        "contrib_emisiones": 0.1732,
+        "contrib_actividad": 0.1216,
+        "contrib_distancia": 0.0132,
+        "aporte_total": 0.308,
+        "tau_decaimiento_m": 1000
+      }
     },
     "60": {
       "objectid": 60,
@@ -5324,7 +6459,9 @@
       "subsubcuencas_ids": [
         "SSCBNA357"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Estero Catapilco y Rio Aconcagua"
+      ],
       "rubros_distribucion": {
         "Minería": 1,
         "Termoeléctricas": 3,
@@ -5370,7 +6507,22 @@
         5494435,
         5495162,
         5497490
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3676,
+        "factor_actividad": 0.569,
+        "factor_distancia": 0.0068,
+        "contrib_emisiones": 0.1838,
+        "contrib_actividad": 0.1707,
+        "contrib_distancia": 0.0014,
+        "aporte_total": 0.3559,
+        "tau_decaimiento_m": 1000
+      }
     },
     "72": {
       "objectid": 72,
@@ -5389,7 +6541,9 @@
       "subsubcuencas_ids": [
         "SSCBNA371"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Aconcagua Entre Estero Limache y Desembocadura"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 5,
         "Industria química, de plástico y caucho": 3,
@@ -5431,7 +6585,22 @@
         5491791,
         5493104,
         5498986
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3835,
+        "factor_actividad": 0.5133,
+        "factor_distancia": 0.1065,
+        "contrib_emisiones": 0.1918,
+        "contrib_actividad": 0.154,
+        "contrib_distancia": 0.0213,
+        "aporte_total": 0.3671,
+        "tau_decaimiento_m": 1000
+      }
     },
     "73": {
       "objectid": 73,
@@ -5450,7 +6619,9 @@
       "subsubcuencas_ids": [
         "SSCBNA373"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Limache"
+      ],
       "rubros_distribucion": {
         "Producción agropecuaria": 3,
         "Comercio minorista": 9,
@@ -5478,7 +6649,22 @@
         5494597,
         5495231,
         5497080
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3464,
+        "factor_actividad": 0.4053,
+        "factor_distancia": 0.0824,
+        "contrib_emisiones": 0.1732,
+        "contrib_actividad": 0.1216,
+        "contrib_distancia": 0.0165,
+        "aporte_total": 0.3113,
+        "tau_decaimiento_m": 1000
+      }
     },
     "74": {
       "objectid": 74,
@@ -5497,7 +6683,9 @@
       "subsubcuencas_ids": [
         "SSCBNA71"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Quebrada Caracoles Entre Quebrada El Buitre y Salar del Carmen"
+      ],
       "rubros_distribucion": {
         "Minería": 4,
         "Industria química, de plástico y caucho": 2,
@@ -5539,7 +6727,22 @@
         5495596,
         5496392,
         5496915
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2874,
+        "factor_actividad": 0.5567,
+        "factor_distancia": 0.0135,
+        "contrib_emisiones": 0.1437,
+        "contrib_actividad": 0.167,
+        "contrib_distancia": 0.0027,
+        "aporte_total": 0.3134,
+        "tau_decaimiento_m": 1000
+      }
     },
     "61": {
       "objectid": 61,
@@ -5558,7 +6761,9 @@
       "subsubcuencas_ids": [
         "SSCBNA631"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Rio Laraquete (Incluido) y Rio Carampague"
+      ],
       "rubros_distribucion": {
         "Industria del papel y celulosa": 1,
         "Industria de la madera y silvicultura": 5,
@@ -5576,7 +6781,22 @@
         5462678,
         5474613,
         5481729
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.4099,
+        "factor_actividad": 0.6667,
+        "factor_distancia": 0.0991,
+        "contrib_emisiones": 0.2049,
+        "contrib_actividad": 0.2,
+        "contrib_distancia": 0.0198,
+        "aporte_total": 0.4248,
+        "tau_decaimiento_m": 1000
+      }
     },
     "62": {
       "objectid": 62,
@@ -5595,7 +6815,9 @@
       "subsubcuencas_ids": [
         "SSCBNA610"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Bio-Bio y Rio Manco"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 25,
         "Industria química, de plástico y caucho": 8,
@@ -5694,7 +6916,22 @@
         5495114,
         5496501,
         5497992
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.353,
+        "factor_actividad": 0.5759,
+        "factor_distancia": 0.0067,
+        "contrib_emisiones": 0.1765,
+        "contrib_actividad": 0.1728,
+        "contrib_distancia": 0.0013,
+        "aporte_total": 0.3506,
+        "tau_decaimiento_m": 1000
+      }
     },
     "63": {
       "objectid": 63,
@@ -5713,7 +6950,9 @@
       "subsubcuencas_ids": [
         "SSCBNA631"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Rio Laraquete (Incluido) y Rio Carampague"
+      ],
       "rubros_distribucion": {
         "Industria del papel y celulosa": 1,
         "Industria de la madera y silvicultura": 5,
@@ -5731,7 +6970,22 @@
         5462678,
         5474613,
         5481729
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.4099,
+        "factor_actividad": 0.6667,
+        "factor_distancia": 0.0945,
+        "contrib_emisiones": 0.2049,
+        "contrib_actividad": 0.2,
+        "contrib_distancia": 0.0189,
+        "aporte_total": 0.4238,
+        "tau_decaimiento_m": 1000
+      }
     },
     "64": {
       "objectid": 64,
@@ -5751,7 +7005,10 @@
         "SSCBNA867",
         "SSCBNA868"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Damas Entre Estero Pichidamas y Rio Rahue",
+        "Rio Rahue Entre Estero Negro y Rio Damas"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 10,
         "Otras actividades": 13,
@@ -5829,7 +7086,22 @@
         5497879,
         5499038,
         5499377
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3168,
+        "factor_actividad": 0.3846,
+        "factor_distancia": 0.0508,
+        "contrib_emisiones": 0.1584,
+        "contrib_actividad": 0.1154,
+        "contrib_distancia": 0.0102,
+        "aporte_total": 0.2839,
+        "tau_decaimiento_m": 1000
+      }
     },
     "65": {
       "objectid": 65,
@@ -5848,7 +7120,9 @@
       "subsubcuencas_ids": [
         "SSCBNA884"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Lago Llanquihue y afluentes"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 10,
         "Otras industrias manufactureras": 2,
@@ -5892,7 +7166,22 @@
         5491714,
         5493544,
         5495713
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3082,
+        "factor_actividad": 0.4212,
+        "factor_distancia": 0.038,
+        "contrib_emisiones": 0.1541,
+        "contrib_actividad": 0.1264,
+        "contrib_distancia": 0.0076,
+        "aporte_total": 0.2881,
+        "tau_decaimiento_m": 1000
+      }
     },
     "66": {
       "objectid": 66,
@@ -5914,7 +7203,12 @@
         "SSCBNA586",
         "SSCBNA576"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Itata Entre Estero Chudal y Rio Lonquen",
+        "Rio Itata entre Rio Lonquen y desembocadura",
+        "Rio Itata Entre Rio ¥uble Bajo Estero Chudal",
+        "Rio Lonquen Entre Estero Corontas y Rio Itata"
+      ],
       "rubros_distribucion": {
         "Comercio minorista": 1,
         "Captación, tratamiento y distribución de agua": 2
@@ -5923,7 +7217,22 @@
         4705596,
         5454092,
         5454108
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2738,
+        "factor_actividad": 0.5,
+        "factor_distancia": 0.0269,
+        "contrib_emisiones": 0.1369,
+        "contrib_actividad": 0.15,
+        "contrib_distancia": 0.0054,
+        "aporte_total": 0.2923,
+        "tau_decaimiento_m": 1000
+      }
     },
     "70": {
       "objectid": 70,
@@ -5942,7 +7251,9 @@
       "subsubcuencas_ids": [
         "SSCBNA375"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Marga-Marga"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 14,
         "Industria química, de plástico y caucho": 3,
@@ -6123,7 +7434,22 @@
         5499334,
         5500289,
         5501179
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3317,
+        "factor_actividad": 0.3319,
+        "factor_distancia": 0.0258,
+        "contrib_emisiones": 0.1659,
+        "contrib_actividad": 0.0996,
+        "contrib_distancia": 0.0052,
+        "aporte_total": 0.2706,
+        "tau_decaimiento_m": 1000
+      }
     },
     "71": {
       "objectid": 71,
@@ -6142,7 +7468,9 @@
       "subsubcuencas_ids": [
         "SSCBNA745"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cautin Entre Estero Pumalal y Rio Quepe"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 33,
         "Ventas y mantención de vehículos automotores": 7,
@@ -6298,7 +7626,22 @@
         5496615,
         5497232,
         5501512
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3523,
+        "factor_actividad": 0.3504,
+        "factor_distancia": 0.0533,
+        "contrib_emisiones": 0.1762,
+        "contrib_actividad": 0.1051,
+        "contrib_distancia": 0.0107,
+        "aporte_total": 0.2919,
+        "tau_decaimiento_m": 1000
+      }
     },
     "75": {
       "objectid": 75,
@@ -6317,13 +7660,30 @@
       "subsubcuencas_ids": [
         "SSCBNA347"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costera entre Estero Ligua y Estero Catapilco"
+      ],
       "rubros_distribucion": {
         "Construcción": 1
       },
       "instalaciones_ids": [
         5494283
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.1608,
+        "factor_actividad": 0.6,
+        "factor_distancia": 0.0006,
+        "contrib_emisiones": 0.0804,
+        "contrib_actividad": 0.18,
+        "contrib_distancia": 0.0001,
+        "aporte_total": 0.2605,
+        "tau_decaimiento_m": 1000
+      }
     },
     "76": {
       "objectid": 76,
@@ -6342,7 +7702,9 @@
       "subsubcuencas_ids": [
         "SSCBNA637"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Carampangue Entre Arriba Rio Colorado y Desembocadura"
+      ],
       "rubros_distribucion": {
         "Comercio minorista": 2,
         "Captación, tratamiento y distribución de agua": 1,
@@ -6353,7 +7715,22 @@
         5402039,
         5454106,
         5465993
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2661,
+        "factor_actividad": 0.325,
+        "factor_distancia": 0.0045,
+        "contrib_emisiones": 0.1331,
+        "contrib_actividad": 0.0975,
+        "contrib_distancia": 0.0009,
+        "aporte_total": 0.2315,
+        "tau_decaimiento_m": 1000
+      }
     },
     "77": {
       "objectid": 77,
@@ -6374,7 +7751,11 @@
         "SSCBNA12",
         "SSCBNA6"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio San Jose",
+        "Rio Lluta entre junta Quebrada Poconchile y Desembocadura",
+        "Quebradas Escritos y de La Concordia"
+      ],
       "rubros_distribucion": {
         "Producción de cemento, cal y yeso": 3,
         "Otras industrias manufactureras": 7,
@@ -6474,7 +7855,22 @@
         5496534,
         5496577,
         5496700
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3614,
+        "factor_actividad": 0.4518,
+        "factor_distancia": 0.009,
+        "contrib_emisiones": 0.1807,
+        "contrib_actividad": 0.1355,
+        "contrib_distancia": 0.0018,
+        "aporte_total": 0.318,
+        "tau_decaimiento_m": 1000
+      }
     },
     "78": {
       "objectid": 78,
@@ -6493,7 +7889,9 @@
       "subsubcuencas_ids": [
         "SSCBNA601"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Andalien"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 7,
         "Comercio mayorista": 2,
@@ -6546,7 +7944,22 @@
         5495068,
         5495249,
         5495859
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3511,
+        "factor_actividad": 0.3976,
+        "factor_distancia": 0.0686,
+        "contrib_emisiones": 0.1756,
+        "contrib_actividad": 0.1193,
+        "contrib_distancia": 0.0137,
+        "aporte_total": 0.3086,
+        "tau_decaimiento_m": 1000
+      }
     },
     "79": {
       "objectid": 79,
@@ -6567,7 +7980,11 @@
         "SSCBNA387",
         "SSCBNA381"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Estero Puangue Entre Antes Estero Zapata y Estero Sin Nombre",
+        "Estero Puangue Entre Antes Estero Caren y Antes Estero Zapata",
+        "Estero Puangue Antes Estero Caren"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 1,
         "Comercio minorista": 3,
@@ -6587,7 +8004,22 @@
         5453255,
         5459274,
         5476359
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.4137,
+        "factor_actividad": 0.6,
+        "factor_distancia": 0.0219,
+        "contrib_emisiones": 0.2068,
+        "contrib_actividad": 0.18,
+        "contrib_distancia": 0.0044,
+        "aporte_total": 0.3912,
+        "tau_decaimiento_m": 1000
+      }
     },
     "84": {
       "objectid": 84,
@@ -6606,7 +8038,9 @@
       "subsubcuencas_ids": [
         "SSCBNA584"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Itata Entre Estero Chudal y Rio Lonquen"
+      ],
       "rubros_distribucion": {
         "Comercio minorista": 1,
         "Captación, tratamiento y distribución de agua": 1
@@ -6614,7 +8048,22 @@
       "instalaciones_ids": [
         4705596,
         5454108
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3138,
+        "factor_actividad": 0.45,
+        "factor_distancia": 0.2027,
+        "contrib_emisiones": 0.1569,
+        "contrib_actividad": 0.135,
+        "contrib_distancia": 0.0405,
+        "aporte_total": 0.3325,
+        "tau_decaimiento_m": 1000
+      }
     },
     "85": {
       "objectid": 85,
@@ -6634,7 +8083,10 @@
         "SSCBNA894",
         "SSCBNA887"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Calabozo",
+        "Rio Lopez"
+      ],
       "rubros_distribucion": {
         "Producción agropecuaria": 1,
         "Ventas y mantención de vehículos automotores": 1,
@@ -6652,7 +8104,22 @@
         5458899,
         5469488,
         5490771
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.2627,
+        "factor_actividad": 0.3875,
+        "factor_distancia": 0.2004,
+        "contrib_emisiones": 0.1313,
+        "contrib_actividad": 0.1162,
+        "contrib_distancia": 0.0401,
+        "aporte_total": 0.2877,
+        "tau_decaimiento_m": 1000
+      }
     },
     "80": {
       "objectid": 80,
@@ -6671,7 +8138,9 @@
       "subsubcuencas_ids": [
         "SSCBNA1002"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Vertiente este Entre Estero San Juan y Punta Ahoni"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 13,
         "Pesca y acuicultura": 21,
@@ -6736,7 +8205,22 @@
         5496727,
         5497258,
         5497452
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3388,
+        "factor_actividad": 0.5981,
+        "factor_distancia": 0.0932,
+        "contrib_emisiones": 0.1694,
+        "contrib_actividad": 0.1794,
+        "contrib_distancia": 0.0186,
+        "aporte_total": 0.3675,
+        "tau_decaimiento_m": 1000
+      }
     },
     "81": {
       "objectid": 81,
@@ -6756,7 +8240,10 @@
         "SSCBNA782",
         "SSCBNA778"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Pucon Entre Rio Curileufu y Desembocadura  Lago Villarrica",
+        "Lago Villarrica"
+      ],
       "rubros_distribucion": {
         "Pesca y acuicultura": 6,
         "Comercio minorista": 7,
@@ -6784,7 +8271,22 @@
         5474500,
         5489415,
         5495974
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3706,
+        "factor_actividad": 0.4737,
+        "factor_distancia": 0.0427,
+        "contrib_emisiones": 0.1853,
+        "contrib_actividad": 0.1421,
+        "contrib_distancia": 0.0085,
+        "aporte_total": 0.336,
+        "tau_decaimiento_m": 1000
+      }
     },
     "82": {
       "objectid": 82,
@@ -6805,7 +8307,11 @@
         "SSCBNA249",
         "SSCBNA237"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Elqui Entre Quebrada Marquesa y Quebrada Santa Gracia",
+        "Estero el Culebron - Quebrada el Romeral (Incl.)",
+        "Rio Elqui Entre Quebrada Santa Gracia y Desembocadura"
+      ],
       "rubros_distribucion": {
         "Comercio minorista": 54,
         "Otras actividades": 33,
@@ -6966,7 +8472,22 @@
         5497883,
         5499383,
         5501300
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3253,
+        "factor_actividad": 0.3632,
+        "factor_distancia": 0.0142,
+        "contrib_emisiones": 0.1627,
+        "contrib_actividad": 0.109,
+        "contrib_distancia": 0.0028,
+        "aporte_total": 0.2745,
+        "tau_decaimiento_m": 1000
+      }
     },
     "83": {
       "objectid": 83,
@@ -6985,7 +8506,9 @@
       "subsubcuencas_ids": [
         "SSCBNA603"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Bio-Bio Entre Estero Hualqui y Desembocadura"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 9,
         "Industria de la madera y silvicultura": 1,
@@ -7125,7 +8648,22 @@
         5496965,
         5496990,
         5499326
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3524,
+        "factor_actividad": 0.3568,
+        "factor_distancia": 0.0358,
+        "contrib_emisiones": 0.1762,
+        "contrib_actividad": 0.107,
+        "contrib_distancia": 0.0072,
+        "aporte_total": 0.2904,
+        "tau_decaimiento_m": 1000
+      }
     },
     "86": {
       "objectid": 86,
@@ -7144,7 +8682,9 @@
       "subsubcuencas_ids": [
         "SSCBNA1002"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Vertiente este Entre Estero San Juan y Punta Ahoni"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 13,
         "Pesca y acuicultura": 21,
@@ -7209,7 +8749,22 @@
         5496727,
         5497258,
         5497452
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3388,
+        "factor_actividad": 0.5981,
+        "factor_distancia": 0.0699,
+        "contrib_emisiones": 0.1694,
+        "contrib_actividad": 0.1794,
+        "contrib_distancia": 0.014,
+        "aporte_total": 0.3628,
+        "tau_decaimiento_m": 1000
+      }
     },
     "87": {
       "objectid": 87,
@@ -7229,7 +8784,10 @@
         "SSCBNA393",
         "SSCBNA388"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Mapocho Entre Estero de Las Rosas y Estero Lampa y Bajo Zanjon de la Aguada",
+        "Rio Mapocho entre Estero Arrayan y bajo unta Estero de Las Rosas"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 363,
         "Industria del papel y celulosa": 27,
@@ -9720,7 +11278,22 @@
         5500912,
         5501122,
         5501588
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3198,
+        "factor_actividad": 0.3474,
+        "factor_distancia": 0.0009,
+        "contrib_emisiones": 0.1599,
+        "contrib_actividad": 0.1042,
+        "contrib_distancia": 0.0002,
+        "aporte_total": 0.2643,
+        "tau_decaimiento_m": 1000
+      }
     },
     "88": {
       "objectid": 88,
@@ -9739,7 +11312,9 @@
       "subsubcuencas_ids": [
         "SSCBNA1587"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre A. de la Puerta y Cabo Monmouth"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 7,
         "Captación, tratamiento y distribución de agua": 1,
@@ -9756,7 +11331,22 @@
         5487184,
         5491097,
         5493741
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3874,
+        "factor_actividad": 0.6,
+        "factor_distancia": 0.0793,
+        "contrib_emisiones": 0.1937,
+        "contrib_actividad": 0.18,
+        "contrib_distancia": 0.0159,
+        "aporte_total": 0.3896,
+        "tau_decaimiento_m": 1000
+      }
     },
     "89": {
       "objectid": 89,
@@ -9775,7 +11365,9 @@
       "subsubcuencas_ids": [
         "SSCBNA868"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Rahue Entre Estero Negro y Rio Damas"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 2,
         "Comercio minorista": 4,
@@ -9800,7 +11392,22 @@
         5495755,
         5497648,
         5497879
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3539,
+        "factor_actividad": 0.45,
+        "factor_distancia": 0.133,
+        "contrib_emisiones": 0.1769,
+        "contrib_actividad": 0.135,
+        "contrib_distancia": 0.0266,
+        "aporte_total": 0.3385,
+        "tau_decaimiento_m": 1000
+      }
     },
     "94": {
       "objectid": 94,
@@ -9819,7 +11426,9 @@
       "subsubcuencas_ids": [
         "SSCBNA70"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Quebrada Chacaya y Quebrada Caracoles"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 41,
         "Otras industrias manufactureras": 21,
@@ -9977,7 +11586,22 @@
         5496914,
         5499340,
         5500660
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3382,
+        "factor_actividad": 0.4186,
+        "factor_distancia": 0.0651,
+        "contrib_emisiones": 0.1691,
+        "contrib_actividad": 0.1256,
+        "contrib_distancia": 0.013,
+        "aporte_total": 0.3077,
+        "tau_decaimiento_m": 1000
+      }
     },
     "95": {
       "objectid": 95,
@@ -9996,7 +11620,9 @@
       "subsubcuencas_ids": [
         "SSCBNA914"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Punta Ilque y Rio Chamiza"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 20,
         "Ventas y mantención de vehículos automotores": 2,
@@ -10059,7 +11685,22 @@
         5495465,
         5496543,
         5499378
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3162,
+        "factor_actividad": 0.3294,
+        "factor_distancia": 0.023,
+        "contrib_emisiones": 0.1581,
+        "contrib_actividad": 0.0988,
+        "contrib_distancia": 0.0046,
+        "aporte_total": 0.2615,
+        "tau_decaimiento_m": 1000
+      }
     },
     "96": {
       "objectid": 96,
@@ -10078,7 +11719,9 @@
       "subsubcuencas_ids": [
         "SSCBNA861"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Lago Puyehue"
+      ],
       "rubros_distribucion": {
         "Pesca y acuicultura": 4,
         "Otras actividades": 2,
@@ -10092,7 +11735,22 @@
         5474698,
         5488366,
         5493664
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3542,
+        "factor_actividad": 0.6286,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.1771,
+        "contrib_actividad": 0.1886,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.3657,
+        "tau_decaimiento_m": 1000
+      }
     },
     "97": {
       "objectid": 97,
@@ -10111,7 +11769,9 @@
       "subsubcuencas_ids": [
         "SSCBNA357"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Estero Catapilco y Rio Aconcagua"
+      ],
       "rubros_distribucion": {
         "Minería": 1,
         "Termoeléctricas": 3,
@@ -10157,7 +11817,22 @@
         5494435,
         5495162,
         5497490
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3676,
+        "factor_actividad": 0.569,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.1838,
+        "contrib_actividad": 0.1707,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.3545,
+        "tau_decaimiento_m": 1000
+      }
     },
     "98": {
       "objectid": 98,
@@ -10176,7 +11851,9 @@
       "subsubcuencas_ids": [
         "SSCBNA597"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Andalien y Rio Bio-Bio"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 10,
         "Industria química, de plástico y caucho": 2,
@@ -10300,7 +11977,22 @@
         5494557,
         5495513,
         5497991
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3402,
+        "factor_actividad": 0.3454,
+        "factor_distancia": 0.0754,
+        "contrib_emisiones": 0.1701,
+        "contrib_actividad": 0.1036,
+        "contrib_distancia": 0.0151,
+        "aporte_total": 0.2888,
+        "tau_decaimiento_m": 1000
+      }
     },
     "99": {
       "objectid": 99,
@@ -10320,7 +12012,10 @@
         "SSCBNA603",
         "SSCBNA597"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Bio-Bio Entre Estero Hualqui y Desembocadura",
+        "Costeras entre Rio Andalien y Rio Bio-Bio"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 19,
         "Industria química, de plástico y caucho": 5,
@@ -10570,7 +12265,22 @@
         5496990,
         5497991,
         5499326
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3468,
+        "factor_actividad": 0.3515,
+        "factor_distancia": 0.029,
+        "contrib_emisiones": 0.1734,
+        "contrib_actividad": 0.1055,
+        "contrib_distancia": 0.0058,
+        "aporte_total": 0.2846,
+        "tau_decaimiento_m": 1000
+      }
     },
     "100": {
       "objectid": 100,
@@ -10590,9 +12300,27 @@
         "SSCBNA1330",
         "SSCBNA1321"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras Entre Bahia Iba¤ez y Rio Avellanos",
+        "Costeras Entre Frontera y Bahia Iba¤ez"
+      ],
       "rubros_distribucion": {},
-      "instalaciones_ids": []
+      "instalaciones_ids": [],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.0,
+        "factor_actividad": 0.0,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.0,
+        "contrib_actividad": 0.0,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.0,
+        "tau_decaimiento_m": 1000
+      }
     },
     "101": {
       "objectid": 101,
@@ -10611,7 +12339,9 @@
       "subsubcuencas_ids": [
         "SSCBNA899"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Maullin Entre Desague Lago Llanquihue y Rio Calabozo"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 29,
         "Industria química, de plástico y caucho": 5,
@@ -10741,7 +12471,22 @@
         5497024,
         5497262,
         5500572
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3384,
+        "factor_actividad": 0.45,
+        "factor_distancia": 0.0681,
+        "contrib_emisiones": 0.1692,
+        "contrib_actividad": 0.135,
+        "contrib_distancia": 0.0136,
+        "aporte_total": 0.3178,
+        "tau_decaimiento_m": 1000
+      }
     },
     "102": {
       "objectid": 102,
@@ -10760,7 +12505,9 @@
       "subsubcuencas_ids": [
         "SSCBNA745"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Rio Cautin Entre Estero Pumalal y Rio Quepe"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 33,
         "Ventas y mantención de vehículos automotores": 7,
@@ -10916,7 +12663,22 @@
         5496615,
         5497232,
         5501512
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3523,
+        "factor_actividad": 0.3504,
+        "factor_distancia": 0.0064,
+        "contrib_emisiones": 0.1762,
+        "contrib_actividad": 0.1051,
+        "contrib_distancia": 0.0013,
+        "aporte_total": 0.2825,
+        "tau_decaimiento_m": 1000
+      }
     },
     "103": {
       "objectid": 103,
@@ -10935,7 +12697,9 @@
       "subsubcuencas_ids": [
         "SSCBNA386"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Estero Casablanca y Estero San Jeronimo (Incl.)"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 11,
         "Industria química, de plástico y caucho": 2,
@@ -10979,7 +12743,22 @@
         5491371,
         5493039,
         5495090
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3781,
+        "factor_actividad": 0.5656,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.1891,
+        "contrib_actividad": 0.1697,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.3587,
+        "tau_decaimiento_m": 1000
+      }
     },
     "104": {
       "objectid": 104,
@@ -10998,7 +12777,9 @@
       "subsubcuencas_ids": [
         "SSCBNA914"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Punta Ilque y Rio Chamiza"
+      ],
       "rubros_distribucion": {
         "Otras actividades": 20,
         "Ventas y mantención de vehículos automotores": 2,
@@ -11061,7 +12842,22 @@
         5495465,
         5496543,
         5499378
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3162,
+        "factor_actividad": 0.3294,
+        "factor_distancia": 0.0071,
+        "contrib_emisiones": 0.1581,
+        "contrib_actividad": 0.0988,
+        "contrib_distancia": 0.0014,
+        "aporte_total": 0.2583,
+        "tau_decaimiento_m": 1000
+      }
     },
     "105": {
       "objectid": 105,
@@ -11080,7 +12876,9 @@
       "subsubcuencas_ids": [
         "SSCBNA378"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Lago Penuelas"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 14,
         "Otras actividades": 29,
@@ -11185,7 +12983,22 @@
         5495645,
         5495717,
         5495772
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3172,
+        "factor_actividad": 0.3467,
+        "factor_distancia": 0.0101,
+        "contrib_emisiones": 0.1586,
+        "contrib_actividad": 0.104,
+        "contrib_distancia": 0.002,
+        "aporte_total": 0.2646,
+        "tau_decaimiento_m": 1000
+      }
     },
     "106": {
       "objectid": 106,
@@ -11204,9 +13017,26 @@
       "subsubcuencas_ids": [
         "SSCBNA573"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Taucu y Rio Itata"
+      ],
       "rubros_distribucion": {},
-      "instalaciones_ids": []
+      "instalaciones_ids": [],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.0,
+        "factor_actividad": 0.0,
+        "factor_distancia": 0.0,
+        "contrib_emisiones": 0.0,
+        "contrib_actividad": 0.0,
+        "contrib_distancia": 0.0,
+        "aporte_total": 0.0,
+        "tau_decaimiento_m": 1000
+      }
     },
     "107": {
       "objectid": 107,
@@ -11226,7 +13056,10 @@
         "SSCBNA965",
         "SSCBNA953"
       ],
-      "subsubcuencas_nombres": [],
+      "subsubcuencas_nombres": [
+        "Costeras entre Rio Negro y Rio Vodudahue",
+        "Costeras Entre Punta Tentelhue y Rio Negro (Incluido)"
+      ],
       "rubros_distribucion": {
         "Otras industrias manufactureras": 1,
         "Pesca y acuicultura": 5,
@@ -11240,7 +13073,22 @@
         5459651,
         5465009,
         5495539
-      ]
+      ],
+      "factores": {
+        "pesos": {
+          "emisiones": 0.5,
+          "actividad": 0.3,
+          "distancia": 0.2
+        },
+        "factor_emisiones": 0.3981,
+        "factor_actividad": 0.7429,
+        "factor_distancia": 0.0171,
+        "contrib_emisiones": 0.199,
+        "contrib_actividad": 0.2229,
+        "contrib_distancia": 0.0034,
+        "aporte_total": 0.4253,
+        "tau_decaimiento_m": 1000
+      }
     }
   }
 }
