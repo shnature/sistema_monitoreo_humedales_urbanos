@@ -2,7 +2,7 @@
 # Modificar aquí los parámetros sin reestructurar el pipeline.
 
 # Resolución del raster en metros por píxel
-RESOLUCION_M = 200
+RESOLUCION_M = 600
 
 # Tau de decaimiento exponencial (metros). w(d) = exp(-d/tau).
 # 1000m: instalación a 100m aporta ~90%, a 1km ~37%, a 2km ~14%, a 5km ~0.7%.

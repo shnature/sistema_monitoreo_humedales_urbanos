@@ -202,3 +202,70 @@ Implementar 7 correcciones/mejoras solicitadas por el usuario.
 - `risk_pipeline/generate_risk.py` (factores explicativos + fix subsubcuencas)
 - `data/risk_stats.json` (regenerado)
 - `README.md` (actualizado)
+
+---
+
+## Etapa 7 — Optimización de UX/UI y Documentación Metodológica
+
+**Commit:** pendiente · **Fecha:** 2026-06-25
+
+### Objetivo
+Resolver problemas de diseño, usabilidad, rendimiento y consistencia técnica detectados en el visor de humedales urbanos, y crear el documento metodológico del modelo de riesgo.
+
+### Cambios implementados
+- **Inicialización automática**: El mapa se inicializa y carga los datos automáticamente al cargar la página (`DOMContentLoaded`), ocultando el placeholder por defecto.
+- **Botón "Restaurar vista"**: El botón original de inicialización manual se reconvirtió para permitir al usuario centrar y restablecer la vista de cámara en la extensión nacional completa.
+- **Badge de conexión fluido**: Se ajustó el estado inicial del badge superior a `INICIALIZANDO...`, pasando a `CONECTADO` de forma limpia tras la carga de datos.
+- **Filtros adaptados e inteligentes**: El modal de filtros ahora se adapta al tipo de dato. Oculta el input de texto libre para campos categóricos (comunas, regiones, etc.) mostrando exclusivamente el dropdown de opciones válidas para evitar errores de escritura. Para el área, muestra el input numérico y oculta el dropdown.
+- **Normalización de búsquedas**: Se incorporó normalización unicode (eliminación de tildes y mayúsculas) en la lógica del filtrado para evitar fallos de coincidencia de texto.
+- **Tolerancia de clic**: Se implementó una caja de consulta espacial de 8x8 píxeles alrededor de las coordenadas de clic del usuario para facilitar la selección de polígonos estrechos o pequeños.
+- **Leyendas colapsables**: Se agregaron cabeceras colapsables a las leyendas del aside izquierdo, reduciendo la saturación vertical.
+- **Contraste dinámico**: Se modificaron las propiedades de pintura de la capa de humedales para oscurecer y engrosar los contornos cuando el mapa base claro está activo, asegurando su visibilidad.
+- **Corrección bilinear de MapLibre**: Se corrigió el valor de la propiedad `'raster-resampling'` a `'linear'` en el estilo del raster de riesgo para eliminar la advertencia de validación en la consola del navegador.
+- **Limpieza de código legacy**: Se removió el botón `#btn-buffer` y los eventos obsoletos asociados de buffers en cliente.
+- **Metodología**: Se redactó el archivo `METODOLOGIA_RIESGO.md` detallando las variables del modelo multicriterio (distancia decay, emisiones log, rubro) y sus ecuaciones matemáticas correspondientes.
+
+### Archivos modificados
+- `index.html` (UI + JS)
+- `DESARROLLO_LOG.md` (este archivo)
+- `README.md` (documentación de inicialización y filtros)
+
+### Archivos creados
+- `METODOLOGIA_RIESGO.md` (especificación metodológica en raíz)
+
+### Problemas detectados y soluciones aplicadas
+- **Conflicto de puertos en pruebas**: Se detectó que el puerto 8000 estaba en uso por instancias huérfanas de servidores previos que servían la versión desactualizada de la aplicación. Se mataron los procesos en el puerto 8000 mediante PowerShell antes de levantar un servidor local limpio, validando exitosamente el comportamiento de la nueva versión.
+- **ReferenceError btnInitMap**: Al encapsular la carga del mapa en la función `initializeMap`, la variable `btnInitMap` se referenciaba antes de su declaración. Se corrigió declarándola globalmente a nivel de `DOMContentLoaded`.
+
+---
+
+## Etapa 8 — Corrección de franja oscura y optimización del raster de riesgo
+
+**Commit:** pendiente · **Fecha:** 2026-06-25
+
+### Objetivo
+Eliminar una franja oscura persistente en el mapa causada por textura WebGL sobredimensionada, y realizar ajustes menores de UI.
+
+### Cambios implementados
+- **Corrección raíz de franja oscura**: El PNG del raster de riesgo se generaba a 200 m/px (2067 × 19559 px), excediendo el límite máximo de textura WebGL (~16384 px en desktop, ~8192 en mobile). MapLibre GL truncaba o corrompía la textura generando una banda oscura horizontal. Se aumentó `RESOLUCION_M` de 200 a 600 en `risk_pipeline/config.py`, resultando en un PNG de 689 × 6520 px, dentro de límites seguros.
+- **Removido `{r}` de URLs de tiles CARTO**: El parámetro de retina tiles (`{r}`) en las URLs de basemaps (`dark_all`, `light_all`) causaba que MapLibre GL solicitara tiles `@2x` (512 px) con `tileSize: 256`, generando descuadres visuales. Se eliminó de los 3 lugares donde se usaba (inicialización del mapa + selector de mapa base).
+- **`raster-fade-duration: 0`**: Agregado a las capas raster del basemap y del riesgo para eliminar artefactos de transición entre tiles.
+- **CSS y layout del mapa**: Se eliminaron las clases `flex items-center justify-center` del div `#map` al inicializar (para que el mapa ocupe el 100%), se fijó `background: #020617` en el contenedor, y se forzó `.maplibregl-canvas-container` con el mismo fondo. Se agregó handler `window.resize` → `mapInstance.resize()`.
+- **Orbes decorativos**: Se movieron detrás del mapa con `-z-10` y `pointer-events-none` para evitar interferencia visual.
+- **UI**: Se cambió el humedal de centrado inicial de "Rio Maipo, de Isla de Maipo" a "Los Maitenes - Campiche". Se removió la capa "Superficie de Riesgo (raster)" del panel de control (raster ahora invisible por defecto). Se eliminó "2024" de "Emisiones de residuos 2024".
+- **Pipeline regenerado**: `risk_stats.json` y `risk_raster.png` regenerados con `RESOLUCION_M = 600`.
+
+### Archivos modificados
+- `index.html` (UI + correcciones de mapa)
+- `risk_pipeline/config.py` (RESOLUCION_M: 200 → 600)
+- `risk_pipeline/generate_risk.py` (alpha Muy Bajo: 60 → 0)
+- `risk_pipeline/output/risk_raster.png` (regenerado, 262 KB → 48 KB)
+- `data/risk_stats.json` (regenerado)
+- `DESARROLLO_LOG.md` (este archivo)
+- `README.md` (documentación actualizada en etapa 7)
+
+### Problemas detectados y soluciones aplicadas
+- **Franja oscura en el mapa**: Diagnosticada como textura WebGL sobredimensionada. El PNG del raster a 200 m/px alcanzaba 19559 px de alto, superando el límite GL_MAX_TEXTURE_SIZE. Solución: aumentar resolución a 600 m/px para mantener la textura bajo 8192 px.
+- **Sintaxis JavaScript rota**: Una llave `}` duplicada en `initializeMap()` cerraba la función prematuramente, impidiendo la creación del mapa. Corregido.
+- **Servidores HTTP huérfanos**: Múltiples instancias de `py -m http.server` acumuladas en el puerto 8000 impedían servir la versión actualizada. Se limpiaron con `Stop-Process`.
+

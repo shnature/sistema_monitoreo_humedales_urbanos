@@ -532,8 +532,8 @@ def export_raster_png(risk, transform, proj_crs, bounds_proj):
         r_chan = np.take([p[0] for p in palette], cat_idx)
         g_chan = np.take([p[1] for p in palette], cat_idx)
         b_chan = np.take([p[2] for p in palette], cat_idx)
-        # Opacidad graduada por categoría (más alto = más opaco)
-        alpha_chan = np.take([60, 110, 160, 200, 230], cat_idx)
+        # Opacidad graduada por categoría (más alto = más opaco, Muy Bajo es transparente)
+        alpha_chan = np.take([0, 110, 160, 200, 230], cat_idx)
 
         rgba_valid = rgba[valid_mask]
         rgba_valid[..., 0] = r_chan

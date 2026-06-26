@@ -47,6 +47,14 @@
         .maplibregl-popup-close-button {
             display: none !important;
         }
+
+        #map .maplibregl-canvas {
+            outline: none;
+        }
+
+        .maplibregl-canvas-container {
+            background: #020617 !important;
+        }
     </style>
 </head>
 
@@ -85,15 +93,11 @@
                     </label>
                     <label class="flex items-center gap-3 cursor-pointer group">
                         <input type="checkbox" id="layer-sinader" class="accent-white cursor-pointer">
-                        <span class="group-hover:text-white transition-colors">Emisiones de residuos 2024</span>
+                        <span class="group-hover:text-white transition-colors">Emisiones de residuos</span>
                     </label>
                     <label class="flex items-center gap-3 cursor-pointer group">
                         <input type="checkbox" id="layer-subsubcuencas" class="accent-white cursor-pointer">
                         <span class="group-hover:text-white transition-colors">Subsubcuencas hidrográficas</span>
-                    </label>
-                    <label class="flex items-center gap-3 cursor-pointer group">
-                        <input type="checkbox" id="layer-risk-raster" checked class="accent-white cursor-pointer">
-                        <span class="group-hover:text-white transition-colors">Superficie de Riesgo (raster)</span>
                     </label>
                 </div>
             </div>
@@ -108,8 +112,11 @@
                     class="flex flex-col gap-4 bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-inner max-h-[350px] overflow-y-auto pr-1">
                     <!-- Leyenda Humedales (coloreados por riesgo) -->
                     <div id="legend-section-humedales" class="flex flex-col gap-2">
-                        <h3 class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">Humedales Urbanos</h3>
-                        <div class="flex flex-col gap-1.5 text-[10px] text-white/70">
+                        <h3 id="legend-section-humedales-title" class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider cursor-pointer flex items-center justify-between group select-none">
+                            <span>Humedales Urbanos</span>
+                            <span class="arrow-icon text-white/50 group-hover:text-white transition-colors">▼</span>
+                        </h3>
+                        <div id="legend-section-humedales-content" class="flex flex-col gap-1.5 text-[10px] text-white/70 transition-all">
                             <div class="flex items-center gap-2">
                                 <span class="w-3.5 h-2.5 rounded border border-white/20 flex-shrink-0 bg-slate-400/30"></span>
                                 <span>Sin datos de riesgo</span>
@@ -139,63 +146,58 @@
 
                     <!-- Leyenda Emisiones (Visible cuando se activa la capa) -->
                     <div id="sinader-category-panel" class="hidden flex-col gap-2 border-t border-white/10 pt-3">
-                        <h3 class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Emisiones de
-                            residuos</h3>
-                        <div class="flex flex-col gap-1.5">
-                            <label
-                                class="text-[9px] text-white/50 uppercase tracking-wider font-semibold">Leyenda:</label>
-                            <div class="relative">
-                                <select id="sinader-category-select"
-                                    class="w-full bg-black/40 border border-white/10 rounded-lg p-1.5 pr-8 text-[11px] text-white focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200 appearance-none cursor-pointer">
-                                    <option value="cantidad_toneladas" selected class="text-slate-900">Cantidad de
-                                        Toneladas</option>
-                                    <option value="rubro" class="text-slate-900">Rubro (Actividad)</option>
-                                    <option value="tratamiento_n1_name" class="text-slate-900">Tipo de Tratamiento
-                                    </option>
-                                </select>
-                                <div
-                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white/50">
-                                    <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 20 20">
-                                        <path
-                                            d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                                    </svg>
+                        <h3 id="sinader-legend-title" class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider cursor-pointer flex items-center justify-between group select-none">
+                            <span>Emisiones de residuos</span>
+                            <span class="arrow-icon text-white/50 group-hover:text-white transition-colors">▼</span>
+                        </h3>
+                        <div id="sinader-category-panel-content" class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-[9px] text-white/50 uppercase tracking-wider font-semibold">Leyenda:</label>
+                                <div class="relative">
+                                    <select id="sinader-category-select"
+                                        class="w-full bg-black/40 border border-white/10 rounded-lg p-1.5 pr-8 text-[11px] text-white focus:border-white/40 focus:ring-1 focus:ring-white/40 outline-none transition-all duration-200 appearance-none cursor-pointer">
+                                        <option value="cantidad_toneladas" selected class="text-slate-900">Cantidad de Toneladas</option>
+                                        <option value="rubro" class="text-slate-900">Rubro (Actividad)</option>
+                                        <option value="tratamiento_n1_name" class="text-slate-900">Tipo de Tratamiento</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white/50">
+                                        <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                                        </svg>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div id="sinader-legend" class="flex flex-col gap-1.5 max-h-40 overflow-y-auto mt-1">
-                            <!-- Leyenda dinámica -->
+                            <div id="sinader-legend" class="flex flex-col gap-1.5 max-h-40 overflow-y-auto mt-1">
+                                <!-- Leyenda dinámica -->
+                            </div>
                         </div>
                     </div>
 
                     <!-- Leyenda Riesgo (Visible cuando hay análisis de riesgo) -->
                     <div id="risk-legend-panel" class="hidden flex-col gap-2 border-t border-white/10 pt-3">
-                        <h3 class="text-[10px] text-red-400 font-bold uppercase tracking-wider">Riesgo de Contaminación
+                        <h3 id="risk-legend-title" class="text-[10px] text-red-400 font-bold uppercase tracking-wider cursor-pointer flex items-center justify-between group select-none">
+                            <span>Riesgo de Contaminación</span>
+                            <span class="arrow-icon text-white/50 group-hover:text-white transition-colors">▼</span>
                         </h3>
-                        <div class="flex flex-col gap-1.5 text-[10px] text-white/70">
+                        <div id="risk-legend-panel-content" class="flex flex-col gap-1.5 text-[10px] text-white/70">
                             <div class="flex items-center gap-2">
-                                <span class="w-3.5 h-2.5 rounded flex-shrink-0"
-                                    style="background: #fee2e2; opacity: 0.75; border: 1px solid #fca5a5;"></span>
+                                <span class="w-3.5 h-2.5 rounded flex-shrink-0" style="background: #fee2e2; opacity: 0.75; border: 1px solid #fca5a5;"></span>
                                 <span>Muy Bajo (0 - 20)</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="w-3.5 h-2.5 rounded flex-shrink-0"
-                                    style="background: #fca5a5; opacity: 0.75; border: 1px solid #f87171;"></span>
+                                <span class="w-3.5 h-2.5 rounded flex-shrink-0" style="background: #fca5a5; opacity: 0.75; border: 1px solid #f87171;"></span>
                                 <span>Bajo (21 - 40)</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="w-3.5 h-2.5 rounded flex-shrink-0"
-                                    style="background: #f87171; opacity: 0.75; border: 1px solid #ef4444;"></span>
+                                <span class="w-3.5 h-2.5 rounded flex-shrink-0" style="background: #f87171; opacity: 0.75; border: 1px solid #ef4444;"></span>
                                 <span>Moderado (41 - 60)</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="w-3.5 h-2.5 rounded flex-shrink-0"
-                                    style="background: #ef4444; opacity: 0.75; border: 1px solid #b91c1c;"></span>
+                                <span class="w-3.5 h-2.5 rounded flex-shrink-0" style="background: #ef4444; opacity: 0.75; border: 1px solid #b91c1c;"></span>
                                 <span>Alto (61 - 80)</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="w-3.5 h-2.5 rounded flex-shrink-0"
-                                    style="background: #b91c1c; opacity: 0.75; border: 1px solid #7f1d1d;"></span>
+                                <span class="w-3.5 h-2.5 rounded flex-shrink-0" style="background: #b91c1c; opacity: 0.75; border: 1px solid #7f1d1d;"></span>
                                 <span>Muy Alto (81 - 100)</span>
                             </div>
                         </div>
@@ -212,16 +214,12 @@
     <main class="flex-1 h-full relative bg-transparent flex flex-col overflow-hidden">
         <!-- Panel Superior (Control y Filtros) -->
         <div id="top-control-bar"
-            class="min-h-16 border-b border-white/10 bg-black/40 backdrop-blur-xl flex flex-wrap items-center justify-between px-6 py-3 gap-4 z-20 flex-shrink-0">
+            class="min-h-16 border-b border-white/10 bg-black/40 flex flex-wrap items-center justify-between px-6 py-3 gap-4 z-20 flex-shrink-0">
             <!-- Izquierda: Botones de Acción -->
             <div class="flex items-center gap-3">
                 <button id="btn-init-map"
                     class="bg-white/10 backdrop-blur-lg border border-white/20 text-white font-semibold tracking-wider py-2 px-4 rounded-lg uppercase transition-all duration-300 hover:bg-white/20 hover:shadow-[0_4px_15px_rgba(255,255,255,0.15)] active:scale-[0.98] outline-none text-xs">
-                    Inicializar mapa
-                </button>
-                <button id="btn-buffer"
-                    class="hidden bg-red-500/15 backdrop-blur-lg border border-red-400/30 text-red-300 font-semibold py-2 px-4 rounded-lg uppercase transition-all duration-300 hover:bg-red-500/25 hover:shadow-[0_4px_15px_rgba(239,68,68,0.2)] active:scale-[0.98] outline-none text-[10px] tracking-wider">
-                    Análisis de Riesgo de Contaminación
+                    Restaurar vista
                 </button>
             </div>
 
@@ -275,14 +273,14 @@
                 <span class="text-[9px] tracking-widest text-white/40 uppercase font-semibold">Estado:</span>
                 <div id="estado-conexion-badge"
                     class="px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-[9px] font-bold text-white uppercase tracking-wider">
-                    <span id="estado-conexion" class="animate-pulse">DESCONECTADO</span>
+                    <span id="estado-conexion" class="animate-pulse text-cyan-400">INICIALIZANDO...</span>
                 </div>
             </div>
         </div>
 
         <!-- Panel de Filtros Activos (debajo de la barra superior) -->
         <div id="active-filters-panel"
-            class="hidden flex-col gap-2 bg-black/40 backdrop-blur-xl border-b border-white/10 px-6 py-2 z-20 flex-shrink-0">
+            class="hidden flex-col gap-2 bg-black/40 border-b border-white/10 px-6 py-2 z-20 flex-shrink-0">
             <div class="flex items-center justify-between">
                 <h2 class="text-[10px] font-bold tracking-widest text-white/80 uppercase flex items-center gap-2">
                     <span class="w-1.5 h-1.5 bg-white/80 rounded-full animate-pulse"></span> Filtros Activos
@@ -374,11 +372,11 @@
             </div>
         </div>
 
-        <!-- Orbes decorativos Glassmorphism -->
+        <!-- Orbes decorativos Glassmorphism (detrás del mapa) -->
         <div
-            class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-purple-500/20 rounded-full filter blur-[120px] animate-pulse">
+            class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-purple-500/20 rounded-full filter blur-[120px] animate-pulse -z-10 pointer-events-none">
         </div>
-        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-500/20 rounded-full filter blur-[100px] animate-pulse"
+        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-500/20 rounded-full filter blur-[100px] animate-pulse -z-10 pointer-events-none"
             style="animation-delay: 2s;"></div>
 
         <!-- Lienzo de MapLibre (Map Div) -->
@@ -657,7 +655,7 @@
                 // Parámetros del modelo (documentación; el cálculo real vive en Python)
                 pesos: { emisiones: 0.5, actividad: 0.3, distancia: 0.2 },
                 tauDecaimientoM: 1000,
-                resolucionM: 200,
+                resolucionM: 600,
                 // Paleta de 5 categorías (compartida visor/pipeline)
                 categorias: [
                     { nombre: 'Muy Bajo', rango: [0, 20], fill: '#fee2e2', border: '#fca5a5' },
@@ -671,6 +669,8 @@
             // ============================================
             // HELPERS COMPARTIDOS
             // ============================================
+
+            const cleanString = str => String(str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
             // Devuelve las features de humedales que cumplen currentFilters (o todas si no hay filtros)
             function getFilteredHumedales() {
@@ -688,7 +688,7 @@
                                 if (!(f.properties[key] < val)) match = false;
                             }
                         } else {
-                            if (f.properties[key] !== filterData.value) match = false;
+                            if (cleanString(f.properties[key]) !== cleanString(filterData.value)) match = false;
                         }
                     }
                     return match;
@@ -720,6 +720,8 @@
                 'comuna': 'Comuna',
                 'nombre_humedal': 'Nombre'
             };
+
+            const btnInitMap = document.getElementById('btn-init-map');
 
             // DOM Elements for custom modal
             const filterModal = document.getElementById('filter-modal');
@@ -896,9 +898,14 @@
 
                     if (filterKey === 'ha') {
                         operatorContainer.classList.remove('hidden');
+                        document.getElementById('dropdown-container').classList.add('hidden');
+                        document.getElementById('input-label').parentElement.classList.remove('hidden');
+                        document.getElementById('input-label').textContent = "Escribir Valor (ha)";
                         setOperator(filterData.operator || '>');
                     } else {
                         operatorContainer.classList.add('hidden');
+                        document.getElementById('dropdown-container').classList.remove('hidden');
+                        document.getElementById('input-label').parentElement.classList.add('hidden');
                     }
                 } else {
                     modalClearBtn.classList.add('hidden');
@@ -907,9 +914,14 @@
 
                     if (filterKey === 'ha') {
                         operatorContainer.classList.remove('hidden');
+                        document.getElementById('dropdown-container').classList.add('hidden');
+                        document.getElementById('input-label').parentElement.classList.remove('hidden');
+                        document.getElementById('input-label').textContent = "Escribir Valor (ha)";
                         setOperator('>');
                     } else {
                         operatorContainer.classList.add('hidden');
+                        document.getElementById('dropdown-container').classList.remove('hidden');
+                        document.getElementById('input-label').parentElement.classList.add('hidden');
                     }
                 }
 
@@ -949,7 +961,14 @@
 
             modalApplyBtn.addEventListener('click', () => {
                 if (!activeFilterKey) return;
-                const val = filterInputVal.value.trim();
+                
+                let val = '';
+                if (activeFilterKey === 'ha') {
+                    val = filterInputVal.value.trim();
+                } else {
+                    val = filterSelectVal.value;
+                }
+
                 if (val === '') {
                     clearFilter(activeFilterKey);
                     closeModal();
@@ -1040,11 +1059,14 @@
                 }
             }
 
-            const btn = document.getElementById('btn-init-map');
             const stateStatus = document.getElementById('estado-conexion');
 
-            btn.addEventListener('click', () => {
+            function initializeMap() {
                 document.getElementById('map-placeholder').classList.add('hidden');
+                // Asegurar que el contenedor del mapa use todo el espacio sin flex-centering
+                const mapEl = document.getElementById('map');
+                mapEl.classList.remove('flex', 'items-center', 'justify-center');
+                mapEl.style.background = '#020617';
                 if (stateStatus) {
                     stateStatus.textContent = "INICIALIZANDO...";
                     stateStatus.classList.remove('text-fuchsia-500');
@@ -1059,9 +1081,9 @@
                             'carto-dark': {
                                 type: 'raster',
                                 tiles: [
-                                    'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                                    'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                                    'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+                                    'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+                                    'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+                                    'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
                                 ],
                                 tileSize: 256,
                                 attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
@@ -1073,11 +1095,19 @@
                             type: 'raster',
                             source: 'carto-dark',
                             minzoom: 0,
-                            maxzoom: 22
+                            maxzoom: 22,
+                            paint: {
+                                'raster-fade-duration': 0
+                            }
                         }]
                     },
                     center: [-70.6693, -33.4489], // Santiago, Chile aprox
                     zoom: 4
+                });
+
+                // Redimensionar mapa si la ventana cambia de tamaño
+                window.addEventListener('resize', () => {
+                    if (mapInstance) mapInstance.resize();
                 });
 
                 // ============================================
@@ -1086,9 +1116,9 @@
                 const BASEMAP_SOURCES = {
                     dark: {
                         tiles: [
-                            'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                            'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                            'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+                            'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+                            'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+                            'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
                         ],
                         attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
                     },
@@ -1100,9 +1130,9 @@
                     },
                     light: {
                         tiles: [
-                            'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-                            'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-                            'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+                            'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+                            'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+                            'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'
                         ],
                         attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
                     }
@@ -1125,11 +1155,78 @@
                             btn.classList.add('text-white/50');
                         }
                     });
+
+                    // Ajustar contraste y visibilidad de humedales si es base clara
+                    if (mapInstance.getLayer('humedales-border')) {
+                        if (key === 'light') {
+                            mapInstance.setPaintProperty('humedales-border', 'line-width', [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                3.5,
+                                [
+                                    'case',
+                                    ['boolean', ['feature-state', 'selected'], false],
+                                    4.5,
+                                    2.5
+                                ]
+                            ]);
+                            mapInstance.setPaintProperty('humedales-border', 'line-color', [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                '#0f172a',
+                                [
+                                    'step',
+                                    ['get', 'risk_score'],
+                                    '#475569',
+                                    20, '#dc2626',
+                                    40, '#b91c1c',
+                                    60, '#991b1b',
+                                    80, '#7f1d1d'
+                                ]
+                            ]);
+                        } else {
+                            mapInstance.setPaintProperty('humedales-border', 'line-width', [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                2.5,
+                                [
+                                    'case',
+                                    ['boolean', ['feature-state', 'selected'], false],
+                                    3,
+                                    1.5
+                                ]
+                            ]);
+                            mapInstance.setPaintProperty('humedales-border', 'line-color', [
+                                'case',
+                                ['boolean', ['feature-state', 'filtered'], false],
+                                '#ffffff',
+                                [
+                                    'step',
+                                    ['get', 'risk_score'],
+                                    '#94a3b8',
+                                    20, '#f87171',
+                                    40, '#ef4444',
+                                    60, '#b91c1c',
+                                    80, '#7f1d1d'
+                                ]
+                            ]);
+                        }
+                    }
                 }
 
                 document.querySelectorAll('.basemap-btn').forEach(btn => {
                     btn.addEventListener('click', () => setBasemap(btn.dataset.basemap));
                 });
+
+                // Restaurar vista al hacer clic en btn-init-map
+                if (btnInitMap) {
+                    btnInitMap.addEventListener('click', () => {
+                        if (mapInstance && globalGeojsonData) {
+                            const bbox = turf.bbox(globalGeojsonData);
+                            mapInstance.fitBounds(bbox, { padding: 50, duration: 1500 });
+                        }
+                    });
+                }
 
                 mapInstance.on('load', async () => {
                     if (stateStatus) stateStatus.textContent = "CARGANDO DATOS...";
@@ -1248,15 +1345,15 @@
                             }
                         });
 
-                        // Buscar humedal Rio Maipo, de Isla de Maipo para centrar lentamente la vista
-                        const maipoFeature = globalGeojsonData.features.find(f =>
+                        // Buscar humedal "Los Maitenes - Campiche" para centrar lentamente la vista
+                        const targetFeature = globalGeojsonData.features.find(f =>
                             f.properties.nombre_humedal &&
-                            f.properties.nombre_humedal.toLowerCase().includes('rio maipo') &&
-                            f.properties.nombre_humedal.toLowerCase().includes('isla de maipo')
+                            f.properties.nombre_humedal.toLowerCase().includes('maitenes') &&
+                            f.properties.nombre_humedal.toLowerCase().includes('campiche')
                         );
 
-                        if (maipoFeature) {
-                            const bbox = turf.bbox(maipoFeature);
+                        if (targetFeature) {
+                            const bbox = turf.bbox(targetFeature);
                             mapInstance.fitBounds(bbox, { padding: 80, duration: 4500 });
                         } else {
                             // Fallback general si no se encuentra
@@ -1369,6 +1466,9 @@
 
                                 // Inicializar panel de riesgo global con los datos precomputados
                                 if (typeof renderRiskGlobalStats === 'function') renderRiskGlobalStats();
+                                
+                                // Inicializar gráficos de humedales iniciales inmediatamente
+                                createHumedalesCharts();
                             } else {
                                 console.warn(`[risk] No se pudo cargar ${RISK_CONFIG.statsUrl} (${statsResp.status}). El análisis de riesgo no estará disponible.`);
                             }
@@ -1391,15 +1491,11 @@
                                     source: 'risk-raster',
                                     paint: {
                                         'raster-opacity': 0.75,
-                                        'raster-resampling': 'bilinear'
+                                        'raster-resampling': 'linear',
+                                        'raster-fade-duration': 0
                                     },
-                                    layout: { visibility: 'visible' }
+                                    layout: { visibility: 'none' }
                                 }, 'humedales-fill'); // raster debajo de los humedales
-                                // Sincronizar visibilidad con el estado del checkbox
-                                const rasterCheckbox = document.getElementById('layer-risk-raster');
-                                if (rasterCheckbox) {
-                                    mapInstance.setLayoutProperty('risk-raster-layer', 'visibility', rasterCheckbox.checked ? 'visible' : 'none');
-                                }
                                 console.log('[risk] Capa raster cargada');
                             } catch (e) {
                                 console.warn('[risk] Error cargando raster:', e.message);
@@ -1453,7 +1549,7 @@
                     }
                 });
 
-            }, { once: true });
+            }
 
             // ============================================
             // RIESGO - modelo precomputado (sin cómputo en cliente)
@@ -1462,25 +1558,8 @@
             let riesgoChartInstance = null;
 
             // DOM Elements for Riesgo
-            const btnBuffer = document.getElementById('btn-buffer');
             const downloadGeojsonBtn = document.getElementById('download-geojson-btn');
             const downloadShapefileBtn = document.getElementById('download-shapefile-btn');
-            const btnInitMap = document.getElementById('btn-init-map');
-
-            // Show "Ver Riesgo" button when map is initialized
-            btnInitMap.addEventListener('click', () => {
-                setTimeout(() => {
-                    btnBuffer.classList.remove('hidden');
-                }, 100);
-            });
-
-            // Click "Análisis de Riesgo" button: switch to Riesgo tab (datos ya precomputados)
-            btnBuffer.addEventListener('click', () => {
-                const tabRiesgo = document.getElementById('tab-riesgo');
-                if (tabRiesgo) {
-                    tabRiesgo.click();
-                }
-            });
 
             // Zoom to the most critical humedal
             const btnZoomCriticalHumedal = document.getElementById('btn-zoom-critical-humedal');
@@ -2161,51 +2240,61 @@
                 }
             })();
 
-            // Handler de click en humedales (se registra tras el init del mapa)
+            // Handler de click en humedales con tolerancia espacial
             function registerHumedalClickHandler() {
                 if (!mapInstance) return;
-                mapInstance.on('click', 'humedales-fill', (e) => {
-                    if (e.features.length === 0) return;
-                    const feature = e.features[0];
-                    const objectid = feature.properties.objectid || feature.id;
 
-                    // Limpiar selección previa (feature-state + flow arrows)
-                    if (selectedHumedalId !== null && selectedHumedalId != objectid) {
-                        const prevFeat = globalGeojsonData.features.find(f => (f.properties.objectid || f.id) == selectedHumedalId);
-                        if (prevFeat) {
+                mapInstance.on('click', (e) => {
+                    // Tolerancia de 8 píxeles
+                    const width = 8;
+                    const height = 8;
+                    const bbox = [
+                        [e.point.x - width / 2, e.point.y - height / 2],
+                        [e.point.x + width / 2, e.point.y + height / 2]
+                    ];
+
+                    const features = mapInstance.queryRenderedFeatures(bbox, { layers: ['humedales-fill'] });
+
+                    if (features.length > 0) {
+                        const feature = features[0];
+                        const objectid = feature.properties.objectid || feature.id;
+
+                        if (selectedHumedalId === objectid) return;
+
+                        // Limpiar selección previa
+                        if (selectedHumedalId !== null) {
+                            const prevFeat = globalGeojsonData.features.find(f => (f.properties.objectid || f.id) == selectedHumedalId);
+                            if (prevFeat) {
+                                mapInstance.setFeatureState(
+                                    { source: 'humedales', id: prevFeat.id },
+                                    { selected: false }
+                                );
+                            }
+                            clearFlowArrows();
+                        }
+
+                        selectedHumedalId = objectid;
+
+                        // Marcar como seleccionado
+                        const feat = globalGeojsonData.features.find(f => (f.properties.objectid || f.id) == objectid);
+                        if (feat) {
                             mapInstance.setFeatureState(
-                                { source: 'humedales', id: prevFeat.id },
-                                { selected: false }
+                                { source: 'humedales', id: feat.id },
+                                { selected: true }
                             );
                         }
-                        clearFlowArrows();
-                    }
 
-                    selectedHumedalId = objectid;
-
-                    // Marcar como seleccionado (feature-state para resaltado visual)
-                    const feat = globalGeojsonData.features.find(f => (f.properties.objectid || f.id) == objectid);
-                    if (feat) {
-                        mapInstance.setFeatureState(
-                            { source: 'humedales', id: feat.id },
-                            { selected: true }
-                        );
-                    }
-
-                    // Cambiar al tab Riesgo
-                    const tabRiesgo = document.getElementById('tab-riesgo');
-                    if (tabRiesgo) tabRiesgo.click();
-                    // Renderizar detalle
-                    renderHumedalDetail(objectid);
-                    // Mostrar flechas de flujo (async, carga SINADER si es necesario)
-                    showFlowArrows(objectid).catch(e => console.error('[flow] Error en showFlowArrows:', e));
-                });
-
-                // Click en el mapa fuera de humedales: deseleccionar
-                mapInstance.on('click', (e) => {
-                    const features = mapInstance.queryRenderedFeatures(e.point, { layers: ['humedales-fill'] });
-                    if (features.length === 0 && selectedHumedalId !== null) {
-                        clearHumedalSelection();
+                        // Cambiar al tab Riesgo
+                        const tabRiesgo = document.getElementById('tab-riesgo');
+                        if (tabRiesgo) tabRiesgo.click();
+                        // Renderizar detalle
+                        renderHumedalDetail(objectid);
+                        // Mostrar flechas de flujo
+                        showFlowArrows(objectid).catch(err => console.error('[flow] Error en showFlowArrows:', err));
+                    } else {
+                        if (selectedHumedalId !== null) {
+                            clearHumedalSelection();
+                        }
                     }
                 });
 
@@ -2268,17 +2357,6 @@
                     const visible = layerSubsubcuencas.checked ? 'visible' : 'none';
                     if (mapInstance.getLayer('subsubcuencas-line')) {
                         mapInstance.setLayoutProperty('subsubcuencas-line', 'visibility', visible);
-                    }
-                });
-            }
-
-            // Toggle raster de riesgo layer
-            if (layerRiskRaster) {
-                layerRiskRaster.addEventListener('change', () => {
-                    if (!mapInstance) return;
-                    const visible = layerRiskRaster.checked ? 'visible' : 'none';
-                    if (mapInstance.getLayer('risk-raster-layer')) {
-                        mapInstance.setLayoutProperty('risk-raster-layer', 'visibility', visible);
                     }
                 });
             }
@@ -2911,13 +2989,27 @@
                 sinaderChartsCreated = true;
             }
 
-            // Auto-create humedales charts when map loads
-            const originalOnLoad = mapInstance ? null : null;
-            btnInitMap.addEventListener('click', () => {
-                setTimeout(() => {
-                    if (globalGeojsonData) createHumedalesCharts();
-                }, 3000);
-            });
+            // Registro de leyendas colapsables
+            const setupCollapsible = (titleId, contentId) => {
+                const titleEl = document.getElementById(titleId);
+                const contentEl = document.getElementById(contentId);
+                if (titleEl && contentEl) {
+                    titleEl.addEventListener('click', () => {
+                        contentEl.classList.toggle('hidden');
+                        const arrow = titleEl.querySelector('.arrow-icon');
+                        if (arrow) {
+                            arrow.textContent = contentEl.classList.contains('hidden') ? '►' : '▼';
+                        }
+                    });
+                }
+            };
+
+            setupCollapsible('legend-section-humedales-title', 'legend-section-humedales-content');
+            setupCollapsible('sinader-legend-title', 'sinader-category-panel-content');
+            setupCollapsible('risk-legend-title', 'risk-legend-panel-content');
+
+            // Lanzar inicialización automática
+            initializeMap();
         });
     </script>
     <!-- Filter modal has been moved to the sidebar structure -->

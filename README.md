@@ -63,17 +63,18 @@ El modelo abandona el enfoque anterior de buffers fijos y conteo simple. Ahora s
 ## Funcionalidades Principales
 
 ### Panel de Control Superior
-- **Inicializar mapa**: arranca el visor cartográfico MapLibre.
-- **Análisis de Riesgo**: acceso directo al tab de resultados de riesgo (datos precomputados).
-- **Filtros integrados**: chips de filtros (región, comuna, área, nombre, proceso) en la barra superior. Al activarse, el panel de filtros activos y el modal de configuración se despliegan bajo la barra superior.
-- **Selector de mapa base**: tres opciones (Oscuro / Satélite / Claro) con cambio inmediato.
-- **Estado de red**: monitor dinámico de conexión.
+- **Inicialización Automática**: El visor cartográfico MapLibre se inicializa de forma completamente automática al cargar el sitio.
+- **Restaurar vista**: Permite restablecer el enfoque de cámara a la extensión territorial nacional de todos los humedales del país.
+- **Filtros inteligentes y adaptados**: Chips de filtros (región, comuna, área, nombre, proceso) en la barra superior que se adaptan dinámicamente. Muestran selectores dropdown para campos categóricos (evitando errores tipográficos) y controles de operador con campo numérico para el área, implementando normalización unicode de caracteres e insensibilidad a tildes/mayúsculas.
+- **Selector de mapa base**: Tres opciones (Oscuro / Satélite / Claro) con cambio inmediato. Incorpora ajuste de contraste y grosor automático para el contorno de humedales sobre el mapa base claro.
+- **Estado del visor**: Monitor dinámico de conexión e inicialización.
 
 ### Panel de Leyendas (Lateral Izquierdo)
-- **Humedales Urbanos**: leyenda con coloración por nivel de riesgo (5 categorías).
-- **Emisiones**: leyenda dinámica con selector (toneladas / rubro / tratamiento).
-- **Riesgo**: leyenda de 5 niveles en rojos graduados.
-- **Control de capas**: toggles para humedales, emisiones, subsubcuencas y superficie de riesgo (raster).
+- **Leyendas Colapsables**: Cabeceras interactivas colapsables de forma individual para optimizar el espacio vertical.
+- **Humedales Urbanos**: Leyenda con coloración por nivel de riesgo (5 categorías).
+- **Emisiones**: Leyenda dinámica con selector (toneladas / rubro / tratamiento).
+- **Riesgo**: Leyenda de 5 niveles en rojos graduados.
+- **Control de capas**: Toggles para humedales, emisiones, subsubcuencas y superficie de riesgo (raster).
 
 ### Panel Derecho (3 pestañas)
 
